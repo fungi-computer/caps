@@ -332,11 +332,25 @@ function Pane({
   zoom: () => void;
   promote: () => void;
 }) {
-  const binding = useMaosaicoItem({
-    id: pane.id,
-    frame: { x: 24 + index * 48, y: 24 + index * 40, width: 400, height: 320 },
-    minima: { width: 240, height: 160 },
-  });
+  // In a tiled root any pane can float on its own: it leaves the tiles, ranks
+  // above them and drags by hand, and returns to its slot when tiled again.
+  const [floats, setFloats] = useState(false);
+  const toggleFloats = () => {
+    setFloats(!floats);
+  };
+  const binding = useMaosaicoItem(
+    {
+      id: pane.id,
+      frame: {
+        x: 24 + index * 48,
+        y: 24 + index * 40,
+        width: 400,
+        height: 320,
+      },
+      minima: { width: 240, height: 160 },
+    },
+    { floats },
+  );
   const element = useWindowMotion(binding, interacting);
   const Icon = pane.icon;
   return (
@@ -345,7 +359,7 @@ function Pane({
       className="absolute left-0 top-0"
       data-pane={pane.id}
       active={binding.active}
-      floating={floating && !zoomed}
+      floating={(floating || floats) && !zoomed}
       hidden={!binding.visible}
       aria-label={pane.title}
       onFocusCapture={binding.focus}
@@ -358,8 +372,10 @@ function Pane({
         actions={
           <WindowActions
             title={pane.title}
+            floating={floats}
             maximized={zoomed}
             {...(floating ? {} : { onPromote: promote })}
+            {...(floating ? {} : { onToggleFloating: toggleFloats })}
             onToggleMaximize={zoom}
             onClose={close}
           />

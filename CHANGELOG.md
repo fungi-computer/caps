@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.15.0
+
+### Minor Changes
+
+- Changes since 0.14.4:
+
+  - feat(maosaico): let a pane float while the root is tiled
+
 ## 0.14.4
 
 ### Patch Changes
