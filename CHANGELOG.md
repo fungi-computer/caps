@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.15.1
+
+### Patch Changes
+
+- Changes since 0.15.0:
+
+  - fix(agar): retain test inputs and workspace smoke
+
 ## 0.15.0
 
 ### Minor Changes

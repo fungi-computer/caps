@@ -215,8 +215,9 @@ existing width-limited frame; `DialogContent` centres it. Focus targets and
 Escape ownership are unchanged.
 
 In body mode, isolate the App root so page controls cannot paint over portaled
-dialogs. Agar's `mountApp` does this. Dialogs and menus rank by portal order;
-tooltips and toasts use their Stipe layers.
+dialogs. Agar Browser's `mountApp` (`@fungi.computer/agar-browser/react`) does
+this. Dialogs and menus rank by portal order; tooltips and toasts use their
+Stipe layers.
 
 A portaled menu opened from a dialog inside Tourtois is not covered by this
 body-mode policy: its isolated popover layer ranks below the dialog layer. No
