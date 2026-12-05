@@ -299,3 +299,45 @@ it("stays destructive by default", () => {
   );
   expect(button("Delete").className).toContain("btn-error");
 });
+
+it("can report the real refusal externally while keeping typed confirmation ready to retry", async () => {
+  const cause = new Error("Provider temporarily unavailable; retry deletion");
+  const report = vi.fn();
+  const confirm = vi
+    .fn<() => Promise<void>>()
+    .mockRejectedValueOnce(cause)
+    .mockResolvedValue(undefined);
+  render(
+    <ConfirmAction
+      mode="type"
+      label="Close Team"
+      confirmLabel="Close permanently"
+      phrase="garden"
+      onConfirm={confirm}
+      onError={report}
+    />,
+  );
+  await act(async () => {
+    button("Close Team").focus();
+    button("Close Team").click();
+    await Promise.resolve();
+  });
+  type("garden");
+  await act(async () => {
+    submit();
+    await Promise.resolve();
+  });
+  expect(report).toHaveBeenCalledExactlyOnceWith(cause);
+  expect(field().value).toBe("garden");
+  expect(button("Close permanently").disabled).toBe(false);
+  expect(
+    document.querySelector('[role="alert"]:not([aria-hidden="true"])'),
+  ).toBeNull();
+  await act(async () => {
+    submit();
+    await Promise.resolve();
+  });
+  expect(confirm).toHaveBeenCalledTimes(2);
+  expect(report).toHaveBeenCalledOnce();
+  expect(document.activeElement).toBe(button("Close Team"));
+});

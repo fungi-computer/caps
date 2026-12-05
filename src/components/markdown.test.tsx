@@ -34,6 +34,39 @@ describe("Markdown", () => {
     expect(markup).toContain("install");
   });
 
+  it("puts title facts after only the first H1, including repeated titles", () => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToStaticMarkup(
+      <Markdown afterFirstHeading={<p data-title-facts="">Ticket facts</p>}>
+        {"# Same title\n\nBody\n\n# Same title\n\nMore body"}
+      </Markdown>,
+    );
+    expect(container.querySelectorAll("h1")).toHaveLength(2);
+    expect(container.querySelectorAll("[data-title-facts]")).toHaveLength(1);
+    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toBe(
+      "Ticket facts",
+    );
+  });
+
+  it("keeps a caller's heading renderer when inserting title facts", () => {
+    const markup = renderToStaticMarkup(
+      <Markdown
+        components={{
+          h1: (props) => <h1 {...props} className="custom-title" />,
+        }}
+        afterFirstHeading={<p>Ticket facts</p>}
+      >
+        {"# Title\n\n# Another title"}
+      </Markdown>,
+    );
+    const container = document.createElement("div");
+    container.innerHTML = markup;
+    expect(container.querySelectorAll("h1.custom-title")).toHaveLength(2);
+    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toBe(
+      "Ticket facts",
+    );
+  });
+
   it("keeps a safe relative link as an anchor without opening a new tab", () => {
     const markup = renderToStaticMarkup(<Markdown>{readme}</Markdown>);
     expect(markup).toContain('href="/wiki/3-resources/field-guide.md"');

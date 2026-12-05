@@ -18,6 +18,8 @@ export type MarkdownProps = {
   className?: string;
   /** Element treatments; links use the shared policy, images are filtered first. */
   components?: MarkdownComponents;
+  /** Content after the first top-level H1, leaving subsequent headings unchanged. */
+  afterFirstHeading?: ReactNode;
   /** Strip a leading YAML frontmatter block before rendering. Defaults to true. */
   frontmatter?: boolean;
   /** Visitor content allows only absolute HTTP(S) links and never loads images. */
@@ -65,6 +67,7 @@ export function Markdown({
   children,
   className,
   components,
+  afterFirstHeading,
   frontmatter = true,
   policy = "default",
   typography = "prose",
@@ -73,50 +76,62 @@ export function Markdown({
     () => parseMarkdown(children, { allowHtml: false, frontmatter }),
     [children, frontmatter],
   );
-  const safeComponents = useMemo(
-    () =>
-      ({
-        ...components,
-        a(props: MarkdownComponentProps<"a">) {
-          const href = props.href ?? "";
-          if (policy === "visitor") {
-            const destination = URL.parse(href);
-            if (destination === null || !isExternalHref(destination.href))
-              return <span>{props.children}</span>;
-            return (
-              <a
-                href={destination.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {props.children}
-              </a>
-            );
-          }
-          if (!isSafeHref(href)) return <>{props.children}</>;
-          const external = isExternalHref(href);
+  const firstHeading = document.children.find(
+    (node) => node.type === "heading" && node.depth === 1,
+  );
+  const titleId =
+    firstHeading?.type === "heading" ? firstHeading.id : undefined;
+  const safeComponents = useMemo(() => {
+    const result: MarkdownComponents = {
+      ...components,
+      a(props: MarkdownComponentProps<"a">) {
+        const href = props.href ?? "";
+        if (policy === "visitor") {
+          const destination = URL.parse(href);
+          if (destination === null || !isExternalHref(destination.href))
+            return <span>{props.children}</span>;
           return (
             <a
-              {...props}
-              href={href}
-              rel={external ? "noopener noreferrer" : props.rel}
-              target={external ? "_blank" : props.target}
-            />
+              href={destination.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {props.children}
+            </a>
           );
-        },
-        img(props: MarkdownComponentProps<"img">) {
-          if (policy === "visitor")
-            return <span className="text-dim">Image removed</span>;
-          const source = props.src ?? "";
-          if (!isSafeImageSrc(source)) return <>{props.alt ?? ""}</>;
-          if (components?.img) return createElement(components.img, props);
-          return (
-            <img alt={props.alt ?? ""} className="max-w-full" src={source} />
-          );
-        },
-      }) satisfies MarkdownComponents,
-    [components, policy],
-  );
+        }
+        if (!isSafeHref(href)) return <>{props.children}</>;
+        const external = isExternalHref(href);
+        return (
+          <a
+            {...props}
+            href={href}
+            rel={external ? "noopener noreferrer" : props.rel}
+            target={external ? "_blank" : props.target}
+          />
+        );
+      },
+      img(props: MarkdownComponentProps<"img">) {
+        if (policy === "visitor")
+          return <span className="text-dim">Image removed</span>;
+        const source = props.src ?? "";
+        if (!isSafeImageSrc(source)) return <>{props.alt ?? ""}</>;
+        if (components?.img) return createElement(components.img, props);
+        return (
+          <img alt={props.alt ?? ""} className="max-w-full" src={source} />
+        );
+      },
+    };
+    if (afterFirstHeading !== undefined && titleId !== undefined) {
+      result.h1 = (props: MarkdownComponentProps<"h1">) => (
+        <>
+          {createElement(components?.h1 ?? "h1", props)}
+          {props.id === titleId ? afterFirstHeading : null}
+        </>
+      );
+    }
+    return result;
+  }, [components, policy, afterFirstHeading, titleId]);
   const content = (
     <TanStackMarkdown
       allowHtml={false}

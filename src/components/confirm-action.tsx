@@ -24,6 +24,8 @@ export type ConfirmActionProps = {
   onConfirm: () => Promise<void>;
   /** Caller-owned, safe-to-display failure copy; rejection details are never displayed. */
   error?: string;
+  /** Report a rejected action elsewhere, for example in a cause toast, instead of inline. */
+  onError?: (cause: unknown) => void;
   /** The trigger key's look; destructive by default, quiet where a toolbar needs it. */
   variant?: ButtonVariant;
   /** The trigger key's size. */
@@ -40,6 +42,7 @@ export function ConfirmAction({
   confirmLabel,
   onConfirm,
   error,
+  onError,
   variant = "destructive",
   size,
   mode,
@@ -71,9 +74,13 @@ export function ConfirmAction({
       setOpen(false);
       setTyped("");
     } catch (cause) {
-      setState(
-        new Error("Could not confirm the action. Try again.", { cause }),
-      );
+      if (onError !== undefined) {
+        setState("idle");
+        onError(cause);
+      } else
+        setState(
+          new Error("Could not confirm the action. Try again.", { cause }),
+        );
     } finally {
       pending.current = false;
     }

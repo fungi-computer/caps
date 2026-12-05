@@ -1,5 +1,17 @@
 # @fungi.computer/caps
 
+## 0.16.0
+
+### Minor Changes
+
+- Changes since 0.15.2:
+
+  - fix(bonsai): keep settings build facts consistent
+  - feat(bonsai): finish settings and share issue rendering rules
+  - fix(bonsai): show installation facts once beside build steps
+  - fix(bonsai): keep settings recovery framed and verify toast retry
+  - feat(bonsai): lead settings with build and install
+
 ## 0.15.2
 
 ### Patch Changes

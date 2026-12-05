@@ -24,4 +24,30 @@
   & :where(code, kbd, pre):not(:where([class~="not-prose"] *)) {
     font-family: var(--font-mono);
   }
+  :root
+    &.prose
+    :where(
+      li:has(> input[type="checkbox"]),
+      li:has(> p > input[type="checkbox"])
+    ):not(:where([class~="not-prose"] *)) {
+    list-style-type: none;
+    padding-inline-start: 0;
+  }
+  :root
+    &.prose
+    :where(
+      ul:has(> li > input[type="checkbox"]),
+      ul:has(> li > p > input[type="checkbox"])
+    ):not(:where([class~="not-prose"] *, .prose-caps li ul)) {
+    padding-inline-start: 0;
+  }
+  :root
+    &.prose
+    :where(li > input[type="checkbox"], li > p > input[type="checkbox"]):not(
+      :where([class~="not-prose"] *)
+    ) {
+    margin-inline-start: 0;
+    margin-inline-end: var(--spacing-xs);
+    vertical-align: middle;
+  }
 }

@@ -44,6 +44,14 @@ optional components?: MarkdownComponents;
 
 Element treatments; links use the shared policy, images are filtered first.
 
+##### afterFirstHeading?
+
+```ts
+optional afterFirstHeading?: ReactNode;
+```
+
+Content after the first top-level H1, leaving subsequent headings unchanged.
+
 ##### frontmatter?
 
 ```ts
