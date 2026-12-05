@@ -2,6 +2,7 @@
 // builds and botanical-workbench deploys) and fails on any story that loads
 // blank. A module-load throw in the shared provider blanks every story, so
 // this is the proof that the whole workbench still renders.
+import assert from "node:assert/strict";
 import console from "node:console";
 import process from "node:process";
 import { clearTimeout, setTimeout } from "node:timers";
@@ -29,6 +30,16 @@ const parallelPages = 6;
 async function visitStory(context, baseUrl, storyId) {
   const page = await context.newPage();
   const errors = [];
+  // This story deliberately drops the desktop read. Its diagnostic and
+  // recovery UI are required assertions, not an ignored console error.
+  const desktopRefusal = storyId === "desktop--desktop-unreadable";
+  const desktopDiagnostic =
+    "Desktop arrangement read failed NetworkRequestError: The network request failed. Check your connection.";
+  let reportedDesktopRefusal;
+  let desktopReports = 0;
+  const desktopReported = new Promise((resolve) => {
+    reportedDesktopRefusal = resolve;
+  });
   // Stories that stage a refusal may log it; any other console error fails the
   // story. The log arrives asynchronously (and, for Grove's first inbox read, only
   // when no remount supersedes it), so its presence is not asserted here: each
@@ -104,7 +115,12 @@ async function visitStory(context, baseUrl, storyId) {
   page.on("console", (message) => {
     if (message.type() !== "error") return;
     const text = message.text().split("\n")[0];
-    if (!allowedFailures.includes(text)) record(`console: ${text}`);
+    if (desktopRefusal && text === desktopDiagnostic) {
+      desktopReports += 1;
+      reportedDesktopRefusal();
+      if (desktopReports > 1)
+        record("Desktop refusal was reported more than once");
+    } else if (!allowedFailures.includes(text)) record(`console: ${text}`);
   });
   let timer;
   const timeout = new Promise((_, reject) => {
@@ -156,6 +172,30 @@ async function visitStory(context, baseUrl, storyId) {
           undefined,
           { timeout: storyTimeoutMs },
         );
+        if (desktopRefusal) {
+          await desktopReported;
+          const alert = page.getByRole("alert").filter({
+            hasText:
+              "Your desktop could not be loaded: The network request failed. Check your connection.",
+          });
+          await alert.waitFor();
+          assert.equal(
+            await alert.count(),
+            1,
+            "The desktop refusal must be shown once",
+          );
+          assert.equal(
+            await alert
+              .getByRole("button", { name: "Retry", exact: true })
+              .isVisible(),
+            true,
+          );
+          assert.equal(
+            desktopReports,
+            1,
+            "The original desktop failure must be logged once",
+          );
+        }
       })(),
       errored,
       timeout,

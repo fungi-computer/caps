@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.15.2
+
+### Patch Changes
+
+- Changes since 0.15.1:
+
+  - fix(hub): restore nightly proofs and touch targets
+
 ## 0.15.1
 
 ### Patch Changes
