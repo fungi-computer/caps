@@ -6,3 +6,14 @@
   color: var(--color-base-content);
   font-size: 0.875rem;
 }
+/* A compact alert is one flat line: the message, then its action. */
+.caps-alert[data-density="compact"] {
+  align-items: center;
+  min-height: 2.25rem;
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  box-shadow: none;
+}
+.caps-alert[data-density="compact"] h3 {
+  font-size: inherit;
+  font-weight: 500;
+}

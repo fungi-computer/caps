@@ -1,11 +1,13 @@
+import { ChevronRight } from "lucide-react";
 import type { JSX, ReactNode } from "react";
 
 /**
  * LAW — a permission grid is a spec sheet, not a form: one row per
- * capability, read left to right as index, mark, name, state and scope. The
- * mark is decorative; the row's name is its accessible fact. State is always
- * spelled out in words, never carried by color alone. Any control a row
- * carries is caller-owned and names itself.
+ * capability, read left to right as mark, name, scope, state and control, all
+ * on one column grid shared by every section. A row is one line. The mark is
+ * decorative; the row's name is its accessible fact. State is always spelled
+ * out in words, never carried by color alone. Any control a row carries is
+ * caller-owned and names itself. Sections are small labels, never frames.
  */
 
 /** Whether the capability is available in this scope. */
@@ -18,25 +20,36 @@ export type PermissionGridRow = Readonly<{
   mark: ReactNode;
   /** The capability's name; the row's accessible fact. */
   label: string;
-  /** Short family label shown beside the index, for example `COMPUTERS`. */
-  group?: string;
   state: PermissionState;
-  /** Visible state word, for example `On` or `Off`. */
+  /** Visible state word, for example `On` or `Off`; always one line. */
   stateLabel: string;
-  /** Where the state comes from, for example `Owner grant` or `Default`. */
+  /** What the row applies to, for example `This App` or `All Computers`. */
   scope: string;
   /** Optional caller-owned control, for example a switch naming this row. */
   control?: ReactNode;
 }>;
 
+/** A run of rows under one small label. */
+export type PermissionGridSection = Readonly<{
+  id: string;
+  /** Plain label above the rows; omit for a single unlabelled group. */
+  label?: ReactNode;
+  rows: readonly PermissionGridRow[];
+  /** Makes the label a button that shows or hides this section's rows. */
+  collapse?: Readonly<{
+    /** Whether the section's rows are shown; the caller owns this state. */
+    open: boolean;
+    /** Called with the requested open state when the label is pressed. */
+    onOpenChange: (open: boolean) => void;
+  }>;
+}>;
+
 /** Props accepted by PermissionGrid. */
 export type PermissionGridProps = Readonly<{
-  /** Visible caption naming whose permissions these are. */
-  caption: ReactNode;
-  /** Optional plain-language note under the caption. */
-  summary?: ReactNode;
-  rows: readonly PermissionGridRow[];
-  /** Column headings; product copy stays with the caller. */
+  /** Names whose permissions these are, for assistive technology. */
+  caption: string;
+  sections: readonly PermissionGridSection[];
+  /** Column headings, read by assistive technology; product copy stays with the caller. */
   headings?: Readonly<{
     capability: string;
     state: string;
@@ -52,92 +65,108 @@ const DEFAULT_HEADINGS = {
   scope: "Scope",
 } as const;
 
-function index(position: number): string {
-  return String(position + 1).padStart(2, "0");
+function SectionLabel({
+  section,
+  columns,
+}: {
+  section: PermissionGridSection;
+  columns: number;
+}): JSX.Element | null {
+  if (section.label === undefined) return null;
+  const { collapse } = section;
+  return (
+    <tr className="caps-permission-grid-section">
+      <th scope="colgroup" colSpan={columns}>
+        {collapse === undefined ? (
+          section.label
+        ) : (
+          <button
+            type="button"
+            className="caps-permission-grid-toggle"
+            aria-expanded={collapse.open}
+            onClick={() => {
+              collapse.onOpenChange(!collapse.open);
+            }}
+          >
+            {section.label}
+            <ChevronRight aria-hidden="true" size={12} />
+          </button>
+        )}
+      </th>
+    </tr>
+  );
 }
 
-/** Product-neutral, dense capability sheet: one row per capability. */
+/** Product-neutral, dense capability sheet: one line per capability. */
 export function PermissionGrid({
   caption,
-  summary,
-  rows,
+  sections,
   headings = DEFAULT_HEADINGS,
   className,
 }: PermissionGridProps): JSX.Element {
-  const hasControls = rows.some((row) => row.control !== undefined);
+  const hasControls = sections.some((section) =>
+    section.rows.some((row) => row.control !== undefined),
+  );
+  const columns = hasControls ? 5 : 4;
   return (
-    <figure className={`caps-permission-grid ${className ?? ""}`}>
-      <figcaption className="caps-permission-grid-caption">
-        <span className="caps-permission-grid-title">{caption}</span>
-        {summary === undefined ? null : (
-          <span className="caps-permission-grid-summary">{summary}</span>
-        )}
-      </figcaption>
+    <div className={`caps-permission-grid ${className ?? ""}`}>
       <table>
-        <thead>
+        <caption className="sr-only">{caption}</caption>
+        <colgroup>
+          <col className="caps-permission-grid-col-mark" />
+          <col />
+          <col className="caps-permission-grid-col-scope" />
+          <col className="caps-permission-grid-col-state" />
+          {hasControls ? (
+            <col className="caps-permission-grid-col-control" />
+          ) : null}
+        </colgroup>
+        <thead className="sr-only">
           <tr>
-            <th scope="col" className="caps-permission-grid-index">
-              #
-            </th>
+            <td />
             <th scope="col">{headings.capability}</th>
-            <th scope="col" className="caps-permission-grid-col-state">
-              {headings.state}
-            </th>
-            <th scope="col" className="caps-permission-grid-col-scope">
-              {headings.scope}
-            </th>
+            <th scope="col">{headings.scope}</th>
+            <th scope="col">{headings.state}</th>
             {hasControls ? (
-              <th scope="col" className="caps-permission-grid-col-control">
-                {headings.control ?? <span className="sr-only">Change</span>}
-              </th>
+              <th scope="col">{headings.control ?? "Change"}</th>
             ) : null}
           </tr>
         </thead>
-        <tbody>
-          {rows.map((row, position) => (
-            <tr key={row.id} data-state={row.state}>
-              <td className="caps-permission-grid-index">
-                <span>{index(position)}</span>
-                {row.group === undefined ? null : (
-                  <span
-                    className="caps-permission-grid-group"
-                    title={row.group}
-                  >
-                    {row.group}
-                  </span>
-                )}
-              </td>
-              <th scope="row">
-                <span className="caps-permission-grid-capability">
-                  <span
-                    className="caps-permission-grid-mark"
-                    aria-hidden="true"
-                  >
-                    {row.mark}
-                  </span>
-                  <span>{row.label}</span>
-                </span>
-              </th>
-              <td className="caps-permission-grid-state-cell">
-                <span
-                  className="caps-permission-grid-state"
-                  data-state={row.state}
-                >
-                  {row.stateLabel}
-                </span>
-              </td>
-              <td className="caps-permission-grid-scope">{row.scope}</td>
-              {hasControls ? (
-                <td className="caps-permission-grid-control-cell">
-                  <span className="caps-permission-grid-control">
-                    {row.control ?? null}
-                  </span>
-                </td>
-              ) : null}
-            </tr>
-          ))}
-        </tbody>
+        {sections.map((section) => (
+          <tbody key={section.id}>
+            <SectionLabel section={section} columns={columns} />
+            {section.collapse?.open === false
+              ? null
+              : section.rows.map((row) => (
+                  <tr key={row.id} data-state={row.state}>
+                    <td
+                      className="caps-permission-grid-mark"
+                      aria-hidden="true"
+                    >
+                      {row.mark}
+                    </td>
+                    <th scope="row" className="caps-permission-grid-name">
+                      {row.label}
+                    </th>
+                    <td className="caps-permission-grid-scope">{row.scope}</td>
+                    <td className="caps-permission-grid-state-cell">
+                      <span
+                        className="caps-permission-grid-state"
+                        data-state={row.state}
+                      >
+                        {row.stateLabel}
+                      </span>
+                    </td>
+                    {hasControls ? (
+                      <td className="caps-permission-grid-control">
+                        {row.control ?? null}
+                      </td>
+                    ) : null}
+                  </tr>
+                ))}
+          </tbody>
+        ))}
       </table>
-    </figure>
+    </div>
   );
 }

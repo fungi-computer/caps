@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.17.1
+
+### Patch Changes
+
+- Changes since 0.17.0:
+
+  - fix(caps): keep touch targets on tabs and quiet the state badges
+  - fix(tourtois): tighten the Settings modal and App permissions
+
 ## 0.17.0
 
 ### Minor Changes

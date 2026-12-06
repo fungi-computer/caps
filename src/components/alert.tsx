@@ -27,6 +27,8 @@ const alertToneClasses = {
 /** Props accepted by Alert. */
 export type AlertProps = {
   action?: ReactNode;
+  /** `compact` is one flat line: its title and action, no frame. */
+  density?: "default" | "compact";
   description?: ReactNode;
   title?: ReactNode;
   tone?: AlertTone;
@@ -38,6 +40,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     action,
     children,
     className,
+    density = "default",
     description,
     title,
     tone = "neutral",
@@ -49,6 +52,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     <div
       {...props}
       className={cn("alert caps-alert", alertToneClasses[tone], className)}
+      data-density={density === "compact" ? "compact" : undefined}
       data-tone={tone}
       role={props.role ?? "alert"}
       ref={ref}

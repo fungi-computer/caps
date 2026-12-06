@@ -7,15 +7,11 @@ import {
 import { Switch } from "../src/components/switch.js";
 
 const tools = [
-  {
-    id: "browser",
-    group: "Session",
-    label: "Commands in the visitor's browser",
-  },
-  { id: "goal", group: "Session", label: "Session goal tools" },
-  { id: "agents", group: "Agents", label: "List and prompt the Team's Agents" },
-  { id: "github", group: "Connections", label: "GitHub repository" },
-  { id: "computer", group: "Computers", label: "Computers and Home files" },
+  { id: "browser", label: "Commands in the visitor's browser" },
+  { id: "goal", label: "Session goal tools" },
+  { id: "agents", label: "List and prompt the Team's Agents" },
+  { id: "github", label: "GitHub repository" },
+  { id: "computer", label: "Computers and Home files" },
 ] as const;
 
 /** A simple square mark standing in for a product sigil. */
@@ -43,7 +39,6 @@ export const PermissionGrid: Story = () => {
     const on = allowed.has(tool.id);
     return {
       id: tool.id,
-      group: tool.group,
       label: tool.label,
       mark: <Mark filled={on} />,
       state: on ? "allowed" : "denied",
@@ -68,8 +63,13 @@ export const PermissionGrid: Story = () => {
   return (
     <Grid
       caption="Website channel · jamstack.consulting"
-      summary="Anyone who can open the site can trigger what is On."
-      rows={rows}
+      sections={[
+        {
+          id: "channel",
+          label: "Anyone who can open the site can trigger what is On",
+          rows,
+        },
+      ]}
     />
   );
 };

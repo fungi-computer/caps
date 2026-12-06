@@ -38,12 +38,13 @@ Props accepted by Alert.
 
 #### Type Declaration
 
-| Name           | Type                      |
-| -------------- | ------------------------- |
-| `action?`      | `ReactNode`               |
-| `description?` | `ReactNode`               |
-| `title?`       | `ReactNode`               |
-| `tone?`        | [`AlertTone`](#alerttone) |
+| Name           | Type                       | Description                                                 |
+| -------------- | -------------------------- | ----------------------------------------------------------- |
+| `action?`      | `ReactNode`                | -                                                           |
+| `density?`     | `"default"` \| `"compact"` | `compact` is one flat line: its title and action, no frame. |
+| `description?` | `ReactNode`                | -                                                           |
+| `title?`       | `ReactNode`                | -                                                           |
+| `tone?`        | [`AlertTone`](#alerttone)  | -                                                           |
 
 ## Variables
 

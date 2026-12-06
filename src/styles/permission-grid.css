@@ -1,68 +1,39 @@
-/* Permission grid: a Teenage Engineering–style spec sheet. Hairline rules,
-     mono uppercase headings, tabular indices, state spelled out in a chip. */
+/* Permission grid: one quiet sheet. Hairline rules between one-line rows,
+   small section labels instead of framed tables, state spelled out in a
+   compact chip. Every section shares the table's single column grid. */
 .caps-permission-grid {
   display: block;
   box-sizing: border-box;
-  position: relative;
   min-width: 0;
   width: 100%;
   max-width: 100%;
-  overflow-x: auto;
   margin: 0;
   color: var(--color-base-content);
-  border: var(--border) solid
-    color-mix(in oklch, var(--color-base-content) 22%, var(--color-base-100));
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   container-type: inline-size;
-}
-.caps-permission-grid-caption {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2xs);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: var(--border) solid var(--stipe-hairline-quiet);
-}
-.caps-permission-grid-title {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.caps-permission-grid-summary {
-  font-size: 0.8125rem;
-  opacity: 0.75;
 }
 .caps-permission-grid table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 0.875rem;
+  line-height: 1.25;
 }
-.caps-permission-grid-col-state {
-  width: 5rem;
+.caps-permission-grid-col-mark {
+  width: 1.5rem;
 }
 .caps-permission-grid-col-scope {
-  width: 28%;
+  width: 9rem;
+}
+.caps-permission-grid-col-state {
+  width: 6rem;
 }
 .caps-permission-grid-col-control {
-  width: 5.5rem;
-}
-.caps-permission-grid thead th {
-  padding: var(--spacing-xs) var(--spacing-md);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-align: start;
-  text-transform: uppercase;
-  opacity: 0.7;
-  border-bottom: var(--border) solid var(--stipe-hairline-quiet);
+  width: 3rem;
 }
 .caps-permission-grid tbody td,
 .caps-permission-grid tbody th {
-  padding: var(--spacing-xs) var(--spacing-md);
+  height: 2rem;
+  padding: 0 var(--spacing-xs);
   text-align: start;
   vertical-align: middle;
   font-weight: 400;
@@ -71,140 +42,122 @@
 .caps-permission-grid tbody tr:last-child > * {
   border-bottom: 0;
 }
-.caps-permission-grid-index {
-  width: 5.5rem;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-.caps-permission-grid-index > span {
-  display: block;
-}
-.caps-permission-grid-index {
-  overflow: hidden;
-}
-.caps-permission-grid-group {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-.caps-permission-grid-capability {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-.caps-permission-grid-mark {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 1.75rem;
+/* The section label: a plain small heading on the sheet's own left edge. */
+.caps-permission-grid .caps-permission-grid-section > th {
   height: 1.75rem;
+  padding-inline: var(--spacing-xs);
+  border-bottom: 0;
+  color: var(--stipe-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.caps-permission-grid tbody + tbody .caps-permission-grid-section > th {
+  height: 2.5rem;
+  vertical-align: bottom;
+}
+.caps-permission-grid-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-selector);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.caps-permission-grid-toggle:hover {
+  color: var(--color-base-content);
+}
+.caps-permission-grid-toggle:focus-visible {
+  outline: 2px solid var(--caps-focus-ring);
+  outline-offset: 2px;
+}
+.caps-permission-grid-toggle > svg {
+  flex: none;
+  transition: transform var(--stipe-motion-fast) ease;
+}
+.caps-permission-grid-toggle[aria-expanded="true"] > svg {
+  transform: rotate(90deg);
+}
+.caps-permission-grid tbody td.caps-permission-grid-mark {
+  line-height: 0;
 }
 .caps-permission-grid-mark svg {
-  width: 100%;
-  height: 100%;
-}
-.caps-permission-grid-state {
-  display: inline-block;
-  padding: 0 var(--spacing-xs);
-  border: var(--border) solid var(--color-base-content);
-  border-radius: var(--radius-selector);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.caps-permission-grid-state[data-state="allowed"] {
-  color: var(--color-base-100);
-  background: var(--color-base-content);
-}
-.caps-permission-grid-state[data-state="denied"] {
-  opacity: 0.6;
+  display: block;
+  width: 1rem;
+  height: 1rem;
 }
 .caps-permission-grid tr[data-state="denied"] .caps-permission-grid-mark {
-  opacity: 0.45;
+  opacity: 0.55;
+}
+.caps-permission-grid-name,
+.caps-permission-grid-scope {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .caps-permission-grid-scope {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.8;
+  color: var(--stipe-fg-muted);
+  font-size: 0.8125rem;
 }
-/* Narrow sheets keep action and target together, with state and the caller's
-     labelled control alongside. Table semantics remain the same at both sizes. */
+.caps-permission-grid-state {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 1.25rem;
+  padding: 0 var(--spacing-xs);
+  border: var(--border) solid
+    color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  border-radius: var(--radius-selector);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.caps-permission-grid-state[data-state="allowed"] {
+  border-color: transparent;
+  color: var(--color-base-content);
+  background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+}
+.caps-permission-grid-state[data-state="denied"] {
+  color: var(--stipe-fg-muted);
+}
+.caps-permission-grid tbody td.caps-permission-grid-control {
+  text-align: end;
+  line-height: 0;
+}
+/* A narrow sheet keeps one line per row: mark, name, scope, state, control. */
 @container (width <= 30rem) {
-  .caps-permission-grid thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   .caps-permission-grid table,
   .caps-permission-grid tbody {
     display: block;
   }
-  .caps-permission-grid tbody tr {
+  .caps-permission-grid tbody tr[data-state] {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: var(--spacing-sm);
+    grid-template-columns: 1rem minmax(0, 3fr) minmax(0, 2fr) auto auto;
+    column-gap: var(--spacing-xs);
     align-items: center;
-    padding: var(--spacing-sm) var(--spacing-md);
+    height: 2rem;
+    padding-inline: var(--spacing-xs);
     border-bottom: var(--border) solid var(--stipe-hairline-quiet);
   }
-  .caps-permission-grid tbody tr:last-child {
+  .caps-permission-grid tbody tr[data-state]:last-child {
     border-bottom: 0;
   }
-  .caps-permission-grid tbody tr > :is(th, td) {
+  .caps-permission-grid tbody tr[data-state] > :is(th, td) {
+    height: auto;
     min-width: 0;
     padding: 0;
     border: 0;
   }
-  .caps-permission-grid-index {
-    display: none;
+  .caps-permission-grid tbody .caps-permission-grid-section {
+    display: block;
   }
-  .caps-permission-grid tbody th {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .caps-permission-grid tbody .caps-permission-grid-scope {
-    grid-column: 1;
-    grid-row: 2;
-    padding-top: var(--spacing-2xs);
-    padding-inline-start: var(--spacing-2xl);
-    overflow-wrap: anywhere;
-  }
-  .caps-permission-grid-state-cell {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .caps-permission-grid-control-cell {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-  .caps-permission-grid-mark {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  .caps-permission-grid-title,
-  .caps-permission-grid-state,
   .caps-permission-grid-scope {
-    font-family: inherit;
     font-size: 0.75rem;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-  .caps-permission-grid-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-  .caps-permission-grid-control {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--caps-touch-target, 2.75rem);
   }
 }

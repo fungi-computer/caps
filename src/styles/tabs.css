@@ -19,9 +19,10 @@
       color-mix(in oklab, var(--color-base-content) 10%, transparent);
 }
 .caps-tabs-segmented > .tab {
-  min-height: 2.5rem;
+  min-height: 1.75rem;
   height: auto;
-  padding-inline: var(--spacing-md);
+  padding-inline: var(--spacing-sm);
+  font-size: 0.875rem;
   border-radius: var(--radius-selector);
   color: var(--color-base-content);
   font-weight: 650;
@@ -55,4 +56,10 @@
 .caps-tabs-segmented > .tab:focus-visible {
   outline: 2px solid var(--color-info);
   outline-offset: 1px;
+}
+/* A thumb needs the full touch target; the compact height is for fine pointers. */
+@media (pointer: coarse) {
+  .caps-tabs-segmented > .tab {
+    min-height: 2.75rem;
+  }
 }

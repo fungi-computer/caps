@@ -27,7 +27,6 @@ type PermissionGridRow = Readonly<{
   id: string;
   mark: ReactNode;
   label: string;
-  group?: string;
   state: PermissionState;
   stateLabel: string;
   scope: string;
@@ -39,13 +38,30 @@ One capability row.
 
 ---
 
+### PermissionGridSection
+
+```ts
+type PermissionGridSection = Readonly<{
+  id: string;
+  label?: ReactNode;
+  rows: readonly PermissionGridRow[];
+  collapse?: Readonly<{
+    open: boolean;
+    onOpenChange: (open) => void;
+  }>;
+}>;
+```
+
+A run of rows under one small label.
+
+---
+
 ### PermissionGridProps
 
 ```ts
 type PermissionGridProps = Readonly<{
-  caption: ReactNode;
-  summary?: ReactNode;
-  rows: readonly PermissionGridRow[];
+  caption: string;
+  sections: readonly PermissionGridSection[];
   headings?: Readonly<{
     capability: string;
     state: string;
@@ -66,7 +82,7 @@ Props accepted by PermissionGrid.
 function PermissionGrid(__namedParameters): Element;
 ```
 
-Product-neutral, dense capability sheet: one row per capability.
+Product-neutral, dense capability sheet: one line per capability.
 
 #### Parameters
 
