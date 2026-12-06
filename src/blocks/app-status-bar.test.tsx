@@ -1,7 +1,11 @@
 import { act, createRef } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, requireValue } from "../test-utils/index.js";
-import { AppStatusBar, StatusBarChip } from "./app-status-bar.js";
+import {
+  AppStatusBar,
+  StatusBarChip,
+  StatusBarGrip,
+} from "./app-status-bar.js";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,4 +78,28 @@ it("serves as a menu trigger and reports the open menu", () => {
     branch.click();
   });
   expect(branch.getAttribute("aria-expanded")).toBe("true");
+});
+
+it("ends the bar with a named, focusable resize grip that forwards pointer props", () => {
+  const onPointerDown = vi.fn();
+  const view = render(
+    <AppStatusBar
+      end="Saved"
+      grip={<StatusBarGrip onPointerDown={onPointerDown} />}
+    >
+      <StatusBarChip label="Ports" />
+    </AppStatusBar>,
+  );
+  const bar = requireValue(view.container.querySelector("footer"), "bar");
+  const grip = requireValue(
+    bar.querySelector<HTMLButtonElement>('button[aria-label="Resize window"]'),
+    "grip",
+  );
+  expect(bar.lastElementChild).toBe(grip);
+  expect(grip.getAttribute("type")).toBe("button");
+  expect(grip.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  act(() => {
+    grip.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+  });
+  expect(onPointerDown).toHaveBeenCalledOnce();
 });

@@ -222,7 +222,7 @@ export function WindowHeader({
           type="button"
           data-caps-window-handle
           className={cn("caps-window-title", handleProps.className)}
-          title={label}
+          title={handleProps.title ?? label}
           {...(trail ? { "aria-label": label } : {})}
         >
           {content}

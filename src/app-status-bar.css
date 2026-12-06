@@ -74,6 +74,41 @@
     text-overflow: ellipsis;
   }
 
+  /*
+   * The resize grip: three short diagonal strokes in the bar's far corner, in
+   * the muted ink and a little stronger under the pointer or focus. It sits
+   * inside the row's 1.5rem height, so the bar never grows.
+   */
+  .caps-app-status-bar-grip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: auto calc(var(--spacing-xs) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-selector);
+    background: none;
+    color: var(--stipe-fg-muted);
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+
+  .caps-app-status-bar-end + .caps-app-status-bar-grip {
+    margin-inline-start: 0;
+  }
+
+  .caps-app-status-bar-grip:hover {
+    color: var(--caps-app-status-bar-fg, var(--color-base-content));
+  }
+
+  .caps-app-status-bar-grip:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: -2px;
+  }
+
   /* The picker may shrink and truncate its label before the bar overflows. */
   .caps-status-bar-picker {
     flex: 0 1 auto;

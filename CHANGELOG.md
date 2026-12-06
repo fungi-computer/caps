@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.17.0
+
+### Minor Changes
+
+- Changes since 0.16.0:
+
+  - feat(caps): add a visible resize grip to the App window footer
+  - fix(tourtois): keep resize zones off the window's own controls
+
 ## 0.16.0
 
 ### Minor Changes

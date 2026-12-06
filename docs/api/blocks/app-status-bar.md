@@ -24,6 +24,7 @@ Props accepted by AppStatusBar.
 | ------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `attachment?` | `ReactNode` | What this window is attached to: a StatusBarPicker, or a plain AppStatusItem when it cannot be changed. Every App keeps it first. |
 | `end?`        | `ReactNode` | Readouts held at the far end, such as save state.                                                                                 |
+| `grip?`       | `ReactNode` | A StatusBarGrip, always the last thing in the row.                                                                                |
 
 ---
 
@@ -179,6 +180,21 @@ Props accepted by StatusBarChip.
 | `expanded?` | `boolean`   | Disclosure state for a chip that opens a menu or panel. A boolean adds `aria-expanded` and fills the chip while open. |
 
 ## Variables
+
+### StatusBarGrip
+
+```ts
+const StatusBarGrip: ForwardRefExoticComponent<
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type"> &
+    RefAttributes<HTMLButtonElement>
+>;
+```
+
+The window's resize grip: a small diagonal mark at the bar's far corner. The
+host spreads its pointer props onto it and owns the geometry; the button takes
+the arrow keys through the host, so it stays focusable.
+
+---
 
 ### StatusBarChip
 

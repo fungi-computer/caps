@@ -20,6 +20,8 @@ export type AppStatusBarProps = HTMLAttributes<HTMLElement> & {
   attachment?: ReactNode;
   /** Readouts held at the far end, such as save state. */
   end?: ReactNode;
+  /** A StatusBarGrip, always the last thing in the row. */
+  grip?: ReactNode;
 };
 
 /**
@@ -29,6 +31,7 @@ export type AppStatusBarProps = HTMLAttributes<HTMLElement> & {
 export function AppStatusBar({
   attachment,
   end,
+  grip,
   children,
   className,
   ...props
@@ -49,9 +52,44 @@ export function AppStatusBar({
           {end}
         </span>
       )}
+      {grip}
     </footer>
   );
 }
+
+/**
+ * The window's resize grip: a small diagonal mark at the bar's far corner.
+ * The host spreads its pointer props onto it and owns the geometry; the
+ * button takes the arrow keys through the host, so it stays focusable.
+ */
+export const StatusBarGrip = forwardRef<
+  HTMLButtonElement,
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type">
+>(function StatusBarGrip({ className, ...props }, ref) {
+  return (
+    <button
+      aria-label="Resize window"
+      {...props}
+      ref={ref}
+      type="button"
+      className={cn("caps-app-status-bar-grip", className)}
+    >
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 12 12"
+        width="12"
+        height="12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      >
+        <path d="M11 9 9 11M11 5 5 11M11 1 1 11" />
+      </svg>
+    </button>
+  );
+});
 
 /** One quiet status readout. */
 export function AppStatusItem({
