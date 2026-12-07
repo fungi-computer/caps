@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.18.0
+
+### Minor Changes
+
+- Changes since 0.17.1:
+
+  - fix(caps): keep disabled command hints hoverable
+  - feat(bonsai): bring files diff and merge readiness together
+
 ## 0.17.1
 
 ### Patch Changes

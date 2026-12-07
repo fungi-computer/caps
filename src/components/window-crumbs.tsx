@@ -30,6 +30,8 @@ export type WindowCommand = {
   /** A menu item that removes or discards something. */
   tone?: "destructive";
   disabled?: boolean;
+  /** Plain-language reason for an unavailable command. */
+  hint?: string;
 };
 
 /** A quiet fact about the view: muted text led by the Caps status bead. */
@@ -219,7 +221,8 @@ export function WindowCommands({
             key={command.id}
             icon={<Play />}
             aria-label={command.label}
-            title={command.label}
+            title={command.hint ?? command.label}
+            style={command.hint ? { pointerEvents: "auto" } : undefined}
             variant={command.variant ?? "ghost"}
             disabled={command.disabled === true}
             onClick={() => {
@@ -231,6 +234,8 @@ export function WindowCommands({
             key={command.id}
             size="xs"
             variant={command.variant ?? "outline"}
+            title={command.hint}
+            style={command.hint ? { pointerEvents: "auto" } : undefined}
             disabled={command.disabled === true}
             onClick={() => {
               onAction?.(command.id);

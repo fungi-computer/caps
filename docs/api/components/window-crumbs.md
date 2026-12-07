@@ -94,6 +94,14 @@ A menu item that removes or discards something.
 optional disabled?: boolean;
 ```
 
+##### hint?
+
+```ts
+optional hint?: string;
+```
+
+Plain-language reason for an unavailable command.
+
 ---
 
 ### WindowStatus
