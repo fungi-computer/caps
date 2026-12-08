@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import process from "node:process";
 import { URL } from "node:url";
 import { chromium } from "playwright";
 import { launchIsolatedChromium } from "../../../tooling/proof-runner/isolated-chromium.mjs";
@@ -206,6 +208,48 @@ try {
   }
   if (failures.length)
     throw new AggregateError(failures, "Window header hit-routing failures");
+  // A window header is 32px or less, border included, floating or tiled.
+  const headerShots = process.env.CAPS_WINDOW_HEADER_SHOTS;
+  if (headerShots) await mkdir(headerShots, { recursive: true });
+  for (const [placement, width] of [
+    ["floating", 1280],
+    ["tiled", 1280],
+    ["floating", 400],
+    ["tiled", 400],
+  ]) {
+    await page.setViewportSize({ width, height: 600 });
+    const header = renderToStaticMarkup(
+      createElement(WindowHeader, {
+        title: "Shed",
+        handleProps: {},
+        actions: createElement(WindowActions, {
+          title: "Shed",
+          onClose: () => undefined,
+          onMinimize: () => undefined,
+          onToggleMaximize: () => undefined,
+        }),
+      }),
+    );
+    await page.setContent(
+      `<div style="padding:16px"><section class="caps-window" data-floating="${placement === "floating"}" style="width:${width === 400 ? 360 : 640}px;height:240px">${header}<div class="caps-window-body">Body</div></section></div>`,
+    );
+    await page.addStyleTag({
+      content: await readFile(
+        new URL("../dist/styles.css", import.meta.url),
+        "utf8",
+      ),
+    });
+    const box = await page.locator(".caps-window-header").boundingBox();
+    assert.ok(box, `${placement} ${width} header renders`);
+    assert.ok(
+      box.height <= 32,
+      `${placement} window header at ${width}px is ${box.height}px`,
+    );
+    if (headerShots)
+      await page.screenshot({
+        path: join(headerShots, `${placement}-${width}.png`),
+      });
+  }
   // The existing theme-inheritance proof owns its original desktop viewport.
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.setContent(`<div data-theme="field-guide">

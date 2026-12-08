@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.18.2
+
+### Patch Changes
+
+- Changes since 0.18.1:
+
+  - fix(caps): fit a window header's border inside its 32px
+
 ## 0.18.1
 
 ### Patch Changes

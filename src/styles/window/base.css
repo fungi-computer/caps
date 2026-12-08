@@ -92,6 +92,7 @@
     );
   }
   .caps-window-header {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: var(--spacing-2xs);
@@ -120,7 +121,8 @@
     min-width: 0;
     flex: 1;
     align-self: stretch;
-    min-height: 32px;
+    /* The header's border sits inside its 32px, so the title leaves room for it. */
+    min-height: calc(32px - var(--border, 1px));
     text-align: left;
     padding: var(--spacing-xs) var(--spacing-md);
     font-size: var(--caps-window-path-size, 11px);
