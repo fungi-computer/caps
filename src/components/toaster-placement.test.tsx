@@ -25,7 +25,7 @@ function screenWidth(narrow: boolean): void {
   });
 }
 
-async function placement(): Promise<string | null | undefined> {
+async function placement(corner = false): Promise<string | null | undefined> {
   const host = document.createElement("section");
   document.body.append(host);
   hosts.push(host);
@@ -39,7 +39,7 @@ async function placement(): Promise<string | null | undefined> {
         tooltip: make(),
       }}
     >
-      <Toaster />
+      <Toaster corner={corner} />
     </OverlayRoot>,
   );
   act(() => {
@@ -61,4 +61,14 @@ it("keeps a toast off the bottom edge on a phone, where the composer and a decis
 it("keeps a toast top-right on a wide screen", async () => {
   screenWidth(false);
   expect(await placement()).toBe("top");
+});
+
+it("puts a corner toast at the bottom on a wide screen, clear of window title bars and their close controls", async () => {
+  screenWidth(false);
+  expect(await placement(true)).toBe("bottom");
+});
+
+it("keeps a corner toast on the top edge on a phone", async () => {
+  screenWidth(true);
+  expect(await placement(true)).toBe("top");
 });

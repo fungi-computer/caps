@@ -44,6 +44,9 @@ const edges = {
   bottom: 16,
 };
 
+/** The corner's gap to the screen edge, matching the desktop shell's own notices. */
+const cornerOffset = 24;
+
 /** Sonner's own phone breakpoint: below it a toast spans the screen. */
 const narrowQuery = "(max-width: 600px)";
 
@@ -140,7 +143,19 @@ function useHeaderClearance(): number | null {
  * Colors come from the Stipe tokens in the cascade, so a `data-theme` switch
  * restyles open toasts; Sonner's own light and dark palettes are overridden.
  */
-export function Toaster({ className, ...props }: ToasterProps) {
+export function Toaster({
+  className,
+  corner = false,
+  ...props
+}: ToasterProps & {
+  /**
+   * Sit in the bottom-right corner on a wide screen. A shell that lays the
+   * windows out beneath its own toasts uses this: the top-right edge is where
+   * a window's title and close controls are, and a toast there covers them.
+   * A phone keeps the top edge, clear of the composer at the bottom.
+   */
+  corner?: boolean;
+}) {
   const root = useOverlayRoot("toast");
   const narrow = useNarrowScreen();
   const clearance = useHeaderClearance();
@@ -155,10 +170,12 @@ export function Toaster({ className, ...props }: ToasterProps) {
       // The composer and a decision card sit at the bottom of a phone, so a
       // toast there hides what the person must answer. On a phone it spans the
       // top edge, below the safe area, and swipes away upward.
-      position={narrow ? "top-center" : "top-right"}
+      position={narrow ? "top-center" : corner ? "bottom-right" : "top-right"}
       swipeDirections={narrow ? ["top"] : ["right", "top"]}
       mobileOffset={{ ...edges, left: 16, right: 16 }}
-      offset={{ ...edges, left: 16, right: 16 }}
+      offset={
+        corner && !narrow ? cornerOffset : { ...edges, left: 16, right: 16 }
+      }
       gap={8}
       icons={{
         close: <X aria-hidden="true" size={12} />,

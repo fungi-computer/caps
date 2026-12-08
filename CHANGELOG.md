@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.18.1
+
+### Patch Changes
+
+- Changes since 0.18.0:
+
+  - fix(hub): keep the Computer failure toast off the windows' title bars
+
 ## 0.18.0
 
 ### Minor Changes

@@ -44,9 +44,9 @@ restyles open toasts; Sonner's own light and dark palettes are overridden.
 
 #### Parameters
 
-| Parameter           | Type           |
-| ------------------- | -------------- |
-| `__namedParameters` | `ToasterProps` |
+| Parameter           | Type                      |
+| ------------------- | ------------------------- |
+| `__namedParameters` | `ToasterProps` & `object` |
 
 #### Returns
 
