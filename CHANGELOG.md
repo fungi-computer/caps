@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.1
+
+### Patch Changes
+
+- Changes since 0.20.0:
+
+  - fix(caps): draw no underline under App bar icons
+
 ## 0.20.0
 
 ### Minor Changes

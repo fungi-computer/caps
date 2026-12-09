@@ -186,21 +186,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.caps-app-bar-button[data-running="true"]::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  width: 10px;
-  height: 2px;
-  border-radius: var(--radius-full);
-  background: color-mix(in oklab, var(--color-base-content) 35%, transparent);
-}
 .caps-app-bar-button[data-active="true"] {
   background: var(--color-base-200);
-}
-.caps-app-bar-button[data-active="true"]::after {
-  width: 16px;
-  background: var(--color-base-content);
 }
 .caps-app-bar-icon {
   display: grid;

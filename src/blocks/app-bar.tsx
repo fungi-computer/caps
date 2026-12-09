@@ -121,7 +121,6 @@ function AppBarItemView({
         title={item.label}
         aria-pressed={available ? undefined : item.active === true}
         data-active={item.active === true ? "true" : undefined}
-        data-running={available ? undefined : "true"}
         tabIndex={tabIndex}
         onClick={onSelect}
         onPointerEnter={() => {
