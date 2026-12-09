@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.20.0
+
+### Minor Changes
+
+- Changes since 0.19.0:
+
+  - feat(caps): show a notice action once when its row is expanded
+  - feat(caps): show a notice row's full cause when expanded
+  - feat(caps): seat the notice tray above an App window's status bar
+  - feat(caps): add notice toaster, bell and tray blocks
+
 ## 0.19.0
 
 ### Minor Changes

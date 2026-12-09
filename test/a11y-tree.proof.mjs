@@ -77,3 +77,44 @@ test("error toast announces the failure and recovery detail", async ({
             - text: Couldn’t upload image Connection interrupted. Your original file is safe.
     `);
 });
+
+test("notice toast names its cause once and has one live region", async ({
+  page,
+}) => {
+  await page.goto("/?story=blocks--notices--cause-and-reference&mode=preview");
+  const region = page.getByRole("region", { name: "Notifications alt+T" });
+  await expect(region).toMatchAriaSnapshot(`
+    - region "Notifications alt+T":
+      - list:
+        - listitem:
+          - button "Dismiss Couldn't save"
+          - paragraph:
+            - button "Copy reference ref_7f3a91c2": Ref ref_7f3a91c2
+  `);
+  await expect(page.locator("[aria-live]")).toHaveCount(1);
+  await expect(page.locator("[aria-live]")).toHaveAttribute(
+    "aria-live",
+    "polite",
+  );
+});
+
+test("notification bell opens a dialog of one-line rows", async ({ page }) => {
+  await page.goto("/?story=blocks--notices--bell-unread&mode=preview");
+  const bell = page.getByRole("button", { name: "Notifications, 3 unread" });
+  await expect(bell).toHaveAttribute("aria-haspopup", "dialog");
+  await expect(bell).toHaveAttribute("aria-expanded", "false");
+  await bell.click();
+  await expect(bell).toHaveAttribute("aria-expanded", "true");
+  const dialog = page.getByRole("dialog", { name: "Notifications" });
+  await expect(dialog).toBeVisible();
+  const heights = await dialog
+    .locator(".caps-status-tray-item")
+    .evaluateAll((rows) =>
+      rows.map((row) => row.getBoundingClientRect().height),
+    );
+  expect(heights.length).toBe(3);
+  for (const height of heights) expect(height).toBeLessThanOrEqual(32);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(bell).toBeFocused();
+});

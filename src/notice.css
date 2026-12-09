@@ -1,0 +1,289 @@
+/*
+ * Notices: the toast plate and the notification menu. Rows stay one 32px line;
+ * the dot is the only status mark (never a "!"). Fades are opacity only.
+ */
+@layer utilities {
+  .caps-notice-toast {
+    display: grid;
+    gap: var(--spacing-2xs);
+    width: min(22.5rem, 100%);
+    padding: var(--spacing-sm);
+    border: var(--border) solid var(--stipe-hairline-quiet);
+    border-radius: var(--radius-box);
+    background: var(--stipe-surface-raised);
+    box-shadow: 0 0.25rem 0.75rem
+      color-mix(
+        in oklab,
+        var(--color-base-content) calc(var(--depth) * 14%),
+        transparent
+      );
+    color: var(--color-base-content);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  .caps-notice-toast[data-tone="error"] {
+    border-color: color-mix(in oklab, var(--color-error) 40%, transparent);
+  }
+
+  .caps-notice-toast[data-tone="warning"] {
+    border-color: color-mix(in oklab, var(--color-warning) 40%, transparent);
+  }
+
+  .caps-notice-toast[data-tone="success"] {
+    border-color: color-mix(in oklab, var(--color-success) 35%, transparent);
+  }
+
+  .caps-notice-head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  .caps-notice-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .caps-notice-count {
+    color: var(--stipe-fg-muted);
+    font-weight: 500;
+  }
+
+  .caps-notice-source {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-2xs);
+    max-width: 8rem;
+    overflow: hidden;
+    color: var(--stipe-fg-muted);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .caps-notice-source-icon {
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .caps-notice-source-icon > svg,
+  .caps-notice-source-icon > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .caps-notice-cause {
+    margin: 0;
+    padding-inline-start: calc(var(--spacing-sm) + var(--spacing-xs));
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .caps-notice-ref {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--stipe-fg-muted);
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .caps-notice-ref:hover {
+    color: var(--color-base-content);
+    text-decoration: underline;
+  }
+
+  .caps-notice-ref:focus-visible {
+    outline: 2px solid var(--caps-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .caps-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    padding-block-start: var(--spacing-2xs);
+    padding-inline-start: calc(var(--spacing-sm) + var(--spacing-xs));
+  }
+
+  /* The bell sits at the end of the 32px menu bar and never moves. */
+  .caps-notice-menu {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .caps-notice-bell-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .caps-notice-bell.caps-button-menubar {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .caps-notice-bell-dot {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-end: 0.125rem;
+    pointer-events: none;
+  }
+
+  .caps-popover.caps-notice-panel {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: min(22.5rem, calc(100vw - 2rem));
+    max-height: 60vh;
+    gap: var(--spacing-2xs);
+    padding: var(--spacing-xs);
+    outline: none;
+    overflow: hidden;
+  }
+
+  .caps-notice-panel-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-xs);
+    height: 2rem;
+    padding-inline-start: var(--spacing-xs);
+  }
+
+  .caps-notice-panel-title {
+    margin-inline-end: auto;
+    font-size: var(--text-sm);
+    font-weight: 650;
+  }
+
+  .caps-notice-scroll {
+    min-height: 0;
+    max-height: calc(60vh - 3rem);
+  }
+
+  .caps-notice-item {
+    --caps-status-tray-row-height: 2rem;
+  }
+
+  .caps-notice-item .caps-status-tray-item {
+    height: 2rem;
+    min-height: 0;
+    padding-block: 0;
+    cursor: pointer;
+  }
+
+  .caps-notice-item[data-resolved="true"] {
+    color: var(--stipe-fg-muted);
+  }
+
+  .caps-notice-row-toggle {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .caps-notice-row-toggle:focus-visible {
+    outline: 2px solid var(--caps-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .caps-notice-row-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .caps-notice-row-icon > span > svg,
+  .caps-notice-row-icon > span > img {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .caps-notice-row-dot {
+    display: inline-flex;
+    position: absolute;
+    inset-block-end: -0.125rem;
+    inset-inline-end: -0.25rem;
+  }
+
+  .caps-notice-detail {
+    display: grid;
+    gap: var(--spacing-2xs);
+    padding: var(--spacing-2xs) var(--spacing-xs) var(--spacing-xs);
+    padding-inline-start: calc(
+      var(--spacing-lg) + var(--spacing-sm) + 2 * var(--spacing-xs)
+    );
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    font-size: var(--text-xs);
+  }
+
+  .caps-notice-detail p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .caps-notice-detail-ref {
+    font-family: var(--font-mono);
+  }
+
+  .caps-notice-detail .caps-notice-actions {
+    padding-inline-start: 0;
+  }
+
+  /* Above a status bar the tray is as wide as the bar allows, never wider. */
+  .caps-popover.caps-notice-panel[data-side="top"] {
+    width: min(22.5rem, 100%);
+  }
+
+  .caps-notice-row-icon[data-bare] .caps-notice-row-dot {
+    position: static;
+  }
+
+  /* A phone: the desktop menu spans the screen under the bar with 16px gutters.
+     An App's tray stays above its status bar, inside its window. */
+  @media (max-width: 600px) {
+    .caps-popover.caps-notice-panel[data-side="bottom"] {
+      position: fixed;
+      inset-block-start: calc(var(--caps-notice-bar-height, 32px) + 0.5rem);
+      inset-inline-start: 1rem;
+      inset-inline-end: 1rem;
+      width: auto;
+    }
+  }
+}
+
+/* Unlayered on purpose: Sonner's own sheet is injected unlayered at runtime.
+   Toasts fade in and out; they never slide, scale or lift. */
+.caps-notice-toaster[data-sonner-toaster] [data-sonner-toast] {
+  --caps-notice-fade: calc(var(--stipe-motion-fast) * 1.25);
+  transition-property: opacity;
+  transition-duration: var(--caps-notice-fade);
+}
+
+.caps-notice-toaster[data-sonner-toaster]
+  [data-sonner-toast][data-removed="true"] {
+  transition-duration: var(--caps-notice-fade);
+}

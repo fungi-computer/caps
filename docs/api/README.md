@@ -23,6 +23,9 @@
 | [blocks/listing-detail](blocks/listing-detail.md)                                   | -           |
 | [blocks/loading-state](blocks/loading-state.md)                                     | -           |
 | [blocks/mosaic](blocks/mosaic.md)                                                   | -           |
+| [blocks/notice-menu](blocks/notice-menu.md)                                         | -           |
+| [blocks/notice-toaster](blocks/notice-toaster.md)                                   | -           |
+| [blocks/notice](blocks/notice.md)                                                   | -           |
 | [blocks/permission-grid](blocks/permission-grid.md)                                 | -           |
 | [blocks/pricing-card](blocks/pricing-card.md)                                       | -           |
 | [blocks/release-tag](blocks/release-tag.md)                                         | -           |

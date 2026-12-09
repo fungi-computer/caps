@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -402,6 +402,18 @@
       "types": "./dist/blocks/app-status-bar.d.ts",
       "import": "./dist/blocks/app-status-bar.js"
     },
+    "./blocks/notice": {
+      "types": "./dist/blocks/notice.d.ts",
+      "import": "./dist/blocks/notice.js"
+    },
+    "./blocks/notice-toaster": {
+      "types": "./dist/blocks/notice-toaster.d.ts",
+      "import": "./dist/blocks/notice-toaster.js"
+    },
+    "./blocks/notice-menu": {
+      "types": "./dist/blocks/notice-menu.d.ts",
+      "import": "./dist/blocks/notice-menu.js"
+    },
     "./blocks/status-tray": {
       "types": "./dist/blocks/status-tray.d.ts",
       "import": "./dist/blocks/status-tray.js"
@@ -482,6 +494,7 @@
     "src/fonts-display.css",
     "src/fonts-mono.css",
     "src/status-tray.css",
+    "src/notice.css",
     "src/app-status-bar.css",
     "src/first-run.css"
   ],

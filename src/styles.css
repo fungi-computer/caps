@@ -8,6 +8,7 @@
  */
 @import "@fungi.computer/stipe/styles.css";
 @import "./status-tray.css";
+@import "./notice.css";
 @import "./app-status-bar.css";
 @import "./first-run.css";
 

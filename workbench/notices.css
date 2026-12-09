@@ -1,0 +1,40 @@
+.caps-notice-story {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-md);
+  min-height: 34rem;
+  padding: var(--spacing-md);
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+}
+
+.caps-notice-story-bar {
+  --caps-notice-bar-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2rem;
+  padding-inline: var(--spacing-sm);
+  border-radius: var(--radius-field);
+  background: var(--color-base-300);
+  font-size: var(--text-xs);
+}
+
+.caps-notice-story-body {
+  max-width: 40rem;
+  font-size: var(--text-sm);
+}
+
+/* A stand-in App window: its own box holds the status bar and the toasts. */
+.caps-notice-story-window {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 24rem;
+  max-width: 40rem;
+  padding: var(--spacing-md);
+  border: var(--border) solid var(--stipe-hairline);
+  border-radius: var(--radius-box);
+  background: var(--color-base-100);
+  contain: layout paint;
+}
