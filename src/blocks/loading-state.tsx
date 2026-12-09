@@ -9,6 +9,7 @@ import {
 import { Button } from "../components/button.js";
 import { Loader, type LoaderVariant } from "../components/loader.js";
 import { cn } from "../lib/cn.js";
+import { FADE_MS, MIN_SHOWN_MS, useShowAfter } from "../lib/show-after.js";
 
 /** How long a wait runs before LoadingState admits it is slow. */
 export const LOADING_SLOW_AFTER_MS = 8000;
@@ -20,6 +21,12 @@ export type LoadingStateProps = HTMLAttributes<HTMLDivElement> & {
   framed?: boolean;
   /** An App icon shown above the loader, for an App opening state. */
   icon?: ReactNode;
+  /**
+   * Milliseconds the wait stays silent before the state appears (see
+   * `useShowAfter`). Once it shows it stays at least 300ms and fades in over
+   * 150ms. Omit to show at once.
+   */
+  delayMs?: number;
   /** A second, quieter line under the message. */
   detail?: ReactNode;
   /** Blob size; `md` is the default for a window or pane. */
@@ -40,18 +47,25 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(
   function LoadingState(
     {
       className,
+      delayMs,
       detail,
       framed = true,
       icon,
       message,
       onRetry,
       size = "md",
+      style,
       slowAfterMs = LOADING_SLOW_AFTER_MS,
       variant = "line",
       ...props
     },
     ref,
   ) {
+    const delayed = delayMs !== undefined && delayMs > 0;
+    const shown = useShowAfter(true, {
+      delayMs: delayMs ?? 0,
+      minMs: delayed ? MIN_SHOWN_MS : 0,
+    });
     const [slow, setSlow] = useState(false);
     useEffect(() => {
       setSlow(false);
@@ -63,10 +77,17 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(
         globalThis.clearTimeout(timer);
       };
     }, [slowAfterMs, message]);
+    if (!shown) return null;
     return (
       <div
         {...props}
         className={cn("caps-loading-state", className)}
+        data-delayed={delayed || undefined}
+        style={
+          delayed
+            ? { animationDuration: `${String(FADE_MS)}ms`, ...style }
+            : style
+        }
         data-framed={framed ? undefined : "false"}
         data-icon={icon ? "" : undefined}
         data-size={size}

@@ -90,4 +90,23 @@ describe("LoadingState", () => {
     });
     expect(view.container.textContent).not.toContain("Still working");
   });
+
+  it("stays silent through the delay, then fades in and holds the minimum", () => {
+    vi.useFakeTimers();
+    const view = render(<LoadingState delayMs={150} message="Opening…" />);
+    expect(view.queryBySelector(".caps-loading-state")).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    const root = view.queryBySelector(".caps-loading-state");
+    expect(root?.getAttribute("data-delayed")).toBe("true");
+    expect(root?.style.animationDuration).toBe("150ms");
+  });
+
+  it("shows at once without a delay", () => {
+    const view = render(<LoadingState message="Opening…" />);
+    const root = view.queryBySelector(".caps-loading-state");
+    expect(root).not.toBeNull();
+    expect(root?.hasAttribute("data-delayed")).toBe(false);
+  });
 });

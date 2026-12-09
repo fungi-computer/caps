@@ -136,4 +136,5 @@
 | [lib/motion](lib/motion.md)                                                         | -           |
 | [lib/reorder-motion](lib/reorder-motion.md)                                         | -           |
 | [lib/seed-hash](lib/seed-hash.md)                                                   | -           |
+| [lib/show-after](lib/show-after.md)                                                 | -           |
 | [lib/tanstack-highlight](lib/tanstack-highlight.md)                                 | -           |

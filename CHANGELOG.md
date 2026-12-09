@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.19.0
+
+### Minor Changes
+
+- Changes since 0.18.3:
+
+  - feat(caps): show loading states after a delay and keep them a moment
+
 ## 0.18.3
 
 ### Patch Changes
