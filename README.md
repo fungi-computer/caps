@@ -9,6 +9,19 @@ Every piece above is a Caps component. Tourtois's System Settings dialog
 composes the window, sidebar, data list, choice cards and form, and the theme
 alone switches it between light and dark.
 
+## Why use it
+
+- Accessible building blocks, ready to use: buttons, fields, dialogs, menus,
+  comboboxes, a chat composer, an app bar and window frames.
+- One `data-theme` attribute restyles everything, with ten maintained palettes
+  such as `latte`, `mocha` and `field-guide`.
+- Pay only for what you use: every component has its own import path, with no
+  barrel file and no hidden provider.
+- Forms from a schema: `SchemaForm` validates, parses and labels the whole form
+  from one Effect Schema.
+- Your data stays yours: Caps renders and handles interaction, and never fetches
+  or navigates for you.
+
 <details>
 <summary>See it in the dark theme</summary>
 

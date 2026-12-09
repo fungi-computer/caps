@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.18.3
+
+### Patch Changes
+
+- Changes since 0.18.2:
+
+  - fix(caps): lead the readme with why to use it
+
+- Updated dependencies
+  - @fungi.computer/stipe@0.1.2
+
 ## 0.18.2
 
 ### Patch Changes

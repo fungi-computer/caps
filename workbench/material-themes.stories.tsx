@@ -115,3 +115,68 @@ export function Compare() {
     </div>
   );
 }
+
+const showcaseThemes = [
+  { id: "latte", label: "Latte" },
+  { id: "mocha", label: "Mocha" },
+  { id: "phosphor", label: "Phosphor" },
+  { id: "field-guide", label: "Field guide" },
+];
+const showcaseNames = [
+  "Garden laptop",
+  "Garden terminal",
+  "Garden studio",
+  "Greenhouse server",
+  "Field recorder",
+];
+
+/** The same Computer picker in four themes; only data-theme differs. */
+export function Showcase() {
+  const [query, setQuery] = useState("garden");
+  const [selected, setSelected] = useState<string | null>("Garden terminal");
+  const [checked, setChecked] = useState(true);
+  const items = showcaseNames.filter((name) =>
+    name.toLowerCase().includes(query.toLowerCase()),
+  );
+  return (
+    <div className="grid gap-lg md:grid-cols-2">
+      {showcaseThemes.map((theme) => (
+        <section
+          key={theme.id}
+          data-theme={theme.id}
+          aria-label={theme.label + " theme"}
+          className="grid min-w-0 content-start gap-md bg-base-200 p-lg text-base-content"
+        >
+          <h2 className="text-lg font-bold">{theme.label}</h2>
+          <Field label="Find a computer">
+            <Input
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+              }}
+            />
+          </Field>
+          <ScrollArea surface screen className="h-28">
+            <Listbox
+              aria-label={theme.label + " computers"}
+              items={items}
+              getKey={(item) => item}
+              getLabel={(item) => item}
+              value={selected}
+              onValueChange={setSelected}
+            />
+          </ScrollArea>
+          <Field label="Run commands on this Computer" orientation="horizontal">
+            <Checkbox
+              checked={checked}
+              onChange={(event) => {
+                setChecked(event.target.checked);
+              }}
+            />
+          </Field>
+          <Button>Connect</Button>
+        </section>
+      ))}
+    </div>
+  );
+}
