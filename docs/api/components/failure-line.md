@@ -32,6 +32,7 @@ Props accepted by FailureLine.
 | `dismissAriaLabel?` | `string`                | A more specific accessible name for Dismiss.                                         |
 | `count?`            | `number`                | How many times it failed; above 1 the line adds a "Failed" line with the count once. |
 | `density?`          | `"row"` \| `"tile"`     | `row` sits in a list or under a control; `tile` fills a media tile.                  |
+| `size?`             | `"sm"` \| `"xs"`        | `xs` sets the message in the extra-small text of dense thread rows.                  |
 | `role?`             | `"status"` \| `"alert"` | `status` is polite; use `alert` only for a single, urgent failure.                   |
 
 ## Variables

@@ -25,6 +25,8 @@ export type FailureLineProps = Omit<
   count?: number;
   /** `row` sits in a list or under a control; `tile` fills a media tile. */
   density?: "row" | "tile";
+  /** `xs` sets the message in the extra-small text of dense thread rows. */
+  size?: "sm" | "xs";
   /** `status` is polite; use `alert` only for a single, urgent failure. */
   role?: "status" | "alert";
 };
@@ -47,6 +49,7 @@ export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
       retryAriaLabel,
       retryLabel = "Retry",
       role = "status",
+      size = "sm",
       ...props
     },
     ref,
@@ -56,6 +59,7 @@ export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
         {...props}
         className={cn("caps-failure-line", className)}
         data-density={density}
+        data-size={size}
         ref={ref}
         role={role}
       >
@@ -73,7 +77,7 @@ export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
             {onRetry ? (
               <Button
                 aria-label={retryAriaLabel}
-                size="sm"
+                size={density === "row" ? "xs" : "sm"}
                 variant="outline"
                 onClick={onRetry}
               >
@@ -83,7 +87,7 @@ export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
             {onDismiss ? (
               <Button
                 aria-label={dismissAriaLabel}
-                size="sm"
+                size={density === "row" ? "xs" : "sm"}
                 variant="ghost"
                 onClick={onDismiss}
               >

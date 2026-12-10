@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.20.2
+
+### Patch Changes
+
+- Changes since 0.20.1:
+
+  - fix(caps): regenerate the failure line API docs
+  - fix(caps): center the failure dot on the line and match the goal text size
+  - fix(caps): align the failure row with the goal row
+
 ## 0.20.1
 
 ### Patch Changes

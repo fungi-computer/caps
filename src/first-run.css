@@ -84,6 +84,28 @@
     height: calc(1lh - 0.25em);
     margin-block-start: 0;
   }
+  /* A row's dot, copy and action share one box the height of its xs Button
+     (daisyUI size-field x 6), so a one-line message centers on the button and
+     a wrapped one keeps its dot on the first line. The dot sits in a 0.75rem
+     slot, the same slot ClientRows gives its dot, so both rows share a left edge. */
+  .caps-failure-line[data-density="row"] {
+    --caps-failure-line-action: 1.5rem;
+  }
+  .caps-failure-line[data-size="xs"] {
+    font-size: var(--text-xs);
+    line-height: 1rem;
+  }
+  /* The dot is centered on the whole line box, as ClientRows centers its glyph
+     on its leading-4 line, not on the letters' x-height. */
+  .caps-failure-line[data-density="row"] > .caps-status {
+    inline-size: 0.75rem;
+    justify-content: center;
+    height: 1lh;
+    margin-block-start: calc((var(--caps-failure-line-action) - 1lh) / 2);
+  }
+  .caps-failure-line[data-density="row"] .caps-failure-line-copy {
+    padding-block: calc((var(--caps-failure-line-action) - 1lh) / 2);
+  }
   .caps-failure-line-actions {
     display: flex;
     flex: none;
