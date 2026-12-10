@@ -69,6 +69,16 @@ Once a loading indicator shows, it stays at least this long, so it never blinks.
 
 ---
 
+### SLOW\_AFTER\_MS
+
+```ts
+const SLOW_AFTER_MS: 8000 = 8000;
+```
+
+A wait this long admits it is slow.
+
+---
+
 ### FADE\_MS
 
 ```ts

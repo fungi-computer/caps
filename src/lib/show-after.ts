@@ -6,6 +6,8 @@ export const SKELETON_DELAY_MS = 150;
 export const STATUS_DELAY_MS = 1000;
 /** Once a loading indicator shows, it stays at least this long, so it never blinks. */
 export const MIN_SHOWN_MS = 300;
+/** A wait this long admits it is slow. */
+export const SLOW_AFTER_MS = 8000;
 /** Opacity-only fade for a loading indicator appearing or leaving; never position. */
 export const FADE_MS = 150;
 

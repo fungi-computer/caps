@@ -9,10 +9,15 @@ import {
 import { Button } from "../components/button.js";
 import { Loader, type LoaderVariant } from "../components/loader.js";
 import { cn } from "../lib/cn.js";
-import { FADE_MS, MIN_SHOWN_MS, useShowAfter } from "../lib/show-after.js";
+import {
+  FADE_MS,
+  MIN_SHOWN_MS,
+  SLOW_AFTER_MS,
+  useShowAfter,
+} from "../lib/show-after.js";
 
 /** How long a wait runs before LoadingState admits it is slow. */
-export const LOADING_SLOW_AFTER_MS = 8000;
+export const LOADING_SLOW_AFTER_MS = SLOW_AFTER_MS;
 
 /** Props accepted by LoadingState. */
 export type LoadingStateProps = HTMLAttributes<HTMLDivElement> & {

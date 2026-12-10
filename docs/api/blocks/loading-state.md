@@ -37,7 +37,7 @@ Props accepted by LoadingState.
 ### LOADING\_SLOW\_AFTER\_MS
 
 ```ts
-const LOADING_SLOW_AFTER_MS: 8000 = 8000;
+const LOADING_SLOW_AFTER_MS: 8000 = SLOW_AFTER_MS;
 ```
 
 How long a wait runs before LoadingState admits it is slow.

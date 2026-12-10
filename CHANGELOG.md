@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.3
+
+### Patch Changes
+
+- Changes since 0.20.2:
+
+  - fix(caps): keep the slow-wait time beside the show-after timings
+
 ## 0.20.2
 
 ### Patch Changes
