@@ -3,6 +3,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireKey, render, requireValue } from "../test-utils/index.js";
 import { AppBar } from "./app-bar.js";
 import { OverlayRoot } from "../components/overlay-root.js";
+import { Toaster, toast } from "../components/toaster.js";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "../components/tooltip.js";
 
 afterEach(cleanup);
 
@@ -71,6 +77,57 @@ describe("AppBar", () => {
       );
     } finally {
       layer.remove();
+    }
+  });
+  it("stays open while a toast or a tooltip appears", async () => {
+    const toastLayer = document.createElement("div");
+    const tooltipLayer = document.createElement("div");
+    document.body.append(toastLayer, tooltipLayer);
+    try {
+      const { container } = render(
+        <OverlayRoot
+          containers={{
+            popover: null,
+            dialog: null,
+            toast: toastLayer,
+            tooltip: tooltipLayer,
+          }}
+          subscribeDismiss={() => () => undefined}
+        >
+          <Toaster />
+          <Tooltip defaultOpen>
+            <TooltipTrigger>Help</TooltipTrigger>
+            <TooltipContent>Help text</TooltipContent>
+          </Tooltip>
+          <AppBar
+            windows={[]}
+            launchers={[{ id: "files", label: "Files", onSelect: vi.fn() }]}
+            launcher={{ label: "Apps" }}
+          />
+        </OverlayRoot>,
+      );
+      const launcher = button(container, "Apps");
+      act(() => {
+        launcher.click();
+      });
+      expect(launcher.getAttribute("aria-expanded")).toBe("true");
+      expect(tooltipLayer.querySelector('[role="tooltip"]')).not.toBeNull();
+      act(() => {
+        toast("Saved");
+      });
+      await vi.waitFor(() => {
+        expect(toastLayer.textContent).toContain("Saved");
+      });
+      act(() => {
+        container.ownerDocument
+          .querySelector<HTMLElement>("button:not([aria-label])")
+          ?.focus();
+      });
+      expect(launcher.getAttribute("aria-expanded")).toBe("true");
+    } finally {
+      cleanup();
+      toastLayer.remove();
+      tooltipLayer.remove();
     }
   });
   it("keeps the dial in the caller's layer through focus and selection", () => {
