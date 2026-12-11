@@ -136,6 +136,15 @@
     justify-content: center;
   }
 
+  /* A touch-first device gets a full touch target for the bell, as the other
+     bar keys do. */
+  @media (pointer: coarse) {
+    .caps-notice-bell.caps-button-menubar {
+      width: var(--caps-touch-target);
+      height: var(--caps-touch-target);
+    }
+  }
+
   .caps-notice-bell-dot {
     position: absolute;
     inset-block-start: 0.125rem;

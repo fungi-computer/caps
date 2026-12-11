@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.4
+
+### Patch Changes
+
+- Changes since 0.20.3:
+
+  - fix(caps): give the notices bell a full touch target
+
 ## 0.20.3
 
 ### Patch Changes

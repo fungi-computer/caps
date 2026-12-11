@@ -59,11 +59,14 @@ async function visitStory(context, baseUrl, storyId) {
       ],
       "vishnu-portal--play-missing": [refused(404, "Not Found")],
       // These stories stage a refused catalog: every template shows and Use
-      // says why not.
+      // says why not, or the one Approve row asks for Git access.
       "trellis-first-run--template-cannot-save": [
         "The installed Apps could not be read LoadFailure: Trellis could not read data (denied)",
       ],
       "trellis-first-run--templates-blocked": [
+        "The installed Apps could not be read LoadFailure: Trellis could not read data (denied)",
+      ],
+      "trellis-first-run--needs-git-access": [
         "The installed Apps could not be read LoadFailure: Trellis could not read data (denied)",
       ],
       // The story stages a Surface Gill whose App cannot mount.
