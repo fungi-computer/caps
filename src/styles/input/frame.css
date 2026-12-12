@@ -23,11 +23,7 @@
         var(--stipe-linework),
         transparent calc(var(--depth) * 100%)
       ),
-      color-mix(
-        in oklab,
-        var(--color-base-content) calc(var(--depth) * 12%),
-        var(--stipe-linework)
-      )
+      color-mix(in oklab, var(--color-base-content) 24%, var(--color-base-200))
     );
   padding-inline: var(--spacing-lg);
   box-shadow:

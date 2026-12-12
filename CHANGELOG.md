@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.20.8
+
+### Patch Changes
+
+- Changes since 0.20.7:
+
+  - fix(caps): keep narrow permission names readable across hosts
+  - fix(tourtois): tighten settings layouts and show computer causes
+
 ## 0.20.7
 
 ### Patch Changes
