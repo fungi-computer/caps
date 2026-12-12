@@ -45,7 +45,7 @@ export const SettingsRows: Story = () => {
             orientation="horizontal"
             icon={<Sigil name="read" />}
             label="Team Git"
-            error="Couldn’t save. Try again."
+            error="Only a Team owner can change Git access."
           >
             <Select defaultValue="read">
               <option value="none">No access</option>

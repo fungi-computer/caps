@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.7
+
+### Patch Changes
+
+- Changes since 0.20.6:
+
+  - fix(hub): explain computer and team failures and tidy settings on phones
+
 ## 0.20.6
 
 ### Patch Changes
