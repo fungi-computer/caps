@@ -40,6 +40,16 @@ const windowMarkup = renderToStaticMarkup(
         { type: "button", className: "btn caps-button caps-button-filled" },
         "Take",
       ),
+      createElement(
+        "button",
+        {
+          type: "button",
+          className: "caps-keycap-button",
+          "data-density": "compact",
+          "data-compact-key": "",
+        },
+        "Rotate",
+      ),
     ),
     createElement(
       AppStatusBar,
@@ -74,6 +84,7 @@ async function measure(frame) {
       headerButton: height(".caps-window-header button"),
       statusBar: height(".caps-app-status-bar"),
       bodyButton: height(".caps-window > div .caps-button"),
+      compactKey: height("[data-compact-key]"),
     };
   });
 }
@@ -113,6 +124,7 @@ try {
     assert.ok(m.headerButton <= 32, `side-by-side button ${m.headerButton}`);
     assert.ok(m.statusBar <= 32, `side-by-side status bar ${m.statusBar}`);
     assert.ok(m.bodyButton <= 40, `side-by-side body button ${m.bodyButton}`);
+    assert.equal(m.compactKey, 32, `side-by-side compact key ${m.compactKey}`);
   }
 
   await desktop.close();
@@ -136,6 +148,11 @@ try {
   assert.ok(
     mouseRows.bodyButton <= 40,
     `390 mouse body button ${mouseRows.bodyButton}`,
+  );
+  assert.equal(
+    mouseRows.compactKey,
+    32,
+    `390 mouse compact key ${mouseRows.compactKey}`,
   );
   if (shots) await mousePage.screenshot({ path: join(shots, "mouse-390.png") });
   await mouse.close();
@@ -166,6 +183,10 @@ try {
   assert.ok(
     touchRows.bodyButton >= 44,
     `touch body button ${touchRows.bodyButton}`,
+  );
+  assert.ok(
+    touchRows.compactKey >= 44,
+    `touch compact key ${touchRows.compactKey}`,
   );
   if (shots) await touchPage.screenshot({ path: join(shots, "touch-390.png") });
   await touch.close();

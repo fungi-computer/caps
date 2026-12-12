@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.5
+
+### Patch Changes
+
+- Changes since 0.20.4:
+
+  - fix(caps): make the compact keycap 32px tall
+
 ## 0.20.4
 
 ### Patch Changes

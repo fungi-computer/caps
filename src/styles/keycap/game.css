@@ -1,7 +1,7 @@
 /* KeycapButton density="compact": the details-panel key. A row of them
      sizes each key to its legend; a grid still stretches them to its cells. */
 .caps-keycap-button[data-density="compact"] {
-  --caps-keycap-height: 2.25rem;
+  --caps-keycap-height: 2rem;
   --caps-keycap-width: auto;
   --caps-keycap-justify: center;
   --caps-keycap-font-size: var(--text-sm);

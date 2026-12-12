@@ -78,7 +78,7 @@ export type KeycapButtonProps = Omit<
   readout?: ReactNode;
   tone?: KeycapTone;
   /**
-   * `compact` is the details-panel key: 2.25rem high, centred `sm` label.
+   * `compact` is the details-panel key: 2rem high, centred `sm` label.
    * It sizes to its legend in a row and fills its cell in a grid.
    */
   density?: "regular" | "compact";
