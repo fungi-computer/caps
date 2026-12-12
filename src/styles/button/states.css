@@ -72,25 +72,27 @@
   transition-timing-function: var(--stipe-motion-ease);
 }
 
-/* Disabled means the same filled key, dimmed; validation does not change its role.
-     A theme whose keys sit on a hard drop may instead set a disabled plate:
-     its own face, ink, edge and drop at full opacity. */
-.caps-button-filled:is(:disabled, [aria-disabled="true"]),
+/* Disabled means the same filled key, quieter: a dimmed face under ink that
+   stays readable on it. Dimming the whole key left its label unreadable on a
+   dark panel. A theme whose keys sit on a hard drop may instead set a disabled
+   plate: its own face, ink, edge and drop. */
 .caps-keycap-button:is(:disabled, [aria-disabled="true"]) {
   opacity: var(--caps-button-disabled-opacity, 0.45);
 }
 .caps-button-filled:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--caps-button-disabled-face, var(--btn-bg));
-  color: var(--caps-button-disabled-ink, var(--btn-fg));
+  background-color: var(
+    --caps-button-disabled-face,
+    color-mix(in oklab, var(--btn-bg) 40%, transparent)
+  );
+  color: var(
+    --caps-button-disabled-ink,
+    color-mix(in oklab, var(--color-base-content) 62%, transparent)
+  );
   border-color: var(
     --caps-button-disabled-edge,
-    var(--caps-button-filled-edge)
+    color-mix(in oklab, var(--caps-button-filled-edge) 40%, transparent)
   );
-  /* prettier-ignore */
-  box-shadow: var(
-      --caps-button-disabled-drop,
-      var(--caps-button-filled-drop)
-    );
+  box-shadow: var(--caps-button-disabled-drop, none);
 }
 
 /* A joined filled key keeps its edge and overlap in every native state. */

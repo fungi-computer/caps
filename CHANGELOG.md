@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.6
+
+### Patch Changes
+
+- Changes since 0.20.5:
+
+  - fix(hub): tidy team settings, members and phone nav
+
 ## 0.20.5
 
 ### Patch Changes
