@@ -101,7 +101,9 @@ export function readMotion(element: Element): Motion {
 /** The inline motion token declarations in a style attribute, by the browser's own CSS parser. */
 function motionDeclarations(document: Document, style: string | null) {
   const probe = document.createElement("div");
-  probe.setAttribute("style", style ?? "");
+  // Use the browser CSS parser without assigning an inline style attribute,
+  // which a hash-based page CSP correctly rejects for runtime strings.
+  probe.style.cssText = style ?? "";
   const declarations = new Map<string, string>();
   for (const name of probe.style) {
     if (name.startsWith("--stipe-motion-") || name.startsWith("--stipe-press-"))

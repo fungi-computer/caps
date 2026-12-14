@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.9
+
+### Patch Changes
+
+- Changes since 0.20.8:
+
+  - fix(waitlist): harden both signup forms for production traffic
+
 ## 0.20.8
 
 ### Patch Changes
