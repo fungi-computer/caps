@@ -31,7 +31,21 @@ const face = async (button, opacity = "1") => {
       { element: await button.elementHandle(), expected: opacity },
       { timeout: 5000 },
     );
-  return button.evaluate((element) => {
+  if (
+    await button.evaluate((element) =>
+      element.matches(':disabled, [aria-disabled="true"]'),
+    )
+  ) {
+    assert.equal(
+      await button.isDisabled(),
+      true,
+      "disabled control refuses interaction",
+    );
+  }
+  return button.evaluate(async (element) => {
+    await Promise.all(
+      element.getAnimations().map((animation) => animation.finished),
+    );
     const style = globalThis.getComputedStyle(element);
     return {
       background: style.backgroundColor,
@@ -50,11 +64,32 @@ const face = async (button, opacity = "1") => {
 };
 const sameFace = (ready, disabled, label) => {
   assert.equal(ready.opacity, "1", `${label}: enabled opacity`);
-  assert.equal(disabled.opacity, "0.45", `${label}: disabled dims`);
+  assert.equal(disabled.opacity, "1", `${label}: readable disabled ink`);
+  assert.notEqual(
+    disabled.background,
+    ready.background,
+    `${label}: disabled face`,
+  );
+  for (const property of [
+    "image",
+    "marginInlineStart",
+    "marginBlockStart",
+    "radius",
+    "cut",
+  ]) {
+    assert.equal(
+      disabled[property],
+      ready[property],
+      `${label}: retains ${property}`,
+    );
+  }
+};
+const sameKeyFace = (ready, disabled, label) => {
+  assert.equal(disabled.opacity, "0.45", `${label}: disabled key dims`);
   assert.deepEqual(
     { ...disabled, opacity: ready.opacity },
     ready,
-    `${label}: disabled retains the filled face and shape`,
+    `${label}: retains key face`,
   );
 };
 
@@ -91,12 +126,12 @@ try {
         );
         sameFace(
           enabled,
-          await face(group.getByRole("button", { name: "Disabled" }), "0.45"),
+          await face(group.getByRole("button", { name: "Disabled" })),
           `${theme}/${variant}/native`,
         );
         sameFace(
           enabled,
-          await face(group.getByRole("link"), "0.45"),
+          await face(group.getByRole("link")),
           `${theme}/${variant}/aria`,
         );
       }
@@ -109,12 +144,12 @@ try {
         exact: true,
       });
       assert.equal(await disabledKey.isDisabled(), true);
-      sameFace(
+      sameKeyFace(
         readyKey,
         await face(disabledKey, "0.45"),
         `${theme}/disabled KeycapButton`,
       );
-      sameFace(
+      sameKeyFace(
         readyKey,
         await face(
           keys.getByRole("button", { name: "Unavailable key", exact: true }),
@@ -125,7 +160,7 @@ try {
       const joined = page.getByRole("region", { name: "Joined action" });
       sameFace(
         await face(joined.getByRole("button", { name: "Ready" })),
-        await face(joined.getByRole("button", { name: "Disabled" }), "0.45"),
+        await face(joined.getByRole("button", { name: "Disabled" })),
         `${theme}/joined action`,
       );
       const nested = page.getByRole("region", {
@@ -133,7 +168,7 @@ try {
       });
       sameFace(
         await face(nested.getByRole("button", { name: "Ready" })),
-        await face(nested.getByRole("button", { name: "Disabled" }), "0.45"),
+        await face(nested.getByRole("button", { name: "Disabled" })),
         `${theme}/nested Composer action`,
       );
       await input.fill("");
@@ -141,7 +176,7 @@ try {
       await page.getByText("Enter a name.", { exact: true }).waitFor();
       assert.equal(await submit.isDisabled(), true);
       await capture("invalid");
-      sameFace(ready, await face(submit, "0.45"), `${theme}/invalid submit`);
+      sameFace(ready, await face(submit), `${theme}/invalid submit`);
       await input.press("Enter");
       assert.equal(await page.getByLabel("Saved count").textContent(), "0");
       await input.fill("River");

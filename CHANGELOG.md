@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.20.10
+
+### Patch Changes
+
+- Changes since 0.20.9:
+
+  - fix(tooling): align nightly proofs with current behavior
+
 ## 0.20.9
 
 ### Patch Changes

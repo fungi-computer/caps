@@ -97,7 +97,12 @@ try {
       const nestedSurface = globalThis.document.querySelector("#inner");
       const nestedStyle = globalThis.getComputedStyle(nestedSurface);
       const queue = globalThis.document.querySelector("button");
+      queue.style.transition = "none";
       const queueStyle = globalThis.getComputedStyle(queue);
+      const disabledFace = queueStyle.backgroundColor;
+      queue.disabled = false;
+      const enabledFace = globalThis.getComputedStyle(queue).backgroundColor;
+      queue.disabled = true;
       const canvas = globalThis.document
         .createElement("canvas")
         .getContext("2d");
@@ -141,7 +146,10 @@ try {
         rootMuted,
         nestedMuted,
         contrast: (Math.max(ink, face) + 0.05) / (Math.min(ink, face) + 0.05),
-        queueOpacity: queueStyle.opacity,
+        disabledFace,
+        enabledFace,
+        queueDisabled: queue.disabled,
+        queuePointerEvents: queueStyle.pointerEvents,
         queueOutline: queueStyle.outlineStyle,
         screenFont: style.fontFamily,
         sansFont: globalThis
@@ -185,7 +193,17 @@ try {
     assert.equal(result.nestedFrame, "1px", `${theme}: nested casing is flat`);
     assert.equal(result.nestedShadow, "none", `${theme}: nested depth is flat`);
     assert.equal(result.nestedEdge, "none", `${theme}: nested edge is flat`);
-    assert.equal(result.queueOpacity, "0.45", `${theme}: disabled Queue dims`);
+    assert.notEqual(
+      result.disabledFace,
+      result.enabledFace,
+      `${theme}: disabled Queue face`,
+    );
+    assert.equal(result.queueDisabled, true, `${theme}: Queue is disabled`);
+    assert.equal(
+      result.queuePointerEvents,
+      "none",
+      `${theme}: Queue refuses pointer interaction`,
+    );
     if (theme === "field-guide")
       assert.equal(result.cardBackPaper, "rgb(238, 236, 228)");
     if (theme === "field-guide-night")

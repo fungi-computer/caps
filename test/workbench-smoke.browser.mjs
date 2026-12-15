@@ -98,6 +98,7 @@ async function visitStory(context, baseUrl, storyId) {
       "inkcap--files-unavailable": ["Inkcap directory listing failed {}"],
       "inkcap--file-read-failed": [
         "Inkcap file read failed Error: App file unavailable (503)",
+        "Inkcap file read failed AppError: App file unavailable (503)",
       ],
       // Shed logs a redacted cause and names it in a toast (1b1cfc85f9).
       "shed--terminal-failed": ["Shed operation failed {}"],
