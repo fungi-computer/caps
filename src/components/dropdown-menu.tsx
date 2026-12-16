@@ -107,10 +107,19 @@ export const DropdownMenuTrigger = forwardRef<
 export const DropdownMenuPortal = forwardRef<
   HTMLDivElement,
   BaseMenu.Portal.Props
->(function DropdownMenuPortal({ container, ...props }, ref) {
+>(function DropdownMenuPortal({ container, className, ...props }, ref) {
   const root = useOverlayRoot("popover");
   if (container == null && root === null) return null;
-  return <BaseMenu.Portal {...props} container={container ?? root} ref={ref} />;
+  // The destination may be a flex/grid content pane. Its portal shell must
+  // not become a layout item (and add a gap); the positioner owns the box.
+  return (
+    <BaseMenu.Portal
+      {...props}
+      className={(state) => cn("contents", resolveClassName(className, state))}
+      container={container ?? root}
+      ref={ref}
+    />
+  );
 });
 
 /**

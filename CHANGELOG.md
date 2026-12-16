@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.21.1
+
+### Patch Changes
+
+- Changes since 0.21.0:
+
+  - fix(caps): synchronize injected runtime files after cache restore
+  - fix(caps): keep menu portals out of content layout
+
 ## 0.21.0
 
 ### Minor Changes

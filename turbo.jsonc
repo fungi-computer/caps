@@ -6,6 +6,13 @@
     "typecheck": {
       "dependsOn": ["build"],
     },
+    // A cached build restores this owner's files without pnpm's post-build
+    // injection hook. Refresh peer-context copies before runtime consumers.
+    "sync:injected": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "outputs": [],
+    },
     // A reverted source tree may have a lower ceiling in its Git ancestry.
     // Always run the history check, including when lint/test can use a cache.
     "check:style-size": {

@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -505,6 +505,7 @@
     "lint:css": "stylelint 'src/**/*.css' '.ladle/**/*.css' 'workbench/**/*.css' --config stylelint.config.mjs && node scripts/style-size.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "pnpm run clean && tsc -p tsconfig.build.json && pnpm run build:css",
+    "sync:injected": "node --input-type=module --eval \"import { access } from 'node:fs/promises'; await access('dist/lib/cn.js');\"",
     "proof:visual": "node --import tsx scripts/proof-visual.mjs",
     "registry:generate": "node scripts/registry.mjs",
     "registry:check": "node scripts/registry.mjs check",
