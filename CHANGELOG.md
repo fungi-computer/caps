@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.20.11
+
+### Patch Changes
+
+- Changes since 0.20.10:
+
+  - fix(caps): keep dark material edges shaded
+
+- Updated dependencies
+  - @fungi.computer/stipe@0.1.3
+
 ## 0.20.10
 
 ### Patch Changes

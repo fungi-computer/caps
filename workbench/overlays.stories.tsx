@@ -26,6 +26,11 @@ import {
 } from "@fungi.computer/caps/components/dropdown-menu";
 import { Field } from "@fungi.computer/caps/components/field";
 import { Input } from "@fungi.computer/caps/components/input";
+import {
+  Popover as PopoverPanel,
+  PopoverAnchor,
+  PopoverOption,
+} from "@fungi.computer/caps/components/popover";
 import { OverlayRoot } from "@fungi.computer/caps/components/overlay-root";
 import {
   Tooltip,
@@ -35,6 +40,35 @@ import {
 
 export { Dialog, DropdownMenu, Tooltip } from "./examples.js";
 export { TooltipToolbar } from "./tooltip-toolbar.js";
+
+/** Suggestions keep the anchor's theme and focus while their panel is open. */
+export const Popover: Story = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="min-h-64 p-xl">
+      <PopoverAnchor className="w-64 max-w-full">
+        <Button
+          aria-expanded={open}
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          Open suggestions
+        </Button>
+        <PopoverPanel
+          open={open}
+          side="bottom"
+          role="listbox"
+          aria-label="Suggestions"
+        >
+          <PopoverOption active>Grove</PopoverOption>
+          <PopoverOption active={false}>Inkcap</PopoverOption>
+          <PopoverOption active={false}>Prints</PopoverOption>
+        </PopoverPanel>
+      </PopoverAnchor>
+    </div>
+  );
+};
 
 /** The Caps dialog frame filling an App's viewport, without caller geometry. */
 export const FillDialog: Story = () => (

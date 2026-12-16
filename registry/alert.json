@@ -16,7 +16,7 @@
       "path": "../src/components/alert.tsx",
       "type": "registry:ui",
       "target": "@ui/alert.tsx",
-      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/cn\";\n\n/** Supported AlertTone values. */\nexport type AlertTone =\n  | \"neutral\"\n  | \"primary\"\n  | \"secondary\"\n  | \"accent\"\n  | \"success\"\n  | \"info\"\n  | \"warning\"\n  | \"error\";\n\nconst alertToneClasses = {\n  neutral: \"alert-neutral\",\n  primary: \"alert-primary\",\n  secondary: \"alert-secondary\",\n  accent: \"alert-accent\",\n  success: \"alert-success\",\n  info: \"alert-info\",\n  warning: \"alert-warning\",\n  error: \"alert-error\",\n} satisfies Record<AlertTone, string>;\n\n/** Props accepted by Alert. */\nexport type AlertProps = {\n  action?: ReactNode;\n  description?: ReactNode;\n  title?: ReactNode;\n  tone?: AlertTone;\n} & Omit<HTMLAttributes<HTMLDivElement>, \"title\">;\n\n/** A caller-labelled alert presentation. */\nexport const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(\n  {\n    action,\n    children,\n    className,\n    description,\n    title,\n    tone = \"neutral\",\n    ...props\n  },\n  ref,\n) {\n  return (\n    <div\n      {...props}\n      className={cn(\"alert caps-alert\", alertToneClasses[tone], className)}\n      data-tone={tone}\n      role={props.role ?? \"alert\"}\n      ref={ref}\n    >\n      <div className=\"min-w-0 flex-1\">\n        {title ? <h3 className=\"font-semibold\">{title}</h3> : null}\n        {description ? <p className=\"text-sm\">{description}</p> : null}\n        {children}\n      </div>\n      {action ? <div className=\"shrink-0\">{action}</div> : null}\n    </div>\n  );\n});\n"
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/cn\";\n\n/** Supported AlertTone values. */\nexport type AlertTone =\n  | \"neutral\"\n  | \"primary\"\n  | \"secondary\"\n  | \"accent\"\n  | \"success\"\n  | \"info\"\n  | \"warning\"\n  | \"error\";\n\nconst alertToneClasses = {\n  neutral: \"alert-neutral\",\n  primary: \"alert-primary\",\n  secondary: \"alert-secondary\",\n  accent: \"alert-accent\",\n  success: \"alert-success\",\n  info: \"alert-info\",\n  warning: \"alert-warning\",\n  error: \"alert-error\",\n} satisfies Record<AlertTone, string>;\n\n/** Props accepted by Alert. */\nexport type AlertProps = {\n  action?: ReactNode;\n  /** `compact` is one flat line: its title and action, no frame. */\n  density?: \"default\" | \"compact\";\n  description?: ReactNode;\n  title?: ReactNode;\n  tone?: AlertTone;\n} & Omit<HTMLAttributes<HTMLDivElement>, \"title\">;\n\n/** A caller-labelled alert presentation. */\nexport const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(\n  {\n    action,\n    children,\n    className,\n    density = \"default\",\n    description,\n    title,\n    tone = \"neutral\",\n    ...props\n  },\n  ref,\n) {\n  return (\n    <div\n      {...props}\n      className={cn(\"alert caps-alert\", alertToneClasses[tone], className)}\n      data-density={density === \"compact\" ? \"compact\" : undefined}\n      data-tone={tone}\n      role={props.role ?? \"alert\"}\n      ref={ref}\n    >\n      <div className=\"min-w-0 flex-1\">\n        {title ? <h3 className=\"font-semibold\">{title}</h3> : null}\n        {description ? <p className=\"text-sm\">{description}</p> : null}\n        {children}\n      </div>\n      {action ? <div className=\"shrink-0\">{action}</div> : null}\n    </div>\n  );\n});\n"
     },
     {
       "path": "../src/lib/cn.ts",
@@ -40,6 +40,16 @@
         "padding": "var(--spacing-md)",
         "color": "var(--color-base-content)",
         "fontSize": "0.875rem"
+      },
+      ".caps-alert[data-density=\"compact\"]": {
+        "alignItems": "center",
+        "minHeight": "2.25rem",
+        "padding": "var(--spacing-2xs) var(--spacing-xs)",
+        "boxShadow": "none"
+      },
+      ".caps-alert[data-density=\"compact\"] h3": {
+        "fontSize": "inherit",
+        "fontWeight": 500
       },
       ".caps-alert[data-tone=\"error\"] h3": { "color": "var(--color-error)" },
       ".caps-alert[data-tone=\"success\"] h3": {

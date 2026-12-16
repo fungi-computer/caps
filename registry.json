@@ -42,7 +42,7 @@
           "zIndex": "var(--stipe-layer-toast)"
         },
         ".caps-toaster[data-sonner-toaster][data-sonner-theme]": {
-          "fontFamily": "inherit",
+          "fontFamily": "var(--font-sans)",
           "--border-radius": "var(--radius-box)",
           "--normal-bg": "var(--stipe-surface-raised)",
           "--normal-bg-hover": "var(--color-base-200)",
@@ -568,6 +568,7 @@
             "boxShadow": "var(\n      --caps-window-shadow,\n      var(\n        --stipe-shadow-raised,\n        0 calc(var(--depth) * 2px) calc(var(--depth) * 4px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 30%),\n            transparent\n          ),\n        0 calc(var(--depth) * 12px) calc(var(--depth) * 28px)\n          calc(var(--depth) * -8px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 55%),\n            transparent\n          )\n      )\n    )"
           },
           ".caps-window-header": {
+            "boxSizing": "border-box",
             "display": "flex",
             "alignItems": "center",
             "gap": "var(--spacing-2xs)",
@@ -586,7 +587,7 @@
             "minWidth": "0",
             "flex": 1,
             "alignSelf": "stretch",
-            "minHeight": "32px",
+            "minHeight": "calc(32px - var(--border, 1px))",
             "textAlign": "left",
             "padding": "var(--spacing-xs) var(--spacing-md)",
             "fontSize": "var(--caps-window-path-size, 11px)",
@@ -971,8 +972,9 @@
             "fontWeight": "var(--caps-button-weight, 600)",
             "clipPath": "var(--caps-button-cut, none)",
             "borderColor": "var(--caps-button-border-color, var(--btn-border))",
+            "--caps-depth-ink": "light-dark(var(--color-base-content), black)",
             "--caps-key-lip": "calc(var(--depth) * 1px)",
-            "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--color-base-content)) 14%\n        )",
+            "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--caps-depth-ink)) 14%\n        )",
             "--caps-key-pressed-shadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08)), 0 0 0 transparent"
           },
           ".caps-button-filled:not(.btn-circle),.caps-button.btn-outline:not(.btn-circle)": {
@@ -1048,11 +1050,10 @@
             "transitionTimingFunction": "var(--stipe-motion-ease)"
           },
           ".caps-button-filled:is(:disabled, [aria-disabled=\"true\"])": {
-            "opacity": "var(--caps-button-disabled-opacity, 0.45)",
-            "backgroundColor": "var(--caps-button-disabled-face, var(--btn-bg))",
-            "color": "var(--caps-button-disabled-ink, var(--btn-fg))",
-            "borderColor": "var(\n    --caps-button-disabled-edge,\n    var(--caps-button-filled-edge)\n  )",
-            "boxShadow": "var(\n      --caps-button-disabled-drop,\n      var(--caps-button-filled-drop)\n    )"
+            "backgroundColor": "var(\n    --caps-button-disabled-face,\n    color-mix(in oklab, var(--btn-bg) 40%, transparent)\n  )",
+            "color": "var(\n    --caps-button-disabled-ink,\n    color-mix(in oklab, var(--color-base-content) 62%, transparent)\n  )",
+            "borderColor": "var(\n    --caps-button-disabled-edge,\n    color-mix(in oklab, var(--caps-button-filled-edge) 40%, transparent)\n  )",
+            "boxShadow": "var(--caps-button-disabled-drop, none)"
           },
           ".caps-button-filled.join-item": {
             "borderWidth": "var(--caps-button-border-width, var(--border))"
@@ -1264,7 +1265,7 @@
             "--caps-input-edge-width": "0px",
             "background": "var(--caps-input-floor)",
             "color": "var(--color-base-content)",
-            "border": "var(--border) solid\n    light-dark(\n      color-mix(\n        in oklab,\n        var(--stipe-linework),\n        transparent calc(var(--depth) * 100%)\n      ),\n      color-mix(\n        in oklab,\n        var(--color-base-content) calc(var(--depth) * 12%),\n        var(--stipe-linework)\n      )\n    )",
+            "border": "var(--border) solid\n    light-dark(\n      color-mix(\n        in oklab,\n        var(--stipe-linework),\n        transparent calc(var(--depth) * 100%)\n      ),\n      color-mix(in oklab, var(--color-base-content) 24%, var(--color-base-200))\n    )",
             "paddingInline": "var(--spacing-lg)",
             "boxShadow": "inset 0 0 0 var(--caps-input-edge-width) var(--caps-input-edge),\n    inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.07)),\n    inset 0 0 0 1px oklch(100% 0 0 / calc(var(--depth) * 0.02))",
             "transition": "border-color var(--stipe-motion-fast) ease,\n    box-shadow var(--stipe-motion-fast) ease"
@@ -2301,21 +2302,8 @@
             "textOverflow": "ellipsis",
             "whiteSpace": "nowrap"
           },
-          ".caps-app-bar-button[data-running=\"true\"]::after": {
-            "content": "\"\"",
-            "position": "absolute",
-            "bottom": "3px",
-            "width": "10px",
-            "height": "2px",
-            "borderRadius": "var(--radius-full)",
-            "background": "color-mix(in oklab, var(--color-base-content) 35%, transparent)"
-          },
           ".caps-app-bar-button[data-active=\"true\"]": {
             "background": "var(--color-base-200)"
-          },
-          ".caps-app-bar-button[data-active=\"true\"]::after": {
-            "width": "16px",
-            "background": "var(--color-base-content)"
           },
           ".caps-app-bar-icon": {
             "display": "grid",
@@ -2622,7 +2610,7 @@
             "--caps-input-edge-width": "0px",
             "background": "var(--caps-input-floor)",
             "color": "var(--color-base-content)",
-            "border": "var(--border) solid\n    light-dark(\n      color-mix(\n        in oklab,\n        var(--stipe-linework),\n        transparent calc(var(--depth) * 100%)\n      ),\n      color-mix(\n        in oklab,\n        var(--color-base-content) calc(var(--depth) * 12%),\n        var(--stipe-linework)\n      )\n    )",
+            "border": "var(--border) solid\n    light-dark(\n      color-mix(\n        in oklab,\n        var(--stipe-linework),\n        transparent calc(var(--depth) * 100%)\n      ),\n      color-mix(in oklab, var(--color-base-content) 24%, var(--color-base-200))\n    )",
             "paddingInline": "var(--spacing-lg)",
             "boxShadow": "inset 0 0 0 var(--caps-input-edge-width) var(--caps-input-edge),\n    inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.07)),\n    inset 0 0 0 1px oklch(100% 0 0 / calc(var(--depth) * 0.02))",
             "transition": "border-color var(--stipe-motion-fast) ease,\n    box-shadow var(--stipe-motion-fast) ease"
@@ -3545,58 +3533,27 @@
           ".caps-permission-grid": {
             "display": "block",
             "boxSizing": "border-box",
-            "position": "relative",
             "minWidth": "0",
             "width": "100%",
             "maxWidth": "100%",
-            "overflowX": "auto",
             "margin": "0",
             "color": "var(--color-base-content)",
-            "border": "var(--border) solid\n    color-mix(in oklch, var(--color-base-content) 22%, var(--color-base-100))",
-            "borderRadius": "var(--radius-box)",
-            "background": "var(--color-base-100)",
             "containerType": "inline-size"
-          },
-          ".caps-permission-grid-caption": {
-            "display": "flex",
-            "flexDirection": "column",
-            "gap": "var(--spacing-2xs)",
-            "padding": "var(--spacing-sm) var(--spacing-md)",
-            "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
-          },
-          ".caps-permission-grid-title": {
-            "fontFamily": "var(--font-mono)",
-            "fontSize": "0.75rem",
-            "fontWeight": 700,
-            "letterSpacing": "0.08em",
-            "textTransform": "uppercase"
-          },
-          ".caps-permission-grid-summary": {
-            "fontSize": "0.8125rem",
-            "opacity": 0.75
           },
           ".caps-permission-grid table": {
             "width": "100%",
             "borderCollapse": "collapse",
             "tableLayout": "fixed",
-            "fontSize": "0.875rem"
+            "fontSize": "0.875rem",
+            "lineHeight": 1.25
           },
-          ".caps-permission-grid-col-state": { "width": "5rem" },
-          ".caps-permission-grid-col-scope": { "width": "28%" },
-          ".caps-permission-grid-col-control": { "width": "5.5rem" },
-          ".caps-permission-grid thead th": {
-            "padding": "var(--spacing-xs) var(--spacing-md)",
-            "fontFamily": "var(--font-mono)",
-            "fontSize": "0.6875rem",
-            "fontWeight": 600,
-            "letterSpacing": "0.08em",
-            "textAlign": "start",
-            "textTransform": "uppercase",
-            "opacity": 0.7,
-            "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
-          },
+          ".caps-permission-grid-col-mark": { "width": "1.5rem" },
+          ".caps-permission-grid-col-scope": { "width": "9rem" },
+          ".caps-permission-grid-col-state": { "width": "6rem" },
+          ".caps-permission-grid-col-control": { "width": "3rem" },
           ".caps-permission-grid tbody td,.caps-permission-grid tbody th": {
-            "padding": "var(--spacing-xs) var(--spacing-md)",
+            "height": "2rem",
+            "padding": "0 var(--spacing-xs)",
             "textAlign": "start",
             "verticalAlign": "middle",
             "fontWeight": 400,
@@ -3605,131 +3562,122 @@
           ".caps-permission-grid tbody tr:last-child > *": {
             "borderBottom": "0"
           },
-          ".caps-permission-grid-index": {
-            "width": "5.5rem",
-            "whiteSpace": "nowrap",
-            "fontFamily": "var(--font-mono)",
+          ".caps-permission-grid .caps-permission-grid-section > th": {
+            "height": "1.75rem",
+            "paddingInline": "var(--spacing-xs)",
+            "borderBottom": "0",
+            "color": "var(--stipe-fg-muted)",
             "fontSize": "0.75rem",
-            "fontVariantNumeric": "tabular-nums",
-            "overflow": "hidden"
+            "fontWeight": 600,
+            "whiteSpace": "nowrap"
           },
-          ".caps-permission-grid-index > span": { "display": "block" },
-          ".caps-permission-grid-group": {
-            "overflow": "hidden",
-            "textOverflow": "ellipsis",
-            "fontSize": "0.625rem",
-            "letterSpacing": "0.08em",
-            "textTransform": "uppercase",
-            "opacity": 0.6
+          ".caps-permission-grid tbody + tbody .caps-permission-grid-section > th": {
+            "height": "2.5rem",
+            "verticalAlign": "bottom"
           },
-          ".caps-permission-grid-capability": {
-            "display": "flex",
+          ".caps-permission-grid-toggle": {
+            "display": "inline-flex",
             "alignItems": "center",
-            "gap": "var(--spacing-sm)"
+            "gap": "var(--spacing-xs)",
+            "height": "1.5rem",
+            "padding": "0",
+            "border": "0",
+            "borderRadius": "var(--radius-selector)",
+            "background": "none",
+            "color": "inherit",
+            "font": "inherit",
+            "cursor": "pointer"
           },
-          ".caps-permission-grid-mark": {
-            "display": "inline-grid",
+          ".caps-permission-grid-toggle:hover": {
+            "color": "var(--color-base-content)"
+          },
+          ".caps-permission-grid-toggle:focus-visible": {
+            "outline": "2px solid var(--caps-focus-ring)",
+            "outlineOffset": "2px"
+          },
+          ".caps-permission-grid-toggle > svg": {
             "flex": "none",
-            "placeItems": "center",
-            "width": "1.75rem",
-            "height": "1.75rem"
+            "transition": "transform var(--stipe-motion-fast) ease"
+          },
+          ".caps-permission-grid-toggle[aria-expanded=\"true\"] > svg": {
+            "transform": "rotate(90deg)"
+          },
+          ".caps-permission-grid tbody td.caps-permission-grid-mark": {
+            "lineHeight": 0
           },
           ".caps-permission-grid-mark svg": {
-            "width": "100%",
-            "height": "100%"
-          },
-          ".caps-permission-grid-state": {
-            "display": "inline-block",
-            "padding": "0 var(--spacing-xs)",
-            "border": "var(--border) solid var(--color-base-content)",
-            "borderRadius": "var(--radius-selector)",
-            "fontFamily": "var(--font-mono)",
-            "fontSize": "0.6875rem",
-            "fontWeight": 700,
-            "letterSpacing": "0.06em",
-            "textTransform": "uppercase"
-          },
-          ".caps-permission-grid-state[data-state=\"allowed\"]": {
-            "color": "var(--color-base-100)",
-            "background": "var(--color-base-content)"
-          },
-          ".caps-permission-grid-state[data-state=\"denied\"]": {
-            "opacity": 0.6
+            "display": "block",
+            "width": "1rem",
+            "height": "1rem"
           },
           ".caps-permission-grid tr[data-state=\"denied\"] .caps-permission-grid-mark": {
-            "opacity": 0.45
+            "opacity": 0.55
+          },
+          ".caps-permission-grid-name,.caps-permission-grid-scope": {
+            "overflow": "hidden",
+            "textOverflow": "ellipsis",
+            "whiteSpace": "nowrap"
           },
           ".caps-permission-grid-scope": {
-            "fontFamily": "var(--font-mono)",
+            "color": "var(--stipe-fg-muted)",
+            "fontSize": "0.8125rem"
+          },
+          ".caps-permission-grid-state": {
+            "display": "inline-flex",
+            "alignItems": "center",
+            "maxWidth": "100%",
+            "height": "1.25rem",
+            "padding": "0 var(--spacing-xs)",
+            "border": "var(--border) solid\n    color-mix(in oklab, var(--color-base-content) 45%, transparent)",
+            "borderRadius": "var(--radius-selector)",
             "fontSize": "0.75rem",
-            "opacity": 0.8
+            "fontWeight": 600,
+            "lineHeight": 1,
+            "whiteSpace": "nowrap"
+          },
+          ".caps-permission-grid-state[data-state=\"allowed\"]": {
+            "borderColor": "transparent",
+            "color": "var(--color-base-content)",
+            "background": "color-mix(in oklab, var(--color-base-content) 12%, transparent)"
+          },
+          ".caps-permission-grid-state[data-state=\"denied\"]": {
+            "color": "var(--stipe-fg-muted)"
+          },
+          ".caps-permission-grid tbody td.caps-permission-grid-control": {
+            "textAlign": "end",
+            "lineHeight": 0
           },
           "@container (width <= 30rem)": {
-            ".caps-permission-grid thead": {
-              "position": "absolute",
-              "width": "1px",
-              "height": "1px",
-              "overflow": "hidden",
-              "clipPath": "inset(50%)"
-            },
             ".caps-permission-grid table,.caps-permission-grid tbody": {
               "display": "block"
             },
-            ".caps-permission-grid tbody tr": {
+            ".caps-permission-grid tbody tr[data-state]": {
               "display": "grid",
-              "gridTemplateColumns": "minmax(0, 1fr) auto auto",
-              "columnGap": "var(--spacing-sm)",
+              "gridTemplateColumns": "1rem minmax(0, 1fr) 4rem auto auto",
+              "columnGap": "var(--spacing-xs)",
               "alignItems": "center",
-              "padding": "var(--spacing-sm) var(--spacing-md)",
+              "height": "2rem",
+              "paddingInline": "var(--spacing-xs)",
               "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
             },
-            ".caps-permission-grid tbody tr:last-child": {
+            ".caps-permission-grid tbody tr[data-state]:last-child": {
               "borderBottom": "0"
             },
-            ".caps-permission-grid tbody tr > :is(th, td)": {
+            ".caps-permission-grid tbody tr[data-state] > :is(th, td)": {
+              "height": "auto",
               "minWidth": "0",
               "padding": "0",
               "border": "0"
             },
-            ".caps-permission-grid-index": { "display": "none" },
-            ".caps-permission-grid tbody th": {
-              "gridColumn": "1",
-              "gridRow": "1"
+            ".caps-permission-grid tbody .caps-permission-grid-section": {
+              "display": "block"
             },
-            ".caps-permission-grid tbody .caps-permission-grid-scope": {
-              "gridColumn": "1",
-              "gridRow": "2",
-              "paddingTop": "var(--spacing-2xs)",
-              "paddingInlineStart": "var(--spacing-2xl)",
-              "overflowWrap": "anywhere"
+            ".caps-permission-grid-name,.caps-permission-grid-scope": {
+              "whiteSpace": "normal",
+              "overflowWrap": "normal",
+              "lineHeight": "1rem"
             },
-            ".caps-permission-grid-state-cell": {
-              "gridColumn": "2",
-              "gridRow": "1 / span 2"
-            },
-            ".caps-permission-grid-control-cell": {
-              "gridColumn": "3",
-              "gridRow": "1 / span 2"
-            },
-            ".caps-permission-grid-mark": {
-              "width": "1.5rem",
-              "height": "1.5rem"
-            },
-            ".caps-permission-grid-title,.caps-permission-grid-state,.caps-permission-grid-scope": {
-              "fontFamily": "inherit",
-              "fontSize": "0.75rem",
-              "letterSpacing": "normal",
-              "textTransform": "none"
-            },
-            ".caps-permission-grid-title": {
-              "fontSize": "0.875rem",
-              "fontWeight": 600
-            },
-            ".caps-permission-grid-control": {
-              "display": "inline-flex",
-              "alignItems": "center",
-              "minHeight": "var(--caps-touch-target, 2.75rem)"
-            }
+            ".caps-permission-grid-scope": { "fontSize": "0.75rem" }
           }
         },
         "@property --caps-game-host-ink": {
@@ -5028,8 +4976,9 @@
             "minHeight": "var(--caps-status-tray-key-height)"
           },
           ".caps-keycap-button": {
+            "--caps-depth-ink": "light-dark(var(--color-base-content), black)",
             "--caps-key-lip": "calc(var(--depth) * 1px)",
-            "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--color-base-content)) 14%\n        )",
+            "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--caps-depth-ink)) 14%\n        )",
             "--caps-key-pressed-shadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08)), 0 0 0 transparent"
           },
           ".caps-keycap-button:is(:disabled, [aria-disabled=\"true\"])": {
@@ -5125,7 +5074,7 @@
         },
         "@layer caps-game": {
           ".caps-keycap-button[data-density=\"compact\"]": {
-            "--caps-keycap-height": "2.25rem",
+            "--caps-keycap-height": "2rem",
             "--caps-keycap-width": "auto",
             "--caps-keycap-justify": "center",
             "--caps-keycap-font-size": "var(--text-sm)",
@@ -5138,7 +5087,7 @@
           },
           ".caps-keycap-button": {
             "--caps-key-face": "var(--caps-keycap-face, var(--color-base-200))",
-            "--caps-keycap-rest-shadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18)),\n      0 var(--caps-key-lip) 0\n        color-mix(in oklab, var(--caps-key-face), var(--color-base-content) 14%),\n      0 var(--caps-key-lip) calc(var(--depth) * 2px)\n        oklch(0% 0 0 / calc(var(--depth) * 0.15))",
+            "--caps-keycap-rest-shadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18)),\n      0 var(--caps-key-lip) 0\n        color-mix(in oklab, var(--caps-key-face), var(--caps-depth-ink) 14%),\n      0 var(--caps-key-lip) calc(var(--depth) * 2px)\n        oklch(0% 0 0 / calc(var(--depth) * 0.15))",
             "--caps-keycap-pressed-shadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08)),\n      0 0 0 transparent, 0 0 0 transparent",
             "display": "flex",
             "width": "var(--caps-keycap-width, 100%)",
@@ -6429,6 +6378,16 @@
             "padding": "var(--spacing-md)",
             "color": "var(--color-base-content)",
             "fontSize": "0.875rem"
+          },
+          ".caps-alert[data-density=\"compact\"]": {
+            "alignItems": "center",
+            "minHeight": "2.25rem",
+            "padding": "var(--spacing-2xs) var(--spacing-xs)",
+            "boxShadow": "none"
+          },
+          ".caps-alert[data-density=\"compact\"] h3": {
+            "fontSize": "inherit",
+            "fontWeight": 500
           },
           ".caps-alert[data-tone=\"error\"] h3": {
             "color": "var(--color-error)"
@@ -7741,7 +7700,8 @@
             "position": "relative",
             "display": "inline-grid",
             "justifySelf": "start",
-            "width": "max-content"
+            "--caps-code-slot": "calc(var(--size-field, 0.25rem) * 10)",
+            "width": "min(\n    100%,\n    calc(\n      var(--caps-code-length) * var(--caps-code-slot) +\n        (var(--caps-code-length) - 1) * var(--spacing-xs)\n    )\n  )"
           },
           ".caps-code-field": {
             "position": "absolute",
@@ -7759,13 +7719,13 @@
           },
           ".caps-code-slots": {
             "display": "grid",
-            "gridAutoColumns": "max-content",
-            "gridAutoFlow": "column",
+            "gridTemplateColumns": "repeat(var(--caps-code-length), minmax(0, 1fr))",
             "gap": "var(--spacing-xs)"
           },
           ".caps-code-slot": {
             "position": "relative",
-            "width": "var(--size)",
+            "width": "100%",
+            "minWidth": "0",
             "justifyContent": "center",
             "paddingInline": "0",
             "fontFamily": "var(--font-numeric, var(--font-mono))",

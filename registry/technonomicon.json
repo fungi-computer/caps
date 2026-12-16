@@ -1230,8 +1230,9 @@
         "minHeight": "var(--caps-status-tray-key-height)"
       },
       ".caps-keycap-button": {
+        "--caps-depth-ink": "light-dark(var(--color-base-content), black)",
         "--caps-key-lip": "calc(var(--depth) * 1px)",
-        "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--color-base-content)) 14%\n        )",
+        "--caps-key-rest-shadow": "inset 0 1px 0\n        oklch(100% 0 0 / calc(var(--depth) * var(--caps-key-top-edge, 0.14))),\n      0 var(--caps-key-lip) 0\n        color-mix(\n          in oklab,\n          var(--caps-key-face),\n          var(--caps-key-lip-ink, var(--caps-depth-ink)) 14%\n        )",
         "--caps-key-pressed-shadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08)), 0 0 0 transparent"
       },
       ".caps-keycap-button:is(:disabled, [aria-disabled=\"true\"])": {
@@ -1327,7 +1328,7 @@
     },
     "@layer caps-game": {
       ".caps-keycap-button[data-density=\"compact\"]": {
-        "--caps-keycap-height": "2.25rem",
+        "--caps-keycap-height": "2rem",
         "--caps-keycap-width": "auto",
         "--caps-keycap-justify": "center",
         "--caps-keycap-font-size": "var(--text-sm)",
@@ -1340,7 +1341,7 @@
       },
       ".caps-keycap-button": {
         "--caps-key-face": "var(--caps-keycap-face, var(--color-base-200))",
-        "--caps-keycap-rest-shadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18)),\n      0 var(--caps-key-lip) 0\n        color-mix(in oklab, var(--caps-key-face), var(--color-base-content) 14%),\n      0 var(--caps-key-lip) calc(var(--depth) * 2px)\n        oklch(0% 0 0 / calc(var(--depth) * 0.15))",
+        "--caps-keycap-rest-shadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18)),\n      0 var(--caps-key-lip) 0\n        color-mix(in oklab, var(--caps-key-face), var(--caps-depth-ink) 14%),\n      0 var(--caps-key-lip) calc(var(--depth) * 2px)\n        oklch(0% 0 0 / calc(var(--depth) * 0.15))",
         "--caps-keycap-pressed-shadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08)),\n      0 0 0 transparent, 0 0 0 transparent",
         "display": "flex",
         "width": "var(--caps-keycap-width, 100%)",

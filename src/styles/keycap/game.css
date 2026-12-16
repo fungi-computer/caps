@@ -25,7 +25,7 @@
   --caps-keycap-rest-shadow:
     inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18)),
       0 var(--caps-key-lip) 0
-        color-mix(in oklab, var(--caps-key-face), var(--color-base-content) 14%),
+        color-mix(in oklab, var(--caps-key-face), var(--caps-depth-ink) 14%),
       0 var(--caps-key-lip) calc(var(--depth) * 2px)
         oklch(0% 0 0 / calc(var(--depth) * 0.15));
   /* prettier-ignore */

@@ -11,7 +11,7 @@
       "path": "../src/blocks/permission-grid.tsx",
       "type": "registry:block",
       "target": "@components/blocks/permission-grid.tsx",
-      "content": "import type { JSX, ReactNode } from \"react\";\n\n/**\n * LAW — a permission grid is a spec sheet, not a form: one row per\n * capability, read left to right as index, mark, name, state and scope. The\n * mark is decorative; the row's name is its accessible fact. State is always\n * spelled out in words, never carried by color alone. Any control a row\n * carries is caller-owned and names itself.\n */\n\n/** Whether the capability is available in this scope. */\nexport type PermissionState = \"allowed\" | \"denied\";\n\n/** One capability row. */\nexport type PermissionGridRow = Readonly<{\n  id: string;\n  /** Decorative mark, for example a sigil; hidden from assistive technology. */\n  mark: ReactNode;\n  /** The capability's name; the row's accessible fact. */\n  label: string;\n  /** Short family label shown beside the index, for example `COMPUTERS`. */\n  group?: string;\n  state: PermissionState;\n  /** Visible state word, for example `On` or `Off`. */\n  stateLabel: string;\n  /** Where the state comes from, for example `Owner grant` or `Default`. */\n  scope: string;\n  /** Optional caller-owned control, for example a switch naming this row. */\n  control?: ReactNode;\n}>;\n\n/** Props accepted by PermissionGrid. */\nexport type PermissionGridProps = Readonly<{\n  /** Visible caption naming whose permissions these are. */\n  caption: ReactNode;\n  /** Optional plain-language note under the caption. */\n  summary?: ReactNode;\n  rows: readonly PermissionGridRow[];\n  /** Column headings; product copy stays with the caller. */\n  headings?: Readonly<{\n    capability: string;\n    state: string;\n    scope: string;\n    control?: string;\n  }>;\n  className?: string;\n}>;\n\nconst DEFAULT_HEADINGS = {\n  capability: \"Capability\",\n  state: \"State\",\n  scope: \"Scope\",\n} as const;\n\nfunction index(position: number): string {\n  return String(position + 1).padStart(2, \"0\");\n}\n\n/** Product-neutral, dense capability sheet: one row per capability. */\nexport function PermissionGrid({\n  caption,\n  summary,\n  rows,\n  headings = DEFAULT_HEADINGS,\n  className,\n}: PermissionGridProps): JSX.Element {\n  const hasControls = rows.some((row) => row.control !== undefined);\n  return (\n    <figure className={`caps-permission-grid ${className ?? \"\"}`}>\n      <figcaption className=\"caps-permission-grid-caption\">\n        <span className=\"caps-permission-grid-title\">{caption}</span>\n        {summary === undefined ? null : (\n          <span className=\"caps-permission-grid-summary\">{summary}</span>\n        )}\n      </figcaption>\n      <table>\n        <thead>\n          <tr>\n            <th scope=\"col\" className=\"caps-permission-grid-index\">\n              #\n            </th>\n            <th scope=\"col\">{headings.capability}</th>\n            <th scope=\"col\" className=\"caps-permission-grid-col-state\">\n              {headings.state}\n            </th>\n            <th scope=\"col\" className=\"caps-permission-grid-col-scope\">\n              {headings.scope}\n            </th>\n            {hasControls ? (\n              <th scope=\"col\" className=\"caps-permission-grid-col-control\">\n                {headings.control ?? <span className=\"sr-only\">Change</span>}\n              </th>\n            ) : null}\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((row, position) => (\n            <tr key={row.id} data-state={row.state}>\n              <td className=\"caps-permission-grid-index\">\n                <span>{index(position)}</span>\n                {row.group === undefined ? null : (\n                  <span\n                    className=\"caps-permission-grid-group\"\n                    title={row.group}\n                  >\n                    {row.group}\n                  </span>\n                )}\n              </td>\n              <th scope=\"row\">\n                <span className=\"caps-permission-grid-capability\">\n                  <span\n                    className=\"caps-permission-grid-mark\"\n                    aria-hidden=\"true\"\n                  >\n                    {row.mark}\n                  </span>\n                  <span>{row.label}</span>\n                </span>\n              </th>\n              <td className=\"caps-permission-grid-state-cell\">\n                <span\n                  className=\"caps-permission-grid-state\"\n                  data-state={row.state}\n                >\n                  {row.stateLabel}\n                </span>\n              </td>\n              <td className=\"caps-permission-grid-scope\">{row.scope}</td>\n              {hasControls ? (\n                <td className=\"caps-permission-grid-control-cell\">\n                  <span className=\"caps-permission-grid-control\">\n                    {row.control ?? null}\n                  </span>\n                </td>\n              ) : null}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </figure>\n  );\n}\n"
+      "content": "import { ChevronRight } from \"lucide-react\";\nimport type { JSX, ReactNode } from \"react\";\n\n/**\n * LAW — a permission grid is a spec sheet, not a form: one row per\n * capability, read left to right as mark, name, scope, state and control, all\n * on one column grid shared by every section. A row is one line. The mark is\n * decorative; the row's name is its accessible fact. State is always spelled\n * out in words, never carried by color alone. Any control a row carries is\n * caller-owned and names itself. Sections are small labels, never frames.\n */\n\n/** Whether the capability is available in this scope. */\nexport type PermissionState = \"allowed\" | \"denied\";\n\n/** One capability row. */\nexport type PermissionGridRow = Readonly<{\n  id: string;\n  /** Decorative mark, for example a sigil; hidden from assistive technology. */\n  mark: ReactNode;\n  /** The capability's name; the row's accessible fact. */\n  label: string;\n  state: PermissionState;\n  /** Visible state word, for example `On` or `Off`; always one line. */\n  stateLabel: string;\n  /** What the row applies to, for example `This App` or `All Computers`. */\n  scope: string;\n  /** Optional caller-owned control, for example a switch naming this row. */\n  control?: ReactNode;\n}>;\n\n/** A run of rows under one small label. */\nexport type PermissionGridSection = Readonly<{\n  id: string;\n  /** Plain label above the rows; omit for a single unlabelled group. */\n  label?: ReactNode;\n  rows: readonly PermissionGridRow[];\n  /** Makes the label a button that shows or hides this section's rows. */\n  collapse?: Readonly<{\n    /** Whether the section's rows are shown; the caller owns this state. */\n    open: boolean;\n    /** Called with the requested open state when the label is pressed. */\n    onOpenChange: (open: boolean) => void;\n  }>;\n}>;\n\n/** Props accepted by PermissionGrid. */\nexport type PermissionGridProps = Readonly<{\n  /** Names whose permissions these are, for assistive technology. */\n  caption: string;\n  sections: readonly PermissionGridSection[];\n  /** Column headings, read by assistive technology; product copy stays with the caller. */\n  headings?: Readonly<{\n    capability: string;\n    state: string;\n    scope: string;\n    control?: string;\n  }>;\n  className?: string;\n}>;\n\nconst DEFAULT_HEADINGS = {\n  capability: \"Capability\",\n  state: \"State\",\n  scope: \"Scope\",\n} as const;\n\nfunction SectionLabel({\n  section,\n  columns,\n}: {\n  section: PermissionGridSection;\n  columns: number;\n}): JSX.Element | null {\n  if (section.label === undefined) return null;\n  const { collapse } = section;\n  return (\n    <tr className=\"caps-permission-grid-section\">\n      <th scope=\"colgroup\" colSpan={columns}>\n        {collapse === undefined ? (\n          section.label\n        ) : (\n          <button\n            type=\"button\"\n            className=\"caps-permission-grid-toggle\"\n            aria-expanded={collapse.open}\n            onClick={() => {\n              collapse.onOpenChange(!collapse.open);\n            }}\n          >\n            {section.label}\n            <ChevronRight aria-hidden=\"true\" size={12} />\n          </button>\n        )}\n      </th>\n    </tr>\n  );\n}\n\n/** Product-neutral, dense capability sheet: one line per capability. */\nexport function PermissionGrid({\n  caption,\n  sections,\n  headings = DEFAULT_HEADINGS,\n  className,\n}: PermissionGridProps): JSX.Element {\n  const hasControls = sections.some((section) =>\n    section.rows.some((row) => row.control !== undefined),\n  );\n  const columns = hasControls ? 5 : 4;\n  return (\n    <div className={`caps-permission-grid ${className ?? \"\"}`}>\n      <table>\n        <caption className=\"sr-only\">{caption}</caption>\n        <colgroup>\n          <col className=\"caps-permission-grid-col-mark\" />\n          <col />\n          <col className=\"caps-permission-grid-col-scope\" />\n          <col className=\"caps-permission-grid-col-state\" />\n          {hasControls ? (\n            <col className=\"caps-permission-grid-col-control\" />\n          ) : null}\n        </colgroup>\n        <thead className=\"sr-only\">\n          <tr>\n            <td />\n            <th scope=\"col\">{headings.capability}</th>\n            <th scope=\"col\">{headings.scope}</th>\n            <th scope=\"col\">{headings.state}</th>\n            {hasControls ? (\n              <th scope=\"col\">{headings.control ?? \"Change\"}</th>\n            ) : null}\n          </tr>\n        </thead>\n        {sections.map((section) => (\n          <tbody key={section.id}>\n            <SectionLabel section={section} columns={columns} />\n            {section.collapse?.open === false\n              ? null\n              : section.rows.map((row) => (\n                  <tr key={row.id} data-state={row.state}>\n                    <td\n                      className=\"caps-permission-grid-mark\"\n                      aria-hidden=\"true\"\n                    >\n                      {row.mark}\n                    </td>\n                    <th scope=\"row\" className=\"caps-permission-grid-name\">\n                      {row.label}\n                    </th>\n                    <td className=\"caps-permission-grid-scope\">{row.scope}</td>\n                    <td className=\"caps-permission-grid-state-cell\">\n                      <span\n                        className=\"caps-permission-grid-state\"\n                        data-state={row.state}\n                      >\n                        {row.stateLabel}\n                      </span>\n                    </td>\n                    {hasControls ? (\n                      <td className=\"caps-permission-grid-control\">\n                        {row.control ?? null}\n                      </td>\n                    ) : null}\n                  </tr>\n                ))}\n          </tbody>\n        ))}\n      </table>\n    </div>\n  );\n}\n"
     }
   ],
   "css": {
@@ -21,176 +21,149 @@
       ".caps-permission-grid": {
         "display": "block",
         "boxSizing": "border-box",
-        "position": "relative",
         "minWidth": "0",
         "width": "100%",
         "maxWidth": "100%",
-        "overflowX": "auto",
         "margin": "0",
         "color": "var(--color-base-content)",
-        "border": "var(--border) solid\n    color-mix(in oklch, var(--color-base-content) 22%, var(--color-base-100))",
-        "borderRadius": "var(--radius-box)",
-        "background": "var(--color-base-100)",
         "containerType": "inline-size"
-      },
-      ".caps-permission-grid-caption": {
-        "display": "flex",
-        "flexDirection": "column",
-        "gap": "var(--spacing-2xs)",
-        "padding": "var(--spacing-sm) var(--spacing-md)",
-        "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
-      },
-      ".caps-permission-grid-title": {
-        "fontFamily": "var(--font-mono)",
-        "fontSize": "0.75rem",
-        "fontWeight": 700,
-        "letterSpacing": "0.08em",
-        "textTransform": "uppercase"
-      },
-      ".caps-permission-grid-summary": {
-        "fontSize": "0.8125rem",
-        "opacity": 0.75
       },
       ".caps-permission-grid table": {
         "width": "100%",
         "borderCollapse": "collapse",
         "tableLayout": "fixed",
-        "fontSize": "0.875rem"
+        "fontSize": "0.875rem",
+        "lineHeight": 1.25
       },
-      ".caps-permission-grid-col-state": { "width": "5rem" },
-      ".caps-permission-grid-col-scope": { "width": "28%" },
-      ".caps-permission-grid-col-control": { "width": "5.5rem" },
-      ".caps-permission-grid thead th": {
-        "padding": "var(--spacing-xs) var(--spacing-md)",
-        "fontFamily": "var(--font-mono)",
-        "fontSize": "0.6875rem",
-        "fontWeight": 600,
-        "letterSpacing": "0.08em",
-        "textAlign": "start",
-        "textTransform": "uppercase",
-        "opacity": 0.7,
-        "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
-      },
+      ".caps-permission-grid-col-mark": { "width": "1.5rem" },
+      ".caps-permission-grid-col-scope": { "width": "9rem" },
+      ".caps-permission-grid-col-state": { "width": "6rem" },
+      ".caps-permission-grid-col-control": { "width": "3rem" },
       ".caps-permission-grid tbody td,.caps-permission-grid tbody th": {
-        "padding": "var(--spacing-xs) var(--spacing-md)",
+        "height": "2rem",
+        "padding": "0 var(--spacing-xs)",
         "textAlign": "start",
         "verticalAlign": "middle",
         "fontWeight": 400,
         "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
       },
       ".caps-permission-grid tbody tr:last-child > *": { "borderBottom": "0" },
-      ".caps-permission-grid-index": {
-        "width": "5.5rem",
-        "whiteSpace": "nowrap",
-        "fontFamily": "var(--font-mono)",
+      ".caps-permission-grid .caps-permission-grid-section > th": {
+        "height": "1.75rem",
+        "paddingInline": "var(--spacing-xs)",
+        "borderBottom": "0",
+        "color": "var(--stipe-fg-muted)",
         "fontSize": "0.75rem",
-        "fontVariantNumeric": "tabular-nums",
-        "overflow": "hidden"
+        "fontWeight": 600,
+        "whiteSpace": "nowrap"
       },
-      ".caps-permission-grid-index > span": { "display": "block" },
-      ".caps-permission-grid-group": {
+      ".caps-permission-grid tbody + tbody .caps-permission-grid-section > th": {
+        "height": "2.5rem",
+        "verticalAlign": "bottom"
+      },
+      ".caps-permission-grid-toggle": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "gap": "var(--spacing-xs)",
+        "height": "1.5rem",
+        "padding": "0",
+        "border": "0",
+        "borderRadius": "var(--radius-selector)",
+        "background": "none",
+        "color": "inherit",
+        "font": "inherit",
+        "cursor": "pointer"
+      },
+      ".caps-permission-grid-toggle:hover": {
+        "color": "var(--color-base-content)"
+      },
+      ".caps-permission-grid-toggle:focus-visible": {
+        "outline": "2px solid var(--caps-focus-ring)",
+        "outlineOffset": "2px"
+      },
+      ".caps-permission-grid-toggle > svg": {
+        "flex": "none",
+        "transition": "transform var(--stipe-motion-fast) ease"
+      },
+      ".caps-permission-grid-toggle[aria-expanded=\"true\"] > svg": {
+        "transform": "rotate(90deg)"
+      },
+      ".caps-permission-grid tbody td.caps-permission-grid-mark": {
+        "lineHeight": 0
+      },
+      ".caps-permission-grid-mark svg": {
+        "display": "block",
+        "width": "1rem",
+        "height": "1rem"
+      },
+      ".caps-permission-grid tr[data-state=\"denied\"] .caps-permission-grid-mark": {
+        "opacity": 0.55
+      },
+      ".caps-permission-grid-name,.caps-permission-grid-scope": {
         "overflow": "hidden",
         "textOverflow": "ellipsis",
-        "fontSize": "0.625rem",
-        "letterSpacing": "0.08em",
-        "textTransform": "uppercase",
-        "opacity": 0.6
-      },
-      ".caps-permission-grid-capability": {
-        "display": "flex",
-        "alignItems": "center",
-        "gap": "var(--spacing-sm)"
-      },
-      ".caps-permission-grid-mark": {
-        "display": "inline-grid",
-        "flex": "none",
-        "placeItems": "center",
-        "width": "1.75rem",
-        "height": "1.75rem"
-      },
-      ".caps-permission-grid-mark svg": { "width": "100%", "height": "100%" },
-      ".caps-permission-grid-state": {
-        "display": "inline-block",
-        "padding": "0 var(--spacing-xs)",
-        "border": "var(--border) solid var(--color-base-content)",
-        "borderRadius": "var(--radius-selector)",
-        "fontFamily": "var(--font-mono)",
-        "fontSize": "0.6875rem",
-        "fontWeight": 700,
-        "letterSpacing": "0.06em",
-        "textTransform": "uppercase"
-      },
-      ".caps-permission-grid-state[data-state=\"allowed\"]": {
-        "color": "var(--color-base-100)",
-        "background": "var(--color-base-content)"
-      },
-      ".caps-permission-grid-state[data-state=\"denied\"]": { "opacity": 0.6 },
-      ".caps-permission-grid tr[data-state=\"denied\"] .caps-permission-grid-mark": {
-        "opacity": 0.45
+        "whiteSpace": "nowrap"
       },
       ".caps-permission-grid-scope": {
-        "fontFamily": "var(--font-mono)",
+        "color": "var(--stipe-fg-muted)",
+        "fontSize": "0.8125rem"
+      },
+      ".caps-permission-grid-state": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "maxWidth": "100%",
+        "height": "1.25rem",
+        "padding": "0 var(--spacing-xs)",
+        "border": "var(--border) solid\n    color-mix(in oklab, var(--color-base-content) 45%, transparent)",
+        "borderRadius": "var(--radius-selector)",
         "fontSize": "0.75rem",
-        "opacity": 0.8
+        "fontWeight": 600,
+        "lineHeight": 1,
+        "whiteSpace": "nowrap"
+      },
+      ".caps-permission-grid-state[data-state=\"allowed\"]": {
+        "borderColor": "transparent",
+        "color": "var(--color-base-content)",
+        "background": "color-mix(in oklab, var(--color-base-content) 12%, transparent)"
+      },
+      ".caps-permission-grid-state[data-state=\"denied\"]": {
+        "color": "var(--stipe-fg-muted)"
+      },
+      ".caps-permission-grid tbody td.caps-permission-grid-control": {
+        "textAlign": "end",
+        "lineHeight": 0
       },
       "@container (width <= 30rem)": {
-        ".caps-permission-grid thead": {
-          "position": "absolute",
-          "width": "1px",
-          "height": "1px",
-          "overflow": "hidden",
-          "clipPath": "inset(50%)"
-        },
         ".caps-permission-grid table,.caps-permission-grid tbody": {
           "display": "block"
         },
-        ".caps-permission-grid tbody tr": {
+        ".caps-permission-grid tbody tr[data-state]": {
           "display": "grid",
-          "gridTemplateColumns": "minmax(0, 1fr) auto auto",
-          "columnGap": "var(--spacing-sm)",
+          "gridTemplateColumns": "1rem minmax(0, 1fr) 4rem auto auto",
+          "columnGap": "var(--spacing-xs)",
           "alignItems": "center",
-          "padding": "var(--spacing-sm) var(--spacing-md)",
+          "height": "2rem",
+          "paddingInline": "var(--spacing-xs)",
           "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
         },
-        ".caps-permission-grid tbody tr:last-child": { "borderBottom": "0" },
-        ".caps-permission-grid tbody tr > :is(th, td)": {
+        ".caps-permission-grid tbody tr[data-state]:last-child": {
+          "borderBottom": "0"
+        },
+        ".caps-permission-grid tbody tr[data-state] > :is(th, td)": {
+          "height": "auto",
           "minWidth": "0",
           "padding": "0",
           "border": "0"
         },
-        ".caps-permission-grid-index": { "display": "none" },
-        ".caps-permission-grid tbody th": { "gridColumn": "1", "gridRow": "1" },
-        ".caps-permission-grid tbody .caps-permission-grid-scope": {
-          "gridColumn": "1",
-          "gridRow": "2",
-          "paddingTop": "var(--spacing-2xs)",
-          "paddingInlineStart": "var(--spacing-2xl)",
-          "overflowWrap": "anywhere"
+        ".caps-permission-grid tbody .caps-permission-grid-section": {
+          "display": "block"
         },
-        ".caps-permission-grid-state-cell": {
-          "gridColumn": "2",
-          "gridRow": "1 / span 2"
+        ".caps-permission-grid-name,.caps-permission-grid-scope": {
+          "whiteSpace": "normal",
+          "overflowWrap": "normal",
+          "lineHeight": "1rem"
         },
-        ".caps-permission-grid-control-cell": {
-          "gridColumn": "3",
-          "gridRow": "1 / span 2"
-        },
-        ".caps-permission-grid-mark": { "width": "1.5rem", "height": "1.5rem" },
-        ".caps-permission-grid-title,.caps-permission-grid-state,.caps-permission-grid-scope": {
-          "fontFamily": "inherit",
-          "fontSize": "0.75rem",
-          "letterSpacing": "normal",
-          "textTransform": "none"
-        },
-        ".caps-permission-grid-title": {
-          "fontSize": "0.875rem",
-          "fontWeight": 600
-        },
-        ".caps-permission-grid-control": {
-          "display": "inline-flex",
-          "alignItems": "center",
-          "minHeight": "var(--caps-touch-target, 2.75rem)"
-        }
+        ".caps-permission-grid-scope": { "fontSize": "0.75rem" }
       }
     },
     "@property --caps-game-host-ink": {
