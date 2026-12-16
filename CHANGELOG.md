@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.21.0
+
+### Minor Changes
+
+- Changes since 0.20.11:
+
+  - feat(hub): simplify personal team sign-up
+
 ## 0.20.11
 
 ### Patch Changes
