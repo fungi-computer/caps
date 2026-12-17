@@ -1,5 +1,20 @@
 # @fungi.computer/caps
 
+## 0.23.0
+
+### Minor Changes
+
+- Changes since 0.22.0:
+
+  - fix(caps): keep a notice's dot on its first line and pad it evenly; match
+    Trellis pages
+  - fix(caps): install the files the toaster, motion and loader-blobs import
+  - feat(oyster): quiet host pages for no Apps, 404 and a missing desktop
+  - feat(marketplace): plain empty states for Bazaar
+  - feat(parakeet): offer starters as rows in an empty conversation
+  - feat(grove): show a failed start once and drop the mascot welcome
+  - feat(prints): say what is empty and offer rows, once
+
 ## 0.22.0
 
 ### Minor Changes

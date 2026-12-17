@@ -98,6 +98,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/motion-spring.ts",
           "type": "registry:lib",
           "target": "@lib/motion-spring.ts"
@@ -147,6 +152,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/motion-spring.ts",
           "type": "registry:lib",
           "target": "@lib/motion-spring.ts"
@@ -194,6 +204,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/lib/motion-spring.ts",
@@ -515,6 +530,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/motion-spring.ts",
           "type": "registry:lib",
           "target": "@lib/motion-spring.ts"
@@ -607,6 +627,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -656,6 +681,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -902,6 +932,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
@@ -939,6 +974,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -967,6 +1007,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/lib/cn.ts",

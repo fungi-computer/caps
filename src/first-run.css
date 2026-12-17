@@ -6,10 +6,16 @@
   .caps-setup-notice-frame {
     container-type: inline-size;
   }
+  /* The dot sits in the first line's height, so a title that wraps keeps it
+     beside its first line. */
   .caps-setup-notice-title {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--spacing-sm);
+  }
+  .caps-setup-notice-title > .caps-status {
+    align-items: center;
+    height: calc(1lh - 0.25em);
   }
   .caps-setup-notice[data-variant]:not([data-variant="panel"]) {
     border-color: color-mix(in oklab, var(--color-warning) 45%, transparent);
@@ -31,7 +37,7 @@
     color: var(--stipe-fg-muted);
   }
   .caps-setup-notice[data-variant="inline"] {
-    padding: var(--spacing-xs) var(--spacing-sm);
+    padding: var(--spacing-sm);
     font-size: var(--text-sm);
   }
   .caps-setup-notice[data-variant="banner"] {

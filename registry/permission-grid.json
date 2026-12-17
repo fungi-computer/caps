@@ -4,7 +4,7 @@
   "type": "registry:block",
   "title": "Permission Grid",
   "description": "Spec-sheet grid of capabilities: one row per tool with mark, state and scope.",
-  "dependencies": ["@fungi.computer/stipe", "react"],
+  "dependencies": ["@fungi.computer/stipe", "lucide-react", "react"],
   "registryDependencies": [],
   "files": [
     {

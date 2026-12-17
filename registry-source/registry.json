@@ -29,6 +29,11 @@
           "target": "@lib/cn.ts"
         },
         {
+          "path": "../src/components/app-header.ts",
+          "type": "registry:ui",
+          "target": "@ui/app-header.ts"
+        },
+        {
           "path": "../src/components/overlay-root.tsx",
           "type": "registry:ui",
           "target": "@ui/overlay-root.tsx"
@@ -77,6 +82,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/lib/motion-spring.ts",
@@ -156,6 +166,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -195,6 +210,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -309,6 +329,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
@@ -379,6 +404,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/lib/cn.ts",
@@ -511,6 +541,11 @@
           "target": "@lib/motion.ts"
         },
         {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
+        },
+        {
           "path": "../src/lib/motion-spring.ts",
           "type": "registry:lib",
           "target": "@lib/motion-spring.ts"
@@ -585,6 +620,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -642,6 +682,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/components/overlay-root.tsx",
@@ -713,6 +758,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         }
       ],
       "css": {
@@ -920,7 +970,7 @@
       "type": "registry:block",
       "title": "Permission Grid",
       "description": "Spec-sheet grid of capabilities: one row per tool with mark, state and scope.",
-      "dependencies": ["@fungi.computer/stipe", "react"],
+      "dependencies": ["@fungi.computer/stipe", "lucide-react", "react"],
       "registryDependencies": [],
       "files": [
         {
@@ -1070,6 +1120,11 @@
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        },
+        {
+          "path": "../src/lib/layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/layout-effect.ts"
         },
         {
           "path": "../src/lib/cn.ts",

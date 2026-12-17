@@ -322,6 +322,7 @@ const adaptSourceImports = (content) =>
     .replaceAll('from "../lib/cn.js"', 'from "@/lib/cn"')
     .replaceAll("from '../lib/cn.js'", "from '@/lib/cn'")
     .replaceAll('from "../lib/ime.js"', 'from "@/lib/ime"')
+    .replaceAll('from "../lib/layout-effect.js"', 'from "@/lib/layout-effect"')
     .replaceAll('from "../lib/motion.js"', 'from "@/lib/motion"')
     .replaceAll('from "../lib/motion-spring.js"', 'from "@/lib/motion-spring"')
     .replaceAll('from "../lib/seed-hash.js"', 'from "@/lib/seed-hash"')
