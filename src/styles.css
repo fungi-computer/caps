@@ -173,6 +173,7 @@
   @import "./styles/status/chip.css";
   @import "./styles/launcher-grid/selected.css";
   @import "./styles/empty-state/quiet.css";
+  @import "./styles/empty-state/list.css";
   @import "./styles/launcher-grid/dismiss.css";
 }
 

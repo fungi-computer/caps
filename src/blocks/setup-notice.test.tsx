@@ -63,19 +63,28 @@ describe("SetupNotice", () => {
   );
 });
 
-describe("SetupNotice visual", () => {
-  it("shows the App's own glyph instead of the warning bead in a panel", () => {
+describe("SetupNotice panel", () => {
+  it("is a list empty state with the fix as its first row and no tinted frame", () => {
+    const onSelect = vi.fn();
     const view = render(
       <SetupNotice
-        cause="c"
-        fix={{ label: "Fix", onSelect: () => undefined }}
-        need="n"
+        cause="No model is connected yet."
+        fix={{ label: "Add a model key", onSelect }}
+        need="Connect a model to start"
+        secondary={{ label: "Read the guide", onSelect: () => undefined }}
         variant="panel"
-        visual={<svg data-testid="own" />}
       />,
     );
-    expect(view.container.querySelector("[data-testid=own]")).toBeTruthy();
-    expect(view.container.querySelector(".caps-setup-notice-dot")).toBeNull();
+    const rows = [...view.container.querySelectorAll("button")];
+    expect(rows.map((row) => row.textContent)).toEqual([
+      "Add a model key",
+      "Read the guide",
+    ]);
+    expect(
+      view.container.querySelector(".empty-state-action-list"),
+    ).toBeTruthy();
+    rows[0]?.click();
+    expect(onSelect).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -23,6 +23,7 @@
     isolation: isolate;
   }
   .caps-trading-card-face {
+    min-height: 0;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -62,8 +63,9 @@
   }
   .caps-trading-card-window {
     display: grid;
-    flex: none;
-    aspect-ratio: 16 / 9;
+    /* Art takes the height left by the name, move and footer. */
+    flex: 1;
+    min-height: 0;
     place-items: center;
     overflow: hidden;
     background: var(--stipe-card-panel);
@@ -176,6 +178,14 @@
   .caps-trading-card[data-finish="holo"]:focus-within::after {
     --caps-trading-card-sheen-x: 100%;
     opacity: 1;
+  }
+  @media (max-width: 700px) {
+    .caps-trading-card-name {
+      font-size: 1.125rem;
+    }
+    .caps-trading-card-move-name {
+      font-size: 0.875rem;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .caps-trading-card[data-finish="holo"]::after {

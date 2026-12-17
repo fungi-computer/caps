@@ -3,6 +3,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { Alert } from "../components/alert.js";
 import { Button } from "../components/button.js";
 import { Status } from "../components/status.js";
+import { Settings2 } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { EmptyState } from "./empty-state.js";
 
@@ -31,8 +32,6 @@ export type SetupNoticeProps = Omit<
   secondary?: SetupNoticeAction;
   /** What still works meanwhile, such as "Uploads work now". */
   available?: ReactNode;
-  /** The panel's own glyph (an App icon, say) in place of the warning bead; ignored by `banner` and `inline`. */
-  visual?: Exclude<ReactNode, string>;
   /** Names what is awaited while pending, after "Waiting for". */
   waitingFor?: string;
   /** `panel` replaces an empty state; `banner` and `inline` sit above or in content. */
@@ -51,7 +50,6 @@ export function SetupNotice({
   need,
   secondary,
   variant,
-  visual,
   waitingFor = "setup",
   ...props
 }: SetupNoticeProps) {
@@ -68,32 +66,22 @@ export function SetupNotice({
     return (
       <EmptyState
         {...props}
-        actions={
-          secondary ? (
-            <Button size="sm" variant="ghost" onClick={secondary.onSelect}>
-              {secondary.label}
-            </Button>
-          ) : undefined
-        }
+        actionList={[
+          {
+            label,
+            icon: <Settings2 />,
+            onSelect: fix.onSelect,
+            pending,
+          },
+          ...(secondary
+            ? [{ label: secondary.label, onSelect: secondary.onSelect }]
+            : []),
+        ]}
         className={cn("caps-setup-notice", className)}
         data-variant="panel"
         description={detail}
-        primaryAction={{
-          label,
-          onSelect: fix.onSelect,
-          pending,
-        }}
         title={need}
-        variant="panel"
-        visual={
-          visual ?? (
-            <Status
-              className="caps-setup-notice-dot"
-              glyph="dot"
-              tone="warning"
-            />
-          )
-        }
+        variant="list"
       />
     );
   }

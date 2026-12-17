@@ -2,8 +2,9 @@ import type { StoryDefault } from "@ladle/react";
 import { createSprite } from "@fungi.computer/sprite";
 import { Sprite } from "@fungi.computer/sprite/react";
 import {
+  BookOpen,
+  FolderOpen,
   Gamepad2,
-  GitBranch,
   Image,
   MessagesSquare,
   PenTool,
@@ -89,6 +90,36 @@ export const DesktopHome = () => (
       <AppGrid aria-label="Apps" items={apps} size="lg" />
     </SectionCard>
   </SectionGrid>
+);
+
+export const EmptyStateList = () => (
+  <div className="flex h-screen">
+    <EmptyState
+      variant="list"
+      title="No prints yet"
+      description="Describe a picture, or drop images here, and they appear in this library."
+      actionList={[
+        {
+          label: "New print",
+          icon: <Image />,
+          shortcut: ["Ctrl", "N"],
+          onSelect: () => undefined,
+        },
+        {
+          label: "Upload images",
+          icon: <FolderOpen />,
+          shortcut: ["Ctrl", "U"],
+          onSelect: () => undefined,
+        },
+        {
+          label: "Read the docs",
+          icon: <BookOpen />,
+          meta: "docs",
+          onSelect: () => undefined,
+        },
+      ]}
+    />
+  </div>
 );
 
 export const EmptyStateVariants = () => (
@@ -314,16 +345,6 @@ export const SetupNoticeVariants = () => (
       fix={fix}
     />
   </SectionGrid>
-);
-
-export const SetupNoticeOwnVisual = () => (
-  <SetupNotice
-    variant="panel"
-    visual={<GitBranch />}
-    need="Approve Git access"
-    cause="Bonsai needs Git access to show your repositories."
-    fix={{ label: "Approve Git access", onSelect: () => undefined }}
-  />
 );
 
 export const SetupNoticePending = () => (

@@ -1,5 +1,17 @@
 # @fungi.computer/caps
 
+## 0.22.0
+
+### Minor Changes
+
+- Changes since 0.21.1:
+
+  - feat(caps): show the setup notice panel as a list empty state
+  - fix(caps): keep the retired mascot motion hook out of ordinary empty states
+  - fix(caps): token spacing and full-height story for the list empty state
+  - feat(caps): add the list empty state and guard the retired forms
+  - fix(caps): own trading-card art and responsive type
+
 ## 0.21.1
 
 ### Patch Changes

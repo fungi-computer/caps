@@ -14,13 +14,32 @@ import { useMotion, motionTime, type Motion } from "../lib/motion.js";
 import { cn } from "../lib/cn.js";
 
 /**
- * How an absence presents itself. `plain` leaves layout to the host; `panel`
- * is a solid, centered surface card; `speech` lets the visual (a mascot) say
- * the copy from a molded speech bubble; `hint` is a quiet centered footnote
- * under content, such as the next thing to try; `quiet` is a left-aligned
- * absence nested under a card or section heading, titled below that heading.
+ * How an absence presents itself. There are two forms. `list` is for a whole
+ * pane or page with nothing in it: a fact, one line on how to fill it, and up
+ * to four action rows, centred in the pane. `quiet` is a left-aligned absence
+ * nested under a card or section heading, titled below that heading.
+ *
+ * `plain`, `panel`, `speech` and `hint` are retired: the `empty-state-retired`
+ * test fails when an App uses them, and they go once the last App that still
+ * passes them has moved.
  */
-export type EmptyStateVariant = "plain" | "panel" | "speech" | "hint" | "quiet";
+export type EmptyStateVariant =
+  "plain" | "panel" | "speech" | "hint" | "quiet" | "list";
+
+/** One row in a `list` EmptyState: a verb plus an object, with its shortcut. */
+export type EmptyStateAction = Readonly<{
+  label: string;
+  /** Called when the row is chosen. */
+  onSelect: () => void;
+  /** A 16px monochrome glyph; the first row's glyph takes the accent. */
+  icon?: ReactNode;
+  /** A real binding, shown flat at the row end on pointer devices, e.g. ["Ctrl", "K", "N"]. */
+  shortcut?: readonly string[];
+  /** Short muted text in place of a shortcut, e.g. "$0.015/h". */
+  meta?: string;
+  pending?: boolean;
+  disabled?: boolean;
+}>;
 
 /** The document heading level of an EmptyState title. */
 export type EmptyStateHeadingLevel = 2 | 3 | 4;
@@ -77,6 +96,29 @@ function useSpeaking(enabled: boolean, timing: Motion): boolean {
   return speaking;
 }
 
+/**
+ * The retired mascot visual: the only part of EmptyState that reads motion
+ * tokens, so every other state mounts without touching the motion hook.
+ */
+function SpeakingVisual({
+  render,
+  speech,
+  thinking,
+}: Readonly<{
+  render: (state: EmptyStateVisualState) => ReactNode;
+  speech: boolean;
+  thinking: boolean;
+}>) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const timing = useMotion(anchor);
+  const speaking = useSpeaking(speech, timing) && !thinking;
+  return (
+    <span className="contents" ref={anchor}>
+      {render({ speaking, thinking })}
+    </span>
+  );
+}
+
 /** Props accepted by EmptyState. */
 export type EmptyStateProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   /** Supporting actions or hints below the invitation. */
@@ -101,6 +143,8 @@ export type EmptyStateProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   /** Render a visual from the current speaking and thinking state. */
   renderVisual?: (state: EmptyStateVisualState) => ReactNode;
   variant?: EmptyStateVariant;
+  /** `list` only: up to four next steps as quiet 28px rows (32px on touch). */
+  actionList?: readonly EmptyStateAction[];
 };
 
 const blobs = (
@@ -112,6 +156,7 @@ export const EmptyState = forwardRef<HTMLElement, EmptyStateProps>(
   function EmptyState(
     {
       actions,
+      actionList,
       secondaryAction,
       className,
       description,
@@ -128,21 +173,23 @@ export const EmptyState = forwardRef<HTMLElement, EmptyStateProps>(
     ref,
   ) {
     const titleId = useId();
-    const heading = useRef<HTMLHeadingElement>(null);
-    const timing = useMotion(heading);
-    const speaking = useSpeaking(variant === "speech", timing) && !thinking;
     const Heading = headingTags[headingLevel];
     const chosen = visual ?? (variant === "panel" ? "blobs" : undefined);
-    const art = renderVisual
-      ? renderVisual({ speaking, thinking })
-      : chosen === "blobs"
-        ? blobs
-        : chosen;
+    const art = renderVisual ? (
+      <SpeakingVisual
+        render={renderVisual}
+        speech={variant === "speech"}
+        thinking={thinking}
+      />
+    ) : chosen === "blobs" ? (
+      blobs
+    ) : (
+      chosen
+    );
     const disabledReasonId = `${titleId}-reason`;
     const copy = (
       <>
         <Heading
-          ref={heading}
           className="empty-state-title"
           id={props["aria-labelledby"] ? undefined : titleId}
         >
@@ -187,6 +234,37 @@ export const EmptyState = forwardRef<HTMLElement, EmptyStateProps>(
                 >
                   {suggestion.label}
                 </Button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {actionList && actionList.length > 0 ? (
+          <ul className="empty-state-action-list">
+            {actionList.map((action) => (
+              <li key={action.label}>
+                <button
+                  className="empty-state-action"
+                  disabled={action.disabled === true || action.pending === true}
+                  aria-busy={action.pending === true ? true : undefined}
+                  onClick={action.onSelect}
+                  type="button"
+                >
+                  <span aria-hidden="true" className="empty-state-action-icon">
+                    {action.icon}
+                  </span>
+                  <span className="empty-state-action-label">
+                    {action.label}
+                  </span>
+                  {action.shortcut ? (
+                    <span className="empty-state-action-keys">
+                      {action.shortcut.join(" ")}
+                    </span>
+                  ) : action.meta ? (
+                    <span className="empty-state-action-meta">
+                      {action.meta}
+                    </span>
+                  ) : null}
+                </button>
               </li>
             ))}
           </ul>

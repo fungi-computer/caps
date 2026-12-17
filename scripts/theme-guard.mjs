@@ -21,6 +21,7 @@ const variants = new Set([
   "ghost-destructive",
   "solid",
   "quiet",
+  "list",
   "outline",
   "ghost",
   "link",

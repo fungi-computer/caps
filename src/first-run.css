@@ -1,6 +1,6 @@
 /*
  * First-run kit: SetupNotice (alert variants) and FailureLine. The panel
- * variant is an ordinary EmptyState panel and needs no rules here.
+ * variant is an ordinary list EmptyState and needs no rules here.
  */
 @layer utilities {
   .caps-setup-notice-frame {
@@ -11,7 +11,7 @@
     align-items: center;
     gap: var(--spacing-sm);
   }
-  .caps-setup-notice[data-variant] {
+  .caps-setup-notice[data-variant]:not([data-variant="panel"]) {
     border-color: color-mix(in oklab, var(--color-warning) 45%, transparent);
     background: color-mix(
       in oklab,
@@ -27,11 +27,6 @@
     justify-content: flex-end;
     gap: var(--spacing-xs);
   }
-  /* The panel's art: a warning bead at a size that holds the title. */
-  .caps-setup-notice-dot {
-    margin-block: var(--spacing-md);
-    scale: 2.5;
-  }
   .caps-setup-notice-available {
     color: var(--stipe-fg-muted);
   }
@@ -45,7 +40,7 @@
   }
   /* Narrow frame (a phone, or a narrow window): actions go under the copy. */
   @container (width <= 36rem) {
-    .caps-setup-notice[data-variant] {
+    .caps-setup-notice[data-variant]:not([data-variant="panel"]) {
       flex-direction: column;
       align-items: stretch;
     }

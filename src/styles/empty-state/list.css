@@ -1,0 +1,116 @@
+/* EmptyState variant="list": the quiet pattern. No art, no filled button.
+     A fact, one line of how, and up to four next steps as 28px rows with
+     their shortcuts, like an editor's empty pane. */
+.empty-state-list {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, min(100%, 22rem));
+  align-content: center;
+  justify-content: center;
+  justify-items: stretch;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: start;
+}
+.empty-state-list > * + * {
+  margin-block-start: var(--spacing-xs);
+}
+.empty-state-list > .empty-state-visual {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-block-end: var(--spacing-sm);
+  color: var(--stipe-fg-muted);
+}
+.empty-state-list > .empty-state-visual > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.empty-state-list .empty-state-title {
+  margin: 0;
+  color: var(--color-base-content);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.empty-state-list > p {
+  margin: 0 0 var(--spacing-md);
+  color: var(--stipe-fg-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.empty-state-list > p:empty {
+  display: none;
+}
+.empty-state-action-list {
+  display: grid;
+  margin: 0 calc(var(--spacing-sm) * -1);
+  padding: 0;
+  list-style: none;
+}
+.empty-state-action {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 1.75rem;
+  padding: 0 var(--spacing-sm);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: var(--color-base-content);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-align: start;
+  cursor: pointer;
+}
+.empty-state-action:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+}
+.empty-state-action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.empty-state-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.empty-state-action-icon {
+  display: grid;
+  place-items: center;
+  color: var(--stipe-fg-muted);
+}
+.empty-state-action-icon > svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  stroke-width: 1.75;
+}
+.empty-state-action-list > li:first-child .empty-state-action-icon {
+  color: var(--color-primary);
+}
+.empty-state-action-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty-state-action-keys,
+.empty-state-action-meta {
+  display: flex;
+  gap: var(--spacing-xs);
+  color: var(--stipe-fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+@media (pointer: coarse) {
+  .empty-state-action-keys {
+    display: none;
+  }
+  .empty-state-action {
+    height: 2rem;
+  }
+}

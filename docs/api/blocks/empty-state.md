@@ -13,14 +13,36 @@
 ### EmptyStateVariant
 
 ```ts
-type EmptyStateVariant = "plain" | "panel" | "speech" | "hint" | "quiet";
+type EmptyStateVariant =
+  "plain" | "panel" | "speech" | "hint" | "quiet" | "list";
 ```
 
-How an absence presents itself. `plain` leaves layout to the host; `panel` is a
-solid, centered surface card; `speech` lets the visual (a mascot) say the copy
-from a molded speech bubble; `hint` is a quiet centered footnote under content,
-such as the next thing to try; `quiet` is a left-aligned absence nested under a
-card or section heading, titled below that heading.
+How an absence presents itself. There are two forms. `list` is for a whole pane
+or page with nothing in it: a fact, one line on how to fill it, and up to four
+action rows, centred in the pane. `quiet` is a left-aligned absence nested under
+a card or section heading, titled below that heading.
+
+`plain`, `panel`, `speech` and `hint` are retired: the `empty-state-retired`
+test fails when an App uses them, and they go once the last App that still
+passes them has moved.
+
+---
+
+### EmptyStateAction
+
+```ts
+type EmptyStateAction = Readonly<{
+  label: string;
+  onSelect: () => void;
+  icon?: ReactNode;
+  shortcut?: readonly string[];
+  meta?: string;
+  pending?: boolean;
+  disabled?: boolean;
+}>;
+```
+
+One row in a `list` EmptyState: a verb plus an object, with its shortcut.
 
 ---
 
@@ -101,6 +123,7 @@ Props accepted by EmptyState.
 | `visual?`          | `Exclude`\<`ReactNode`, `string`\> \| `"blobs"`            | Static art. `"blobs"` is the living idle Loader; a `panel` with no visual shows it too. |
 | `renderVisual()?`  | (`state`) => `ReactNode`                                   | Render a visual from the current speaking and thinking state.                           |
 | `variant?`         | [`EmptyStateVariant`](#emptystatevariant)                  | -                                                                                       |
+| `actionList?`      | readonly [`EmptyStateAction`](#emptystateaction)[]         | `list` only: up to four next steps as quiet 28px rows (32px on touch).                  |
 
 ## Variables
 
