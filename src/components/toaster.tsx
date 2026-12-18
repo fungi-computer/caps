@@ -19,7 +19,7 @@ export { toast };
 
 /**
  * Show a notice a hosted App asked for, on one named Toaster, with the
- * notice's tone choosing the Caps status dot.
+ * notice's tone choosing the Caps status dot. Returns the toast's id.
  */
 export function showNotice(
   notice: Readonly<{
@@ -27,10 +27,11 @@ export function showNotice(
     tone?: "error" | "info" | "success" | "warning";
   }>,
   toasterId: string,
-): void {
+): string | number {
   const options = { toasterId, closeButton: true };
-  if (notice.tone === undefined) toast(notice.message, options);
-  else toast[notice.tone](notice.message, options);
+  return notice.tone === undefined
+    ? toast(notice.message, options)
+    : toast[notice.tone](notice.message, options);
 }
 
 /**

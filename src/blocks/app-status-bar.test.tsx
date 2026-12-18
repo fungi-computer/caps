@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, requireValue } from "../test-utils/index.js";
 import {
   AppStatusBar,
+  AppStatusControl,
   StatusBarChip,
   StatusBarGrip,
 } from "./app-status-bar.js";
@@ -102,4 +103,115 @@ it("ends the bar with a named, focusable resize grip that forwards pointer props
     grip.dispatchEvent(new Event("pointerdown", { bubbles: true }));
   });
   expect(onPointerDown).toHaveBeenCalledOnce();
+});
+
+it("draws each kind of declared item and reports how it was used", () => {
+  const used = vi.fn();
+  const items = [
+    { kind: "text", id: "live", text: "Live", tone: "success" },
+    { kind: "button", id: "activity", text: "Activity", count: 2, busy: true },
+    { kind: "button", id: "folder", text: "prints", icon: "folder" },
+    { kind: "button", id: "idle", text: "Idle", count: 0, disabled: true },
+    { kind: "toggle", id: "wrap", text: "Wrap", pressed: true },
+  ] as const;
+  const view = render(
+    <AppStatusBar>
+      {items.map((item) => (
+        <AppStatusControl
+          key={item.id}
+          item={item}
+          container={null}
+          onUse={(key) => {
+            used(item.id, key?.tagName);
+          }}
+        />
+      ))}
+    </AppStatusBar>,
+  );
+  const button = (name: string) =>
+    requireValue(
+      [...view.container.querySelectorAll("button")].find((candidate) =>
+        candidate.textContent.startsWith(name),
+      ),
+      name,
+    );
+  expect(view.container.textContent).toContain("Live");
+  expect(button("Activity").textContent).toBe("Activity2");
+  expect(button("Idle").textContent).toBe("Idle");
+  expect(button("Wrap").getAttribute("aria-pressed")).toBe("true");
+  act(() => {
+    button("Activity").click();
+    button("Idle").click();
+    button("Wrap").click();
+  });
+  expect(used.mock.calls).toEqual([
+    ["activity", "BUTTON"],
+    ["wrap", undefined],
+  ]);
+});
+
+it("draws options that say whether they are current as choices, and the rest as actions", async () => {
+  const view = render(
+    <AppStatusBar>
+      <AppStatusControl
+        item={{
+          kind: "menu",
+          id: "sort",
+          text: "Sort",
+          options: [
+            { id: "new", text: "Newest", checked: true },
+            { id: "old", text: "Oldest", checked: false },
+            { id: "pick", text: "Choose…" },
+          ],
+        }}
+        container={null}
+        onUse={() => undefined}
+      />
+    </AppStatusBar>,
+  );
+  act(() => {
+    chip(view.container, "Sort").click();
+  });
+  const choices = await vi.waitFor(() => {
+    const found = [
+      ...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+    ];
+    expect(found).toHaveLength(2);
+    return found;
+  });
+  expect(
+    choices.map((choice) => [
+      choice.textContent,
+      choice.getAttribute("aria-checked"),
+    ]),
+  ).toEqual([
+    ["Newest", "true"],
+    ["Oldest", "false"],
+  ]);
+  expect(
+    [...document.querySelectorAll('[role="menuitem"]')].map(
+      (action) => action.textContent,
+    ),
+  ).toEqual(["Choose…"]);
+});
+
+it("draws a plain text readout in a part that can shorten on its own", () => {
+  const view = render(
+    <AppStatusBar>
+      <AppStatusControl
+        item={{ id: "path", kind: "text", text: "/field-notes/src/garden.ts" }}
+        container={null}
+        onUse={() => undefined}
+      />
+    </AppStatusBar>,
+  );
+  const readout = requireValue(
+    view.container.querySelector('[role="status"]'),
+    "readout",
+  );
+  const text = requireValue(
+    readout.querySelector(".caps-app-status-item-text"),
+    "text part",
+  );
+  expect(text.textContent).toBe("/field-notes/src/garden.ts");
 });

@@ -58,12 +58,27 @@
     }
   }
 
+  /*
+   * In a tight bar a readout gives way before the far end does: a path can
+   * shorten, the save state cannot.
+   */
   .caps-app-status-item {
     display: flex;
-    flex: none;
+    flex: 0 1000 auto;
     align-items: center;
     gap: var(--spacing-xs);
+    min-width: 0;
     white-space: nowrap;
+  }
+
+  .caps-app-status-item-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .caps-app-status-bar-end .caps-app-status-item {
+    flex: none;
   }
 
   .caps-app-status-bar-end {

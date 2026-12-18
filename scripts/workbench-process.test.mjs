@@ -1,3 +1,4 @@
+import { signalProcessGroup } from "../../../tooling/proof-runner/process-group.mjs";
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { once } from "node:events";
@@ -27,7 +28,7 @@ function start(code) {
 function killFixtureGroup(group) {
   try {
     process.kill(-group, 0);
-    process.kill(-group, "SIGKILL");
+    signalProcessGroup(group, "SIGKILL");
   } catch (cause) {
     if (cause.code !== "ESRCH") throw cause;
   }

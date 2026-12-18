@@ -148,7 +148,12 @@ export function PermissionGrid({
                     <th scope="row" className="caps-permission-grid-name">
                       {row.label}
                     </th>
-                    <td className="caps-permission-grid-scope">{row.scope}</td>
+                    <td
+                      className="caps-permission-grid-scope"
+                      title={row.scope}
+                    >
+                      {row.scope}
+                    </td>
                     <td className="caps-permission-grid-state-cell">
                       <span
                         className="caps-permission-grid-state"

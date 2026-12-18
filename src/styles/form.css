@@ -88,9 +88,10 @@
   flex-direction: column-reverse;
   align-items: stretch;
 }
-/* Phone-width footers give every action an equal share of the row. */
+/* Phone-width footers give every action an equal share of the row; stacked
+   actions keep their own height. */
 @container (max-width: 24rem) {
-  .caps-form-footer-actions > * {
+  .caps-form-footer:not([data-layout="stretch"]) .caps-form-footer-actions > * {
     flex: 1 1 0;
   }
 }

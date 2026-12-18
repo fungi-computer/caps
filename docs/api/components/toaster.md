@@ -13,11 +13,11 @@
 ### showNotice()
 
 ```ts
-function showNotice(notice, toasterId): void;
+function showNotice(notice, toasterId): string | number;
 ```
 
 Show a notice a hosted App asked for, on one named Toaster, with the notice's
-tone choosing the Caps status dot.
+tone choosing the Caps status dot. Returns the toast's id.
 
 #### Parameters
 
@@ -28,7 +28,7 @@ tone choosing the Caps status dot.
 
 #### Returns
 
-`void`
+`string` \| `number`
 
 ---
 

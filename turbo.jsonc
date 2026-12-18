@@ -24,6 +24,11 @@
     },
     "test": {
       "dependsOn": ["$TURBO_EXTENDS$", "check:style-size"],
+      // Its tests start a process and stop its group with the shared helper.
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/tooling/proof-runner/process-group.*",
+      ],
     },
   },
 }

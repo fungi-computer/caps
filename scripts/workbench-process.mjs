@@ -1,3 +1,4 @@
+import { signalProcessGroup as signalGroup } from "../../../tooling/proof-runner/process-group.mjs";
 import { Buffer } from "node:buffer";
 import { createServer } from "node:net";
 import { spawn } from "node:child_process";
@@ -144,7 +145,7 @@ export function signalChild(child, signal) {
 function signalProcessGroup(child, signal) {
   if (!child.pid) return { kind: "no-process-id" };
   try {
-    process.kill(-child.pid, signal);
+    signalGroup(child.pid, signal);
     return { kind: "sent" };
   } catch (cause) {
     if (isErrno(cause, "ESRCH")) return { kind: "already-exited" };

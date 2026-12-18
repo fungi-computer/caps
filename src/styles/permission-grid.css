@@ -130,7 +130,9 @@
   text-align: end;
   line-height: 0;
 }
-/* A narrow sheet gives complete names and scopes room within compact rows. */
+/* A narrow sheet gives complete names room: they wrap and the row grows, so
+   nothing covers its neighbours. A scope stays on one line; its title and its
+   control's label carry the whole text. */
 @container (width <= 30rem) {
   .caps-permission-grid table,
   .caps-permission-grid tbody {
@@ -138,10 +140,10 @@
   }
   .caps-permission-grid tbody tr[data-state] {
     display: grid;
-    grid-template-columns: 1rem minmax(0, 1fr) 4rem auto auto;
+    grid-template-columns: 1rem minmax(0, 1fr) 5rem auto auto;
     column-gap: var(--spacing-xs);
     align-items: center;
-    height: 2rem;
+    min-height: 2rem;
     padding-inline: var(--spacing-xs);
     border-bottom: var(--border) solid var(--stipe-hairline-quiet);
   }
@@ -157,10 +159,14 @@
   .caps-permission-grid tbody .caps-permission-grid-section {
     display: block;
   }
-  .caps-permission-grid-name,
-  .caps-permission-grid-scope {
+  /* A long label wraps instead of widening the sheet. */
+  .caps-permission-grid .caps-permission-grid-section > th {
     white-space: normal;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
+  }
+  .caps-permission-grid-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
     line-height: 1rem;
   }
   .caps-permission-grid-scope {

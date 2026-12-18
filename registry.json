@@ -3703,10 +3703,10 @@
             },
             ".caps-permission-grid tbody tr[data-state]": {
               "display": "grid",
-              "gridTemplateColumns": "1rem minmax(0, 1fr) 4rem auto auto",
+              "gridTemplateColumns": "1rem minmax(0, 1fr) 5rem auto auto",
               "columnGap": "var(--spacing-xs)",
               "alignItems": "center",
-              "height": "2rem",
+              "minHeight": "2rem",
               "paddingInline": "var(--spacing-xs)",
               "borderBottom": "var(--border) solid var(--stipe-hairline-quiet)"
             },
@@ -3722,9 +3722,13 @@
             ".caps-permission-grid tbody .caps-permission-grid-section": {
               "display": "block"
             },
-            ".caps-permission-grid-name,.caps-permission-grid-scope": {
+            ".caps-permission-grid .caps-permission-grid-section > th": {
               "whiteSpace": "normal",
-              "overflowWrap": "normal",
+              "overflowWrap": "anywhere"
+            },
+            ".caps-permission-grid-name": {
+              "whiteSpace": "normal",
+              "overflowWrap": "anywhere",
               "lineHeight": "1rem"
             },
             ".caps-permission-grid-scope": { "fontSize": "0.75rem" }

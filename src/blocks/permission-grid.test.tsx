@@ -54,6 +54,12 @@ describe("PermissionGrid", () => {
     expect(rows[0]?.textContent).toContain("On");
     expect(rows[1]?.textContent).toContain("Off");
     expect(view.queryByText("Session")).not.toBeNull();
+    // A narrow sheet cuts a long scope; its whole text stays in the title.
+    expect(
+      rows[1]
+        ?.querySelector(".caps-permission-grid-scope")
+        ?.getAttribute("title"),
+    ).toBe("Owner grant");
     const mark = requireValue(
       view.queryBySelector("[data-mark='browser']"),
       "the decorative mark",

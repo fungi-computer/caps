@@ -179,6 +179,141 @@ Props accepted by StatusBarChip.
 | `pressed?`  | `boolean`   | Toggle state. `undefined` is an ordinary action; a boolean adds `aria-pressed` and fills the chip while on.           |
 | `expanded?` | `boolean`   | Disclosure state for a chip that opens a menu or panel. A boolean adds `aria-expanded` and fills the chip while open. |
 
+---
+
+### AppStatusControlIcon
+
+```ts
+type AppStatusControlIcon = "folder" | "ports" | "processes" | "access";
+```
+
+The icons an App may name for a status button.
+
+---
+
+### AppStatusControlTone
+
+```ts
+type AppStatusControlTone = "neutral" | "success" | "warning" | "error";
+```
+
+The small light before a readout or a button's label.
+
+---
+
+### AppStatusControlOption
+
+```ts
+type AppStatusControlOption = Readonly<{
+  id: string;
+  text: string;
+  checked?: boolean;
+  disabled?: boolean;
+}>;
+```
+
+One choice in a status menu.
+
+---
+
+### AppStatusControlItem
+
+```ts
+type AppStatusControlItem =
+  | Readonly<{
+      kind: "text";
+      id: string;
+      text: string;
+      tone?: AppStatusControlTone;
+    }>
+  | Readonly<{
+      kind: "button";
+      id: string;
+      text: string;
+      icon?: AppStatusControlIcon;
+      count?: number;
+      tone?: AppStatusControlTone;
+      busy?: boolean;
+      title?: string;
+      disabled?: boolean;
+      opens?: "dialog";
+      expanded?: boolean;
+    }>
+  | Readonly<{
+      kind: "toggle";
+      id: string;
+      text: string;
+      pressed: boolean;
+    }>
+  | Readonly<{
+      kind: "menu";
+      id: string;
+      text: string;
+      count?: number;
+      title?: string;
+      options: readonly AppStatusControlOption[];
+    }>;
+```
+
+One status item an App declares as data for its host to draw.
+
+---
+
+### AppStatusControlProps
+
+```ts
+type AppStatusControlProps = object;
+```
+
+Props accepted by AppStatusControl.
+
+#### Properties
+
+##### item
+
+```ts
+item: AppStatusControlItem;
+```
+
+##### container
+
+```ts
+container: HTMLElement | null;
+```
+
+Where a menu's popup is mounted.
+
+##### onUse
+
+```ts
+onUse: (key, optionId?) => void;
+```
+
+The person used the item: its key, and the option a menu's choice names.
+
+###### Parameters
+
+| Parameter   | Type                    |
+| ----------- | ----------------------- |
+| `key`       | `HTMLElement` \| `null` |
+| `optionId?` | `string`                |
+
+###### Returns
+
+`void`
+
+##### onMenuOpen?
+
+```ts
+optional onMenuOpen?: () => void;
+```
+
+A menu opened; the host may close its other popups.
+
+###### Returns
+
+`void`
+
 ## Variables
 
 ### StatusBarGrip
@@ -253,6 +388,26 @@ One quiet status readout.
 
 ---
 
+### AppStatusText()
+
+```ts
+function AppStatusText(__namedParameters): Element;
+```
+
+A readout's words, shortened with an ellipsis when the bar is tight.
+
+#### Parameters
+
+| Parameter           | Type                                  |
+| ------------------- | ------------------------------------- |
+| `__namedParameters` | `HTMLAttributes`\<`HTMLSpanElement`\> |
+
+#### Returns
+
+`Element`
+
+---
+
 ### StatusBarPicker()
 
 ```ts
@@ -267,6 +422,26 @@ above the bar. Selection is a request; the caller owns the change.
 | Parameter           | Type                                            |
 | ------------------- | ----------------------------------------------- |
 | `__namedParameters` | [`StatusBarPickerProps`](#statusbarpickerprops) |
+
+#### Returns
+
+`Element`
+
+---
+
+### AppStatusControl()
+
+```ts
+function AppStatusControl(__namedParameters): Element;
+```
+
+Draw one App-declared status item as a flat readout, chip or menu.
+
+#### Parameters
+
+| Parameter           | Type                                              |
+| ------------------- | ------------------------------------------------- |
+| `__namedParameters` | [`AppStatusControlProps`](#appstatuscontrolprops) |
 
 #### Returns
 

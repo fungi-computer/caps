@@ -1,14 +1,30 @@
-import { ChevronsUpDown } from "lucide-react";
+import {
+  Activity,
+  Check,
+  ChevronsUpDown,
+  Folder,
+  Plug,
+  ShieldCheck,
+} from "lucide-react";
 import {
   forwardRef,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
+  type ReactElement,
   type ReactNode,
 } from "react";
 
 import { Button } from "../components/button.js";
 import { Combobox } from "../components/combobox.js";
+import { CountBadge } from "../components/count-badge.js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../components/dropdown-menu.js";
 import { Separator } from "../components/separator.js";
+import { Status } from "../components/status.js";
 import { cn } from "../lib/cn.js";
 
 /** Props accepted by AppStatusBar. */
@@ -97,6 +113,16 @@ export function AppStatusItem({
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {
   return <span {...props} className={cn("caps-app-status-item", className)} />;
+}
+
+/** A readout's words, shortened with an ellipsis when the bar is tight. */
+export function AppStatusText({
+  className,
+  ...props
+}: HTMLAttributes<HTMLSpanElement>) {
+  return (
+    <span {...props} className={cn("caps-app-status-item-text", className)} />
+  );
 }
 
 /** One choice a status bar picker offers. */
@@ -244,3 +270,179 @@ export const StatusBarChip = forwardRef<HTMLButtonElement, StatusBarChipProps>(
     );
   },
 );
+
+/** The icons an App may name for a status button. */
+export type AppStatusControlIcon = "folder" | "ports" | "processes" | "access";
+
+const controlIcons = {
+  folder: <Folder aria-hidden="true" />,
+  ports: <Plug aria-hidden="true" />,
+  processes: <Activity aria-hidden="true" />,
+  access: <ShieldCheck aria-hidden="true" />,
+} satisfies Record<AppStatusControlIcon, ReactElement>;
+
+/** The small light before a readout or a button's label. */
+export type AppStatusControlTone = "neutral" | "success" | "warning" | "error";
+
+/** One choice in a status menu. */
+export type AppStatusControlOption = Readonly<{
+  id: string;
+  text: string;
+  /**
+   * Makes the option a choice, and marks whether it is the current one. An
+   * option without it is an action, such as "Choose folder…" beside choices.
+   */
+  checked?: boolean;
+  disabled?: boolean;
+}>;
+
+/** One status item an App declares as data for its host to draw. */
+export type AppStatusControlItem =
+  | Readonly<{
+      kind: "text";
+      id: string;
+      text: string;
+      tone?: AppStatusControlTone;
+    }>
+  | Readonly<{
+      kind: "button";
+      id: string;
+      text: string;
+      icon?: AppStatusControlIcon;
+      /** A positive count after the label; zero is hidden. */
+      count?: number;
+      tone?: AppStatusControlTone;
+      /** Work is under way: the light pulses. */
+      busy?: boolean;
+      title?: string;
+      disabled?: boolean;
+      opens?: "dialog";
+      expanded?: boolean;
+    }>
+  | Readonly<{ kind: "toggle"; id: string; text: string; pressed: boolean }>
+  | Readonly<{
+      kind: "menu";
+      id: string;
+      text: string;
+      count?: number;
+      title?: string;
+      options: readonly AppStatusControlOption[];
+    }>;
+
+/** Props accepted by AppStatusControl. */
+export type AppStatusControlProps = {
+  item: AppStatusControlItem;
+  /** Where a menu's popup is mounted. */
+  container: HTMLElement | null;
+  /** The person used the item: its key, and the option a menu's choice names. */
+  onUse: (key: HTMLElement | null, optionId?: string) => void;
+  /** A menu opened; the host may close its other popups. */
+  onMenuOpen?: () => void;
+};
+
+/** Draw one App-declared status item as a flat readout, chip or menu. */
+export function AppStatusControl({
+  item,
+  container,
+  onUse,
+  onMenuOpen,
+}: AppStatusControlProps) {
+  const count =
+    (item.kind === "button" || item.kind === "menu") &&
+    item.count !== undefined &&
+    item.count > 0 ? (
+      <CountBadge count={item.count} />
+    ) : null;
+  switch (item.kind) {
+    case "text":
+      return item.tone === undefined ? (
+        <AppStatusItem role="status">
+          <AppStatusText>{item.text}</AppStatusText>
+        </AppStatusItem>
+      ) : (
+        <Status size="compact" tone={item.tone} label={item.text} />
+      );
+    case "button": {
+      const light =
+        item.tone !== undefined || item.busy === true ? (
+          <Status
+            size="compact"
+            aria-hidden="true"
+            tone={item.tone ?? "accent"}
+            motion={item.busy === true ? "pulse" : "none"}
+          />
+        ) : undefined;
+      return (
+        <StatusBarChip
+          label={item.text}
+          icon={
+            item.icon === undefined && light === undefined ? undefined : (
+              <>
+                {item.icon === undefined ? null : controlIcons[item.icon]}
+                {light}
+              </>
+            )
+          }
+          readout={count}
+          title={item.title ?? item.text}
+          disabled={item.disabled}
+          aria-haspopup={item.opens}
+          {...(item.expanded === undefined ? {} : { expanded: item.expanded })}
+          onClick={(event) => {
+            onUse(event.currentTarget);
+          }}
+        />
+      );
+    }
+    case "toggle":
+      return (
+        <StatusBarChip
+          label={item.text}
+          pressed={item.pressed}
+          onClick={() => {
+            onUse(null);
+          }}
+        />
+      );
+    case "menu":
+      // An App's menu is a plain chip: only the host's picker wears the
+      // up-down mark, so an App can't pass a menu off as the Computer.
+      return (
+        <DropdownMenu
+          modal={false}
+          onOpenChange={(open) => {
+            if (open) onMenuOpen?.();
+          }}
+        >
+          <DropdownMenuTrigger
+            render={
+              <StatusBarChip
+                label={item.text}
+                readout={count}
+                title={item.title}
+              />
+            }
+          />
+          <DropdownMenuContent container={container} align="start">
+            {item.options.map((option) => (
+              <DropdownMenuItem
+                key={option.id}
+                disabled={option.disabled}
+                {...(option.checked === undefined
+                  ? {}
+                  : { role: "menuitemradio", "aria-checked": option.checked })}
+                onSelect={() => {
+                  onUse(null, option.id);
+                }}
+              >
+                <span className="flex-1">{option.text}</span>
+                {option.checked === true ? (
+                  <Check aria-hidden="true" size={16} />
+                ) : null}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+  }
+}

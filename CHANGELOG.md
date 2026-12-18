@@ -1,5 +1,30 @@
 # @fungi.computer/caps
 
+## 0.23.1
+
+### Patch Changes
+
+- Changes since 0.23.0:
+
+  - fix(repository): hash the process group helper for six test tasks and brace
+    helper test arrows
+  - fix(caps): let an App's text status shorten before its save state
+  - fix(caps): keep a status menu's actions apart from its choices
+  - fix(packages): list the packed files that drifted from the stranger
+    inventories
+  - fix(caps): make every option of a status picker menu a choice
+  - fix(inkcap): one tab line, menus that match, and a phone status bar that
+    keeps the save state
+  - fix(caps): keep stacked phone form buttons full width
+  - fix(caps): keep a permission row's scope on one line on a phone
+  - fix(repository): signal process groups in packages and apps only through
+    guarded helpers
+  - fix(oyster): keep an app's own name and a lost answer clear on the update
+    page
+  - fix(oyster): keep an App from shaping its own permission question
+  - fix(oyster): show an App's status bar on its own page
+  - fix(repository): run and report every nightly proof step
+
 ## 0.23.0
 
 ### Minor Changes
