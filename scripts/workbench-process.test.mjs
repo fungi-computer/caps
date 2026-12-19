@@ -27,7 +27,7 @@ function start(code) {
 
 function killFixtureGroup(group) {
   try {
-    process.kill(-group, 0);
+    signalProcessGroup(group, 0);
     signalProcessGroup(group, "SIGKILL");
   } catch (cause) {
     if (cause.code !== "ESRCH") throw cause;
@@ -35,7 +35,7 @@ function killFixtureGroup(group) {
 }
 
 function assertGroupGone(child) {
-  assert.throws(() => process.kill(-child.pid, 0), { code: "ESRCH" });
+  assert.throws(() => signalProcessGroup(child.pid, 0), { code: "ESRCH" });
 }
 
 test("owned shutdown accepts Ladle's numeric SIGTERM exit and reaps its group", async () => {
@@ -201,7 +201,7 @@ for (const [signal, number] of [
       driver.child.kill(signal);
       const outcome = await driver.outcome;
       assert.equal(outcome.kind, "failed");
-      assert.throws(() => process.kill(-group, 0), { code: "ESRCH" });
+      assert.throws(() => signalProcessGroup(group, 0), { code: "ESRCH" });
       groupGone = true;
       assert.equal(driver.child.exitCode, 128 + number);
     } finally {

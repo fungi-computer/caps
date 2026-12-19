@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.23.3
+
+### Patch Changes
+
+- Changes since 0.23.2:
+
+  - fix(repository): route process signals through validated owners
+
 ## 0.23.2
 
 ### Patch Changes

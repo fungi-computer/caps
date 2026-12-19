@@ -158,7 +158,7 @@ function processGroupExists(child) {
   if (process.platform === "win32")
     return child.exitCode === null && child.signalCode === null;
   try {
-    process.kill(-child.pid, 0);
+    signalGroup(child.pid, 0);
     return true;
   } catch (error) {
     if (isErrno(error, "ESRCH")) return false;
