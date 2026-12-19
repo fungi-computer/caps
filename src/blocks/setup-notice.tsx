@@ -16,7 +16,7 @@ export type SetupNoticeAction = Readonly<{
 
 /** The required fix; `pending` means it opened Settings and is waiting. */
 export type SetupNoticeFix = SetupNoticeAction &
-  Readonly<{ pending?: boolean }>;
+  Readonly<{ pending?: boolean; icon?: ReactNode }>;
 
 /** Props accepted by SetupNotice. */
 export type SetupNoticeProps = Omit<
@@ -69,7 +69,7 @@ export function SetupNotice({
         actionList={[
           {
             label,
-            icon: <Settings2 />,
+            icon: fix.icon ?? <Settings2 />,
             onSelect: fix.onSelect,
             pending,
           },

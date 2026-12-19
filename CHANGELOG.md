@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.23.2
+
+### Patch Changes
+
+- Changes since 0.23.1:
+
+  - fix(parakeet): show the model key on the setup action
+
 ## 0.23.1
 
 ### Patch Changes

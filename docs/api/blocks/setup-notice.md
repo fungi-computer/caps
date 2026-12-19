@@ -29,6 +29,7 @@ A step the person takes to finish setup.
 type SetupNoticeFix = SetupNoticeAction &
   Readonly<{
     pending?: boolean;
+    icon?: ReactNode;
   }>;
 ```
 
