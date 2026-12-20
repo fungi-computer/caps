@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.24.1
+
+### Patch Changes
+
+- Changes since 0.24.0:
+
+  - fix(tooling): pack each package once for every stranger proof
+
+- Updated dependencies
+  - @fungi.computer/stipe@0.1.4
+
 ## 0.24.0
 
 ### Minor Changes
