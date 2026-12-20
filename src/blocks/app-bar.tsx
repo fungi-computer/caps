@@ -5,7 +5,11 @@ import {
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { animate, stagger, type JSAnimation } from "animejs";
 import { motionDefaults, readMotion, useReducedMotion } from "../lib/motion.js";
-import { themedEase, themedSpring } from "../lib/motion-spring.js";
+import {
+  immediateTiming,
+  themedEase,
+  themedSpring,
+} from "../lib/motion-spring.js";
 import { PanelsTopLeft, Search, X } from "lucide-react";
 import { SearchInput } from "../components/input.js";
 import { isImeComposing } from "../lib/ime.js";
@@ -277,10 +281,10 @@ export function AppBar({
     previous.current = expanded;
     if (!availableRef.current) return;
     const feel = readMotion(availableRef.current);
-    const { duration, ease } = immediate
-      ? { duration: reduced ? feel.fast : 0, ease: "linear" }
-      : expanded
-        ? themedSpring(feel, { bounce: 0.4, duration: 420 })
+    const settle = expanded
+      ? immediateTiming
+      : immediate
+        ? { duration: reduced ? feel.fast : 0, ease: "linear" }
         : themedEase(feel, { ease: "inOutQuad", duration: 150 });
     const motions: JSAnimation[] = [];
     if (immediate)
@@ -300,10 +304,9 @@ export function AppBar({
         opacity: expanded ? 1 : 0,
         x: reduced || expanded ? 0 : -feel.distance * 3,
         scale: reduced || expanded ? 1 : 0.88,
-        // The panel appears fully opaque so content behind never reads through
-        // it; only closing fades.
-        duration: expanded ? 0 : duration,
-        ease,
+        // Opening must also reset an interrupted close immediately. A spring
+        // easing overrides duration: 0 with its own settling time in Anime.js.
+        ...settle,
       }),
     );
     if (expanded && !immediate)

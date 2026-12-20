@@ -1,4 +1,5 @@
 import { act } from "react";
+import { engine } from "animejs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireKey, render, requireValue } from "../test-utils/index.js";
 import { AppBar } from "./app-bar.js";
@@ -33,6 +34,32 @@ const groups = (container: HTMLElement) => ({
 });
 
 describe("AppBar", () => {
+  it("opens immediately even when reopening an interrupted close", async () => {
+    const { container } = render(
+      <AppBar
+        windows={[]}
+        launchers={[{ id: "prints", label: "Prints", onSelect: vi.fn() }]}
+        launcher={{ label: "Apps" }}
+      />,
+    );
+    const launcher = button(container, "Apps");
+    act(() => {
+      launcher.click();
+    });
+    const panel = groups(container).available;
+    act(() => {
+      launcher.click();
+    });
+    await vi.waitFor(() => {
+      engine.update();
+      expect(panel.style.transform).toContain("translateX(-");
+    });
+    act(() => {
+      launcher.click();
+    });
+    expect(panel.style.transform).toBe("translateX(0px) scale(1)");
+    expect(panel.style.opacity).toBe("1");
+  });
   it("uses the shell popover root for both the dial and its primary action", () => {
     const layer = document.createElement("div");
     document.body.append(layer);

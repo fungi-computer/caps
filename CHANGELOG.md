@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.24.2
+
+### Patch Changes
+
+- Changes since 0.24.1:
+
+  - fix(caps): open the Apps dial without a panel spring
+
 ## 0.24.1
 
 ### Patch Changes
