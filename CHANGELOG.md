@@ -1,5 +1,21 @@
 # @fungi.computer/caps
 
+## 0.24.0
+
+### Minor Changes
+
+- Changes since 0.23.3:
+
+  - perf(chrome): retain view measurements across parent renders
+  - fix(chrome): keep touch targets within compact bars
+  - perf(chrome): share view selection and measured controls
+  - fix(chrome): finish compact header props and proof fixtures
+  - perf(chrome): simplify measured state and shell callbacks
+  - fix(chrome): keep path controls in the single header row
+  - perf(chrome): share window action rendering and identity reads
+  - fix(chrome): preserve measured overflow within shell budget
+  - feat(chrome): publish App views in one window bar
+
 ## 0.23.3
 
 ### Patch Changes

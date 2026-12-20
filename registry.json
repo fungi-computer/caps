@@ -517,7 +517,8 @@
         "lucide-react",
         "class-variance-authority",
         "cn",
-        "react"
+        "react",
+        "react-dom"
       ],
       "registryDependencies": [
         "@shiit/icon-button",
@@ -541,6 +542,16 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/components/window-views.tsx",
+          "type": "registry:ui",
+          "target": "@ui/window-views.tsx"
+        },
+        {
+          "path": "../src/components/window-view-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/window-view-control.tsx"
         }
       ],
       "css": {
@@ -646,10 +657,10 @@
             "fontWeight": 500,
             "color": "color-mix(in srgb, currentColor 65%, transparent)"
           },
-          ".caps-window-back": {
-            "flexShrink": 0,
-            "marginLeft": "var(--spacing-2xs)"
+          ".caps-window-header:has(> .caps-window-back)": {
+            "paddingLeft": "var(--spacing-2xs)"
           },
+          ".caps-window-back": { "flexShrink": 0 },
           ".caps-window-back + .caps-window-forward": { "marginLeft": "0" },
           ".caps-window-forward": { "flexShrink": 0 },
           ".caps-window-back + .caps-window-title,.caps-window-forward + .caps-window-title": {
@@ -685,17 +696,14 @@
             "outlineOffset": "-2px"
           },
           "@media (pointer: coarse)": {
-            ".caps-window-header\n      .caps-button:not(.caps-window-back, .caps-window-forward),.caps-icon-button-responsive:not(.caps-window-back, .caps-window-forward)": {
+            ".caps-icon-button-responsive:not(.caps-window-back, .caps-window-forward)": {
               "minWidth": "44px",
               "minHeight": "44px",
               "flexShrink": 0
-            },
-            ".caps-window-title[data-caps-window-handle]": {
-              "minHeight": "44px"
             }
           },
           ".caps-window-header > .caps-window-icon": {
-            "marginInline": "var(--spacing-md)\n      calc(var(--spacing-sm) - var(--spacing-2xs))"
+            "paddingInline": "var(--spacing-md)\n      calc(var(--spacing-sm) - var(--spacing-2xs))"
           },
           ".caps-window-crumbs": {
             "display": "flex",
@@ -751,25 +759,6 @@
             "flexShrink": 0
           },
           "@media (max-width: 640px)": {
-            ".caps-window-header:has(.caps-window-crumbs)": {
-              "flexWrap": "wrap"
-            },
-            ".caps-window-header:has(\n        .caps-window-crumb-item[data-caps-crumb-position=\"parent\"]\n      ):has(.caps-window-commands)::after": {
-              "content": "\"\"",
-              "flexBasis": "100%",
-              "order": 1
-            },
-            ".caps-window-header:has(\n        .caps-window-crumb-item[data-caps-crumb-position=\"parent\"]\n      )\n      > :is(.caps-window-commands, .caps-window-actions)": {
-              "order": 2
-            },
-            ".caps-window-header:has(\n        .caps-window-crumb-item[data-caps-crumb-position=\"parent\"]\n      )\n      > .caps-window-commands": {
-              "marginInlineEnd": "auto"
-            },
-            ".caps-window-crumbs": {
-              "minWidth": "min-content",
-              "flexShrink": 0
-            },
-            ".caps-window-crumb-item": { "flexShrink": 0 },
             ".caps-window-statuses": {
               "gap": "var(--spacing-2xs)",
               "paddingInlineEnd": "var(--spacing-2xs)"
@@ -789,11 +778,7 @@
               "display": "none"
             },
             ".caps-window-header[data-phone-compact=\"true\"]": {
-              "--caps-window-path-size": "0.75rem",
-              "flexWrap": "nowrap"
-            },
-            ".caps-window-header[data-phone-compact=\"true\"]::after": {
-              "display": "none"
+              "--caps-window-path-size": "0.75rem"
             },
             ".caps-window-header[data-phone-compact=\"true\"] > .caps-window-icon": {
               "display": "none"
@@ -818,10 +803,6 @@
             ".caps-window-header[data-phone-compact=\"true\"]\n      > .caps-window-crumbs\n      + .caps-window-title": {
               "flex": 0,
               "paddingInline": "0"
-            },
-            ".caps-window-header[data-phone-compact=\"true\"] > .caps-window-commands": {
-              "order": 0,
-              "marginInlineEnd": "0"
             }
           },
           ".caps-window-body": {
@@ -829,6 +810,108 @@
             "minHeight": "0",
             "minWidth": "0",
             "overflow": "auto"
+          },
+          ".caps-window-header[data-caps-bar]": {
+            "height": "32px",
+            "maxHeight": "32px"
+          },
+          ".caps-window-header[data-caps-bar][data-density=\"compact\"]": {
+            "height": "28px",
+            "minHeight": "28px",
+            "maxHeight": "28px"
+          },
+          ".caps-window-header[data-caps-bar] .caps-window-title": {
+            "minHeight": "0",
+            "paddingBlock": "0"
+          },
+          ".caps-window-header[data-caps-bar]:has(> .caps-window-views)\n    .caps-window-title": {
+            "minWidth": "64px",
+            "overflow": "hidden",
+            "gap": "var(--spacing-xs)",
+            "paddingInline": "var(--spacing-xs)"
+          },
+          ".caps-window-header[data-caps-bar]:has(> .caps-window-views)\n    > .caps-window-crumbs": {
+            "flex": "0 1 auto",
+            "minWidth": "64px",
+            "maxWidth": "none"
+          },
+          ".caps-window-header:has(> .caps-window-views)\n    > .caps-window-views:not([data-presentation=\"menu\"])": {
+            "flexShrink": 0
+          },
+          ".caps-window-header:has(> .caps-window-views) .caps-window-name": {
+            "flexShrink": 1
+          },
+          ".caps-window-secondary": {
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "var(--spacing-2xs)",
+            "flex": "none",
+            "width": "max-content"
+          },
+          ".caps-window-secondary:empty": { "display": "none" },
+          ".caps-window-views": {
+            "position": "relative",
+            "minWidth": "0",
+            "flex": "0 1 auto"
+          },
+          ".caps-window-views [data-view-measure]": {
+            "position": "absolute",
+            "visibility": "hidden",
+            "pointerEvents": "none",
+            "display": "flex",
+            "width": "max-content",
+            "whiteSpace": "nowrap",
+            "gap": "var(--spacing-2xs)"
+          },
+          ".caps-window-views :is([role=\"tablist\"], [data-view-measure] > span)": {
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "var(--spacing-2xs)"
+          },
+          ".caps-window-views :is([role=\"tab\"], [data-view-measure] > span)": {
+            "boxSizing": "border-box",
+            "display": "inline-flex",
+            "alignItems": "center",
+            "gap": "var(--spacing-xs)",
+            "height": "24px",
+            "padding": "0 var(--spacing-xs)",
+            "border": "0",
+            "borderRadius": "var(--radius-selector)",
+            "fontFamily": "var(--caps-label-font, inherit)",
+            "fontSize": "11px",
+            "fontWeight": 600,
+            "lineHeight": 1,
+            "whiteSpace": "nowrap",
+            "color": "inherit",
+            "background": "transparent"
+          },
+          ".caps-window-view-count": {
+            "color": "color-mix(in oklab, currentColor 60%, transparent)",
+            "fontVariantNumeric": "tabular-nums"
+          },
+          ".caps-window-view-label": {
+            "minWidth": "0",
+            "overflow": "hidden",
+            "textOverflow": "ellipsis",
+            "whiteSpace": "nowrap"
+          },
+          ".caps-window-views > .caps-button": { "maxWidth": "100%" },
+          ".caps-window-views svg": {
+            "width": "14px",
+            "height": "14px",
+            "flex": "none"
+          },
+          ".caps-window-views [role=\"tab\"][aria-selected=\"true\"]": {
+            "background": "color-mix(in oklab, currentColor 10%, var(--color-base-100))",
+            "boxShadow": "var(\n      --stipe-shadow-raised,\n      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),\n      0 calc(var(--depth) * 1px) 0\n        color-mix(\n          in oklab,\n          var(--color-base-content) calc(var(--depth) * 16%),\n          transparent\n        )\n    )"
+          },
+          ".caps-window-views [role=\"tab\"]:focus-visible": {
+            "outline": "2px solid var(--color-info)",
+            "outlineOffset": "-2px"
+          },
+          ".caps-window-views[data-presentation=\"icons\"] [role=\"tab\"]": {
+            "width": "24px",
+            "padding": "0 var(--spacing-xs)"
           }
         },
         "@property --caps-game-host-ink": {
@@ -1130,13 +1213,13 @@
           ".caps-window-actions .caps-button:focus-visible": {
             "outlineOffset": "-2px"
           },
-          "@media (pointer: coarse)": {
-            ".caps-window-header\n      .caps-button:not(.caps-window-back, .caps-window-forward)": {
-              "minWidth": "44px",
-              "minHeight": "44px",
-              "flexShrink": 0
-            }
-          }
+          "[data-caps-bar] :is(.caps-button, select, [role=\"combobox\"], input)": {
+            "--size": "24px",
+            "minHeight": "24px",
+            "height": "24px",
+            "maxHeight": "24px"
+          },
+          ".caps-window-views > .caps-button": { "maxWidth": "100%" }
         },
         "@media (prefers-reduced-motion: reduce)": {
           ".caps-button-filled:not(:disabled):not([aria-disabled=\"true\"])": {

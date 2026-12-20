@@ -182,9 +182,11 @@
     color: color-mix(in srgb, currentColor 65%, transparent);
   }
   /* Back and Forward sit flush at the leading edge, before the title handle. */
+  .caps-window-header:has(> .caps-window-back) {
+    padding-left: var(--spacing-2xs);
+  }
   .caps-window-back {
     flex-shrink: 0;
-    margin-left: var(--spacing-2xs);
   }
   .caps-window-back + .caps-window-forward {
     margin-left: 0;
@@ -230,22 +232,17 @@
   /* Window chrome keeps small glyphs, with room for fingers on touch-first
      devices. Width never grows a row: a narrow window is not a phone. */
   @media (pointer: coarse) {
-    .caps-window-header
-      .caps-button:not(.caps-window-back, .caps-window-forward),
     .caps-icon-button-responsive:not(.caps-window-back, .caps-window-forward) {
       min-width: 44px;
       min-height: 44px;
       flex-shrink: 0;
-    }
-    .caps-window-title[data-caps-window-handle] {
-      min-height: 44px;
     }
   }
   /* The path trail: flat text crumbs on the header face, no new colours.
      It keeps the title's size and the header's 32px height, and its icon
      sits where a plain title's icon sits, so switching views never shifts it. */
   .caps-window-header > .caps-window-icon {
-    margin-inline: var(--spacing-md)
+    padding-inline: var(--spacing-md)
       calc(var(--spacing-sm) - var(--spacing-2xs));
   }
   .caps-window-crumbs {
@@ -306,40 +303,6 @@
   }
   /* A phone keeps `‹ parent › current`; the rest of the trail is a tap away on Back. */
   @media (max-width: 640px) {
-    /* Touch buttons cannot shrink below 44px. Reserve their path's width
-       instead of shrinking its containers underneath neighbouring targets. */
-    .caps-window-header:has(.caps-window-crumbs) {
-      flex-wrap: wrap;
-    }
-    /* Keep commands and window controls together below a phone's path.
-       Otherwise one short command fits beside the path and strands the
-       close/minimize controls on their own line. */
-    .caps-window-header:has(
-        .caps-window-crumb-item[data-caps-crumb-position="parent"]
-      ):has(.caps-window-commands)::after {
-      content: "";
-      flex-basis: 100%;
-      order: 1;
-    }
-    .caps-window-header:has(
-        .caps-window-crumb-item[data-caps-crumb-position="parent"]
-      )
-      > :is(.caps-window-commands, .caps-window-actions) {
-      order: 2;
-    }
-    .caps-window-header:has(
-        .caps-window-crumb-item[data-caps-crumb-position="parent"]
-      )
-      > .caps-window-commands {
-      margin-inline-end: auto;
-    }
-    .caps-window-crumbs {
-      min-width: min-content;
-      flex-shrink: 0;
-    }
-    .caps-window-crumb-item {
-      flex-shrink: 0;
-    }
     /* State shrinks to its beads; the words stay for screen readers and a long press. */
     .caps-window-statuses {
       gap: var(--spacing-2xs);
@@ -366,11 +329,6 @@
   @media (max-width: 640px) {
     .caps-window-header[data-phone-compact="true"] {
       --caps-window-path-size: 0.75rem;
-
-      flex-wrap: nowrap;
-    }
-    .caps-window-header[data-phone-compact="true"]::after {
-      display: none;
     }
     .caps-window-header[data-phone-compact="true"] > .caps-window-icon {
       display: none;
@@ -398,10 +356,6 @@
       + .caps-window-title {
       flex: 0;
       padding-inline: 0;
-    }
-    .caps-window-header[data-phone-compact="true"] > .caps-window-commands {
-      order: 0;
-      margin-inline-end: 0;
     }
   }
   .caps-window-body {

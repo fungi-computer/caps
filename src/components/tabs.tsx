@@ -74,7 +74,8 @@ export type TabsListVariant = "bordered" | "segmented";
 export type TabsListProps = {
   /**
    * `bordered` underlines the selected tab. `segmented` presents a small set
-   * of equal, mutually exclusive choices as one inset control.
+   * of equal, mutually exclusive in-form choices as one inset control.
+   * App page navigation belongs in WindowHeader views.
    */
   variant?: TabsListVariant;
 } & HTMLAttributes<HTMLDivElement>;

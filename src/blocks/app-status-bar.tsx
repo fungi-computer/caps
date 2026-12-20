@@ -42,7 +42,8 @@ export type AppStatusBarProps = HTMLAttributes<HTMLElement> & {
 
 /**
  * One App window's status bar: its attachment first, then the App's own
- * readouts, with an optional far-end readout. One bar per window.
+ * readouts, with an optional far-end readout. One bar per window, at most 32px.
+ * Secondary commands and status spill here before header views lose labels.
  */
 export function AppStatusBar({
   attachment,
@@ -53,7 +54,11 @@ export function AppStatusBar({
   ...props
 }: AppStatusBarProps) {
   return (
-    <footer {...props} className={cn("caps-app-status-bar", className)}>
+    <footer
+      {...props}
+      data-caps-bar
+      className={cn("caps-app-status-bar", className)}
+    >
       {attachment}
       {attachment !== undefined && children !== undefined ? (
         // The host's attachment ends here; the App's own items follow.

@@ -165,6 +165,29 @@ The path as a trail; on a phone only `‹ parent › current` remain.
 
 ---
 
+### WindowMenuItems()
+
+```ts
+function WindowMenuItems(__namedParameters): Element[];
+```
+
+Shared rows for window commands and radio-style sibling views.
+
+#### Parameters
+
+| Parameter                     | Type                                                                                                                                                                                  | Description                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `__namedParameters`           | \{ `items`: readonly `Pick`\<[`WindowCommand`](#windowcommand), `"label"` \| `"id"` \| `"tone"` \| `"disabled"`\> & `object`[]; `value?`: `string`; `onAction?`: (`id`) => `void`; \} | -                                      |
+| `__namedParameters.items`     | readonly `Pick`\<[`WindowCommand`](#windowcommand), `"label"` \| `"id"` \| `"tone"` \| `"disabled"`\> & `object`[]                                                                    | -                                      |
+| `__namedParameters.value?`    | `string`                                                                                                                                                                              | Selected view id for radio rows.       |
+| `__namedParameters.onAction?` | (`id`) => `void`                                                                                                                                                                      | Deliver the selected row to its owner. |
+
+#### Returns
+
+`Element`[]
+
+---
+
 ### WindowCommands()
 
 ```ts

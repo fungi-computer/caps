@@ -1,0 +1,158 @@
+@layer caps-window {
+  [data-caps-bar] {
+    --caps-touch-target: 24px;
+  }
+  [data-caps-bar] :is(.caps-button, select, [role="combobox"], input) {
+    --size: 24px;
+    min-height: 24px;
+    height: 24px;
+    max-height: 24px;
+  }
+  [data-caps-bar] .caps-icon-button {
+    min-width: 24px;
+  }
+  .caps-window-header[data-caps-bar] {
+    height: 32px;
+    max-height: 32px;
+  }
+  .caps-window-header[data-caps-bar][data-density="compact"] {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+  }
+  .caps-window-header[data-caps-bar] .caps-window-title {
+    min-height: 0;
+    padding-block: 0;
+  }
+  .caps-window-header[data-caps-bar]:has(> .caps-window-views)
+    .caps-window-title {
+    min-width: 64px;
+    overflow: hidden;
+    gap: var(--spacing-xs);
+    padding-inline: var(--spacing-xs);
+  }
+  .caps-window-header[data-caps-bar]:has(> .caps-window-views)
+    > .caps-window-crumbs {
+    flex: 0 1 auto;
+    min-width: 64px;
+    max-width: none;
+  }
+  .caps-window-header:has(> .caps-window-views)
+    > .caps-window-views:not([data-presentation="menu"]) {
+    flex-shrink: 0;
+  }
+  .caps-window-header:has(> .caps-window-views) .caps-window-name {
+    flex-shrink: 1;
+  }
+  .caps-window-secondary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+    flex: none;
+    width: max-content;
+  }
+  .caps-window-secondary:empty {
+    display: none;
+  }
+  .caps-window-views {
+    position: relative;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .caps-window-views [data-view-measure] {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    gap: var(--spacing-2xs);
+  }
+  .caps-window-views :is([role="tablist"], [data-view-measure] > span) {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+  }
+  .caps-window-views :is([role="tab"], [data-view-measure] > span) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    height: 24px;
+    padding: 0 var(--spacing-xs);
+    border: 0;
+    border-radius: var(--radius-selector);
+    font-family: var(--caps-label-font, inherit);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: inherit;
+    background: transparent;
+  }
+  .caps-window-view-count {
+    color: color-mix(in oklab, currentColor 60%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+  .caps-window-view-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .caps-window-views > .caps-button {
+    max-width: 100%;
+  }
+  .caps-window-views svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .caps-window-views [role="tab"][aria-selected="true"] {
+    background: color-mix(in oklab, currentColor 10%, var(--color-base-100));
+    box-shadow: var(
+      --stipe-shadow-raised,
+      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),
+      0 calc(var(--depth) * 1px) 0
+        color-mix(
+          in oklab,
+          var(--color-base-content) calc(var(--depth) * 16%),
+          transparent
+        )
+    );
+  }
+  .caps-window-views [role="tab"]:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: -2px;
+  }
+  .caps-window-views[data-presentation="icons"] [role="tab"] {
+    width: 24px;
+    padding: 0 var(--spacing-xs);
+  }
+  .caps-app-toolbar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex: none;
+    padding-inline: var(--spacing-xs);
+    border-bottom: 1px solid var(--stipe-linework);
+  }
+  .caps-app-toolbar > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+  .caps-app-status-bar[data-caps-bar] {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    --caps-app-status-bar-key-height: 24px;
+  }
+}

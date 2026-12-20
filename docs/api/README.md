@@ -12,6 +12,7 @@
 | ----------------------------------------------------------------------------------- | ----------- |
 | [blocks/app-bar](blocks/app-bar.md)                                                 | -           |
 | [blocks/app-status-bar](blocks/app-status-bar.md)                                   | -           |
+| [blocks/app-toolbar](blocks/app-toolbar.md)                                         | -           |
 | [blocks/async-state](blocks/async-state.md)                                         | -           |
 | [blocks/card-grid](blocks/card-grid.md)                                             | -           |
 | [blocks/command-menu](blocks/command-menu.md)                                       | -           |
@@ -125,6 +126,8 @@
 | [components/undo-toast](components/undo-toast.md)                                   | -           |
 | [components/visually-hidden](components/visually-hidden.md)                         | -           |
 | [components/window-crumbs](components/window-crumbs.md)                             | -           |
+| [components/window-view-control](components/window-view-control.md)                 | -           |
+| [components/window-views](components/window-views.md)                               | -           |
 | [components/window](components/window.md)                                           | -           |
 | [components/wizard](components/wizard.md)                                           | -           |
 | [enhance/cigarette-card](enhance/cigarette-card.md)                                 | -           |

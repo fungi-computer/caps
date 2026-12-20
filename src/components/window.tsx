@@ -11,10 +11,22 @@ import {
 } from "lucide-react";
 import {
   forwardRef,
+  useLayoutEffect,
+  useRef,
+  useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
+import type { WindowView, WindowViewsPresentation } from "./window-views.js";
+import { renderWindowViews } from "./window-view-control.js";
+export { WindowViews } from "./window-views.js";
+export type {
+  WindowView,
+  WindowViewsProps,
+  WindowViewsPresentation,
+} from "./window-views.js";
 import { cn } from "../lib/cn.js";
 import { IconButton } from "./icon-button.js";
 import {
@@ -31,6 +43,8 @@ export type {
   WindowCrumb,
   WindowStatus,
 } from "./window-crumbs.js";
+
+export { WindowMenuItems } from "./window-crumbs.js";
 
 /** Window presentation only. The host owns geometry, focus order and lifecycle. */
 export type WindowFrameProps = HTMLAttributes<HTMLElement> & {
@@ -109,6 +123,12 @@ export type WindowHeaderProps = Omit<
   "title" | "children"
 > & {
   title: string;
+  views?: readonly WindowView[];
+  view?: string;
+  /** Select a sibling view in the hosted App. */
+  onView?: (id: string) => void;
+  /** Existing footer slot; secondary commands and status move here first. */
+  overflowContainer?: HTMLElement | null;
   /** Where the content is now, shown after the title and truncated first. */
   subtitle?: string;
   icon?: ReactNode;
@@ -135,7 +155,7 @@ export type WindowHeaderProps = Omit<
   onAction?: (id: string) => void;
   /** Where header menus open; the host's popover layer. */
   popover?: HTMLElement | null;
-  /** `compact` is a slim bar for tiled layouts; touch targets keep 44px. */
+  /** `compact` is a 28px tiled bar; every header stays at most 32px. */
   density?: "regular" | "compact";
   handleProps?: Omit<
     ButtonHTMLAttributes<HTMLButtonElement>,
@@ -146,6 +166,10 @@ export type WindowHeaderProps = Omit<
 /** The handle, Back, Forward and actions are siblings, so presses never start a drag. */
 export function WindowHeader({
   title,
+  views,
+  view,
+  onView,
+  overflowContainer,
   subtitle,
   icon,
   actions,
@@ -163,8 +187,81 @@ export function WindowHeader({
   className,
   ...props
 }: WindowHeaderProps) {
-  const label = subtitle ? `${title} · ${subtitle}` : title;
+  const header = useRef<HTMLElement>(null);
+  const secondary = useRef<HTMLDivElement>(null);
   const trail = crumbs !== undefined && crumbs.length > 0;
+  const [spill, setSpill] = useState(false);
+  const [presentation, setPresentation] =
+    useState<Exclude<WindowViewsPresentation, "auto">>("labels");
+  useLayoutEffect(() => {
+    const node = header.current;
+    if (!node || !views?.length) return;
+    let children: NodeListOf<Element>;
+    const measure = () => {
+      const labelWidth =
+        node.querySelector<HTMLElement>("[data-view-measure]")?.offsetWidth ??
+        0;
+      const style = getComputedStyle(node);
+      // The title retains a 64px drag handle. Gaps and padding are measured,
+      // not viewport breakpoints. The path can truncate to 64px independently
+      // of the drag handle; its current flex width must not feed back into
+      // presentation, or resizing to the same width gives different results.
+      // Secondary controls leave before any view label.
+      const gap = parseFloat(style.columnGap) || 0;
+      let available =
+        node.clientWidth -
+        (trail ? 3 : 2) * gap -
+        (trail ? 128 : 64) -
+        (parseFloat(style.paddingLeft) || 0) -
+        (parseFloat(style.paddingRight) || 0);
+      for (const child of children)
+        available -= child.getBoundingClientRect().width + gap;
+      const secondaryWidth =
+        secondary.current?.getBoundingClientRect().width ?? 0;
+      const spill =
+        !!overflowContainer && labelWidth + secondaryWidth > available;
+      const room = available - (spill ? 0 : secondaryWidth);
+      const presentation =
+        labelWidth <= room
+          ? "labels"
+          : views.every((item) => item.icon) && views.length * 26 <= room
+            ? "icons"
+            : "menu";
+      setSpill(spill);
+      setPresentation(presentation);
+    };
+    const observer = new ResizeObserver(measure);
+    const observe = () => {
+      children = node.querySelectorAll(
+        ":scope > :not(.caps-window-title, .caps-window-crumbs, .caps-window-views, .caps-window-secondary)",
+      );
+      observer.disconnect();
+      for (const child of [
+        node,
+        ...children,
+        secondary.current,
+        node.querySelector("[data-view-measure]"),
+      ]) {
+        if (child) observer.observe(child);
+      }
+      measure();
+    };
+    // Reconnect only when actual header controls are added or removed.
+    const mutations = new MutationObserver(observe);
+    mutations.observe(node, { childList: true });
+    observe();
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
+  }, [views, trail, overflowContainer]);
+  const secondaryContent = (
+    <div ref={secondary} className="caps-window-secondary">
+      {status ? <WindowStatuses status={status} /> : null}
+      <WindowCommands menu={menu} popover={popover} onAction={onAction} />
+    </div>
+  );
+  const label = subtitle ? `${title} · ${subtitle}` : title;
   const content = trail ? null : (
     <>
       {icon && (
@@ -183,6 +280,8 @@ export function WindowHeader({
   return (
     <header
       {...props}
+      ref={header}
+      data-caps-bar
       className={cn("caps-window-header", className)}
       data-density={density}
     >
@@ -193,7 +292,7 @@ export function WindowHeader({
           title={back.hint ?? back.label}
           icon={<ArrowLeft />}
           onClick={back.onBack}
-          disabled={back.disabled === true}
+          disabled={back.disabled}
         />
       )}
       {forward && (
@@ -203,7 +302,7 @@ export function WindowHeader({
           title={forward.hint ?? forward.label}
           icon={<ArrowRight />}
           onClick={forward.onForward}
-          disabled={forward.disabled === true}
+          disabled={forward.disabled}
         />
       )}
       {trail ? (
@@ -236,13 +335,32 @@ export function WindowHeader({
           {content}
         </div>
       )}
-      {status ? <WindowStatuses status={status} /> : null}
-      <WindowCommands
-        primary={primary}
-        menu={menu}
-        popover={popover}
-        onAction={onAction}
-      />
+      {views?.length && view !== undefined && onView ? (
+        <>
+          {renderWindowViews(
+            { items: views, value: view, onChange: onView, popover },
+            presentation,
+          )}
+          <WindowCommands
+            primary={primary}
+            popover={popover}
+            onAction={onAction}
+          />
+          {spill && overflowContainer
+            ? createPortal(secondaryContent, overflowContainer)
+            : secondaryContent}
+        </>
+      ) : (
+        <>
+          {status ? <WindowStatuses status={status} /> : null}
+          <WindowCommands
+            primary={primary}
+            menu={menu}
+            popover={popover}
+            onAction={onAction}
+          />
+        </>
+      )}
       {actions}
     </header>
   );

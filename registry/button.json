@@ -264,13 +264,13 @@
       ".caps-window-actions .caps-button:focus-visible": {
         "outlineOffset": "-2px"
       },
-      "@media (pointer: coarse)": {
-        ".caps-window-header\n      .caps-button:not(.caps-window-back, .caps-window-forward)": {
-          "minWidth": "44px",
-          "minHeight": "44px",
-          "flexShrink": 0
-        }
-      }
+      "[data-caps-bar] :is(.caps-button, select, [role=\"combobox\"], input)": {
+        "--size": "24px",
+        "minHeight": "24px",
+        "height": "24px",
+        "maxHeight": "24px"
+      },
+      ".caps-window-views > .caps-button": { "maxWidth": "100%" }
     },
     "@media (prefers-reduced-motion: reduce)": {
       ".caps-button-filled:not(:disabled):not([aria-disabled=\"true\"])": {

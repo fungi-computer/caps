@@ -133,6 +133,7 @@
 @import "./styles/card/parts.css";
 @import "./styles/button/group.css";
 @import "./styles/window/base.css";
+@import "./styles/window/views.css";
 
 @layer components {
   @import "./styles/input/motion.css";

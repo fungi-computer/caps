@@ -631,6 +631,21 @@ worked examples.
 
 ### Windows
 
+`WindowHeader` accepts `views`, the selected `view`, and `onView`. The host
+supplies an `overflowContainer` in its existing footer. Available window width,
+measured control widths, gaps and padding determine the presentation: secondary
+commands and status move to the footer first, then view labels become icons when
+every view has an icon, then views become a menu. The title retains a 64px drag
+handle. Views keep accessible labels, tooltips and roving arrow-key focus.
+
+Header and footer stay at most 32px, including on touch devices; bar controls
+have a 24px face and touch target. `AppToolbar` (`caps/blocks/app-toolbar`)
+supplies one unframed 32px search/filter row directly above a collection.
+In-form exclusive choices may use segmented tabs; App page navigation uses
+header views. Apps can import `test-utils/measure-chrome.mjs` in repository
+browser proofs to assert bar heights and mark their first content row with
+`data-chrome-content`.
+
 `WindowFrame`, `WindowHeader`, `WindowActions` and `WindowBody` draw a rounded
 application window. Caps owns presentation, not a window manager. Your app
 supplies positioning, active and floating state, drag-handle events and

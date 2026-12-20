@@ -200,6 +200,37 @@ export function WindowCrumbs({
   );
 }
 
+/** Shared rows for window commands and radio-style sibling views. */
+export function WindowMenuItems({
+  items,
+  value,
+  onAction,
+}: {
+  items: readonly (Pick<WindowCommand, "id" | "label" | "disabled" | "tone"> & {
+    count?: number;
+  })[];
+  /** Selected view id for radio rows. */
+  value?: string;
+  /** Deliver the selected row to its owner. */
+  onAction?: ((id: string) => void) | undefined;
+}) {
+  const radio = value !== undefined;
+  return items.map((item) => (
+    <DropdownMenuItem
+      key={item.id}
+      disabled={item.disabled}
+      role={radio ? "menuitemradio" : "menuitem"}
+      aria-checked={radio ? item.id === value : undefined}
+      variant={item.tone ?? "default"}
+      onSelect={() => onAction?.(item.id)}
+    >
+      {item.count === undefined
+        ? item.label
+        : `${item.label} ${String(item.count)}`}
+    </DropdownMenuItem>
+  ));
+}
+
 /** Primary commands as buttons, the rest behind a ⋯ menu. */
 export function WindowCommands({
   primary,
@@ -224,7 +255,7 @@ export function WindowCommands({
             title={command.hint ?? command.label}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
             variant={command.variant ?? "ghost"}
-            disabled={command.disabled === true}
+            disabled={command.disabled}
             onClick={() => {
               onAction?.(command.id);
             }}
@@ -236,7 +267,7 @@ export function WindowCommands({
             variant={command.variant ?? "outline"}
             title={command.hint}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
-            disabled={command.disabled === true}
+            disabled={command.disabled}
             onClick={() => {
               onAction?.(command.id);
             }}
@@ -251,20 +282,7 @@ export function WindowCommands({
             render={<IconButton icon={<Ellipsis />} aria-label="More" />}
           />
           <DropdownMenuContent align="end" container={popover}>
-            {menu.map((command) => (
-              <DropdownMenuItem
-                key={command.id}
-                disabled={command.disabled === true}
-                variant={
-                  command.tone === "destructive" ? "destructive" : "default"
-                }
-                onSelect={() => {
-                  onAction?.(command.id);
-                }}
-              >
-                {command.label}
-              </DropdownMenuItem>
-            ))}
+            <WindowMenuItems items={menu} onAction={onAction} />
           </DropdownMenuContent>
         </DropdownMenu>
       ) : null}

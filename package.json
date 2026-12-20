@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.23.3",
+  "version": "0.24.0",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -481,6 +481,14 @@
     "./components/confirm-action": {
       "types": "./dist/components/confirm-action.d.ts",
       "import": "./dist/components/confirm-action.js"
+    },
+    "./components/window-views": {
+      "types": "./dist/components/window-views.d.ts",
+      "import": "./dist/components/window-views.js"
+    },
+    "./blocks/app-toolbar": {
+      "types": "./dist/blocks/app-toolbar.d.ts",
+      "import": "./dist/blocks/app-toolbar.js"
     }
   },
   "files": [
@@ -543,7 +551,7 @@
     "typescript": "5.9.3",
     "vite": "8.2.2",
     "vitest": "4.1.11",
-    "@fungi.computer/sigils": "0.3.4",
+    "@fungi.computer/sigils": "0.4.0",
     "postcss-value-parser": "4.2.0",
     "@tanstack/react-form": "1.33.2",
     "effect": "4.0.2",

@@ -49,9 +49,9 @@ Props accepted by TabsList.
 
 #### Type Declaration
 
-| Name       | Type                                  | Description                                                                                                                         |
-| ---------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `variant?` | [`TabsListVariant`](#tabslistvariant) | `bordered` underlines the selected tab. `segmented` presents a small set of equal, mutually exclusive choices as one inset control. |
+| Name       | Type                                  | Description                                                                                                                                                                                    |
+| ---------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant?` | [`TabsListVariant`](#tabslistvariant) | `bordered` underlines the selected tab. `segmented` presents a small set of equal, mutually exclusive in-form choices as one inset control. App page navigation belongs in WindowHeader views. |
 
 ---
 

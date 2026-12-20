@@ -3,8 +3,7 @@
  * window's Computer, say) comes first, the App's readouts follow, and one
  * group of readouts may hold the far end. The row is the window's ground,
  * not a control surface: legend-sized text on the base-200 plate with an
- * inset rule. Controls in it are ordinary Caps controls; only a touch-first
- * device (`pointer: coarse`) grows them to 44px, never a narrow window.
+ * inset rule. Bar controls keep a compact 24px face inside the 32px row.
  */
 @layer utilities {
   .caps-app-status-bar {
@@ -35,13 +34,6 @@
     flex: none;
     align-self: stretch;
     margin-block: var(--spacing-xs);
-  }
-
-  /* A touch-first device keeps every key in the bar a full touch target. */
-  @media (pointer: coarse) {
-    .caps-app-status-bar {
-      --caps-app-status-bar-key-height: var(--caps-touch-target);
-    }
   }
 
   /* On a phone an iconed key shows its icon; its name stays for readers. */

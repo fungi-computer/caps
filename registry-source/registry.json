@@ -108,7 +108,8 @@
         "lucide-react",
         "class-variance-authority",
         "cn",
-        "react"
+        "react",
+        "react-dom"
       ],
       "registryDependencies": [
         "@shiit/icon-button",
@@ -132,6 +133,16 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/components/window-views.tsx",
+          "type": "registry:ui",
+          "target": "@ui/window-views.tsx"
+        },
+        {
+          "path": "../src/components/window-view-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/window-view-control.tsx"
         }
       ],
       "css": {

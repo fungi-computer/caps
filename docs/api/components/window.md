@@ -138,23 +138,27 @@ Supply handleProps only when the title is an interactive layout handle.
 
 #### Type Declaration
 
-| Name           | Type                                                                              | Description                                                                                                                                                         |
-| -------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`        | `string`                                                                          | -                                                                                                                                                                   |
-| `subtitle?`    | `string`                                                                          | Where the content is now, shown after the title and truncated first.                                                                                                |
-| `icon?`        | `ReactNode`                                                                       | -                                                                                                                                                                   |
-| `actions?`     | `ReactNode`                                                                       | -                                                                                                                                                                   |
-| `back?`        | [`WindowBackAction`](#windowbackaction)                                           | Present only for content that keeps a history; disabled at its start.                                                                                               |
-| `forward?`     | [`WindowForwardAction`](#windowforwardaction)                                     | Present with `back`; disabled while there is nothing to go forward to.                                                                                              |
-| `crumbs?`      | readonly [`WindowCrumb`](window-crumbs.md#windowcrumb)[]                          | The content's path, shown in place of the title and subtitle. The last crumb is the current place; earlier ones are links, and a crumb with siblings is a switcher. |
-| `onCrumb()?`   | (`crumbId`, `siblingId?`) => `void`                                               | Selected crumb, or the sibling chosen from a switcher crumb.                                                                                                        |
-| `status?`      | readonly [`WindowStatus`](window-crumbs.md#windowstatus)[]                        | Quiet facts about the view, such as "Valid" or "Saved", with beads.                                                                                                 |
-| `primary?`     | readonly [`WindowCommand`](window-crumbs.md#windowcommand)[]                      | The view's own commands, as buttons before the window controls.                                                                                                     |
-| `menu?`        | readonly [`WindowCommand`](window-crumbs.md#windowcommand)[]                      | Less common commands, behind a ⋯ menu.                                                                                                                              |
-| `onAction()?`  | (`id`) => `void`                                                                  | A primary or menu command the person used, by its id.                                                                                                               |
-| `popover?`     | `HTMLElement` \| `null`                                                           | Where header menus open; the host's popover layer.                                                                                                                  |
-| `density?`     | `"regular"` \| `"compact"`                                                        | `compact` is a slim bar for tiled layouts; touch targets keep 44px.                                                                                                 |
-| `handleProps?` | `Omit`\<`ButtonHTMLAttributes`\<`HTMLButtonElement`\>, `"children"` \| `"type"`\> | -                                                                                                                                                                   |
+| Name                 | Type                                                                              | Description                                                                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | `string`                                                                          | -                                                                                                                                                                   |
+| `views?`             | readonly [`WindowView`](window-views.md#windowview)[]                             | -                                                                                                                                                                   |
+| `view?`              | `string`                                                                          | -                                                                                                                                                                   |
+| `onView()?`          | (`id`) => `void`                                                                  | Select a sibling view in the hosted App.                                                                                                                            |
+| `overflowContainer?` | `HTMLElement` \| `null`                                                           | Existing footer slot; secondary commands and status move here first.                                                                                                |
+| `subtitle?`          | `string`                                                                          | Where the content is now, shown after the title and truncated first.                                                                                                |
+| `icon?`              | `ReactNode`                                                                       | -                                                                                                                                                                   |
+| `actions?`           | `ReactNode`                                                                       | -                                                                                                                                                                   |
+| `back?`              | [`WindowBackAction`](#windowbackaction)                                           | Present only for content that keeps a history; disabled at its start.                                                                                               |
+| `forward?`           | [`WindowForwardAction`](#windowforwardaction)                                     | Present with `back`; disabled while there is nothing to go forward to.                                                                                              |
+| `crumbs?`            | readonly [`WindowCrumb`](window-crumbs.md#windowcrumb)[]                          | The content's path, shown in place of the title and subtitle. The last crumb is the current place; earlier ones are links, and a crumb with siblings is a switcher. |
+| `onCrumb()?`         | (`crumbId`, `siblingId?`) => `void`                                               | Selected crumb, or the sibling chosen from a switcher crumb.                                                                                                        |
+| `status?`            | readonly [`WindowStatus`](window-crumbs.md#windowstatus)[]                        | Quiet facts about the view, such as "Valid" or "Saved", with beads.                                                                                                 |
+| `primary?`           | readonly [`WindowCommand`](window-crumbs.md#windowcommand)[]                      | The view's own commands, as buttons before the window controls.                                                                                                     |
+| `menu?`              | readonly [`WindowCommand`](window-crumbs.md#windowcommand)[]                      | Less common commands, behind a ⋯ menu.                                                                                                                              |
+| `onAction()?`        | (`id`) => `void`                                                                  | A primary or menu command the person used, by its id.                                                                                                               |
+| `popover?`           | `HTMLElement` \| `null`                                                           | Where header menus open; the host's popover layer.                                                                                                                  |
+| `density?`           | `"regular"` \| `"compact"`                                                        | `compact` is a 28px tiled bar; every header stays at most 32px.                                                                                                     |
+| `handleProps?`       | `Omit`\<`ButtonHTMLAttributes`\<`HTMLButtonElement`\>, `"children"` \| `"type"`\> | -                                                                                                                                                                   |
 
 ---
 
@@ -357,6 +361,30 @@ Consistent icons, ordering and accessible names for host-owned commands.
 
 ## References
 
+### WindowViews
+
+Re-exports [WindowViews](window-views.md#windowviews)
+
+---
+
+### WindowView
+
+Re-exports [WindowView](window-views.md#windowview)
+
+---
+
+### WindowViewsProps
+
+Re-exports [WindowViewsProps](window-views.md#windowviewsprops)
+
+---
+
+### WindowViewsPresentation
+
+Re-exports [WindowViewsPresentation](window-views.md#windowviewspresentation)
+
+---
+
 ### WindowCommand
 
 Re-exports [WindowCommand](window-crumbs.md#windowcommand)
@@ -372,3 +400,9 @@ Re-exports [WindowCrumb](window-crumbs.md#windowcrumb)
 ### WindowStatus
 
 Re-exports [WindowStatus](window-crumbs.md#windowstatus)
+
+---
+
+### WindowMenuItems
+
+Re-exports [WindowMenuItems](window-crumbs.md#windowmenuitems)
