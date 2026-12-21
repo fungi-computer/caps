@@ -215,3 +215,38 @@ it("draws a plain text readout in a part that can shorten on its own", () => {
   );
   expect(text.textContent).toBe("/field-notes/src/garden.ts");
 });
+
+it("uses the existing searchable picker for an Agent without a Computer", async () => {
+  const used = vi.fn();
+  const view = render(
+    <AppStatusControl
+      item={{
+        kind: "picker",
+        id: "computer",
+        text: "Computer",
+        plural: "Computers",
+        value: null,
+        placeholder: "Choose a Computer",
+        options: Array.from({ length: 40 }, (_, index) => ({
+          id: `computer-${String(index)}`,
+          text: `Computer ${String(index)}`,
+        })),
+      }}
+      container={null}
+      onUse={used}
+    />,
+  );
+  act(() => {
+    chip(view.container, "Choose a Computer").click();
+  });
+  const choices = await vi.waitFor(() => {
+    const found =
+      document.querySelectorAll<HTMLButtonElement>('[role="option"]');
+    expect(found).toHaveLength(40);
+    return found;
+  });
+  act(() => {
+    requireValue(choices[39], "last Computer").click();
+  });
+  expect(used).toHaveBeenCalledExactlyOnceWith(null, "computer-39");
+});

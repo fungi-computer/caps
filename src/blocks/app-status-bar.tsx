@@ -151,6 +151,8 @@ export type StatusBarPickerProps = {
   /** The trigger's accessible name; defaults to "<noun>: <label>". */
   accessibleLabel?: string;
   disabled?: boolean;
+  /** Words shown before the person makes a selection. */
+  placeholder?: string;
   /** Host-owned popup visibility; omitted for the ordinary trigger-owned picker. */
   open?: boolean;
   /** Reports popup dismissal or trigger activation to the host. */
@@ -171,12 +173,13 @@ export function StatusBarPicker({
   emptyMessage,
   accessibleLabel,
   disabled = false,
+  placeholder,
   open,
   onOpenChange,
 }: StatusBarPickerProps) {
   const label =
     options.find((option) => option.id === value)?.label ??
-    (value === null ? `No ${noun}` : noun);
+    (value === null ? (placeholder ?? `No ${noun}`) : noun);
   return (
     <Combobox
       {...(open === undefined ? {} : { open })}
@@ -326,6 +329,16 @@ export type AppStatusControlItem =
     }>
   | Readonly<{ kind: "toggle"; id: string; text: string; pressed: boolean }>
   | Readonly<{
+      kind: "picker";
+      id: string;
+      text: string;
+      plural: string;
+      value: string | null;
+      placeholder: string;
+      disabled?: boolean;
+      options: readonly Readonly<{ id: string; text: string }>[];
+    }>
+  | Readonly<{
       kind: "menu";
       id: string;
       text: string;
@@ -406,6 +419,27 @@ export function AppStatusControl({
           pressed={item.pressed}
           onClick={() => {
             onUse(null);
+          }}
+        />
+      );
+    case "picker":
+      return (
+        <StatusBarPicker
+          noun={item.text}
+          pluralNoun={item.plural}
+          icon={null}
+          value={item.value}
+          placeholder={item.placeholder}
+          options={item.options.map((option) => ({
+            id: option.id,
+            label: option.text,
+          }))}
+          disabled={item.disabled === true}
+          onSelect={(id) => {
+            onUse(null, id);
+          }}
+          onOpenChange={(open) => {
+            if (open) onMenuOpen?.();
           }}
         />
       );

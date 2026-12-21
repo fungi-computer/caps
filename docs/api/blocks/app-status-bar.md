@@ -129,6 +129,14 @@ The trigger's accessible name; defaults to "\<noun\>: \<label\>".
 optional disabled?: boolean;
 ```
 
+##### placeholder?
+
+```ts
+optional placeholder?: string;
+```
+
+Words shown before the person makes a selection.
+
 ##### open?
 
 ```ts
@@ -244,6 +252,19 @@ type AppStatusControlItem =
       id: string;
       text: string;
       pressed: boolean;
+    }>
+  | Readonly<{
+      kind: "picker";
+      id: string;
+      text: string;
+      plural: string;
+      value: string | null;
+      placeholder: string;
+      disabled?: boolean;
+      options: readonly Readonly<{
+        id: string;
+        text: string;
+      }>[];
     }>
   | Readonly<{
       kind: "menu";

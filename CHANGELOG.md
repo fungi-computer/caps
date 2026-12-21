@@ -1,5 +1,19 @@
 # @fungi.computer/caps
 
+## 0.27.0
+
+### Minor Changes
+
+- Changes since 0.26.0:
+
+  - fix(oyster): keep computer choices within the app contract
+  - feat(grove): select agents and computers from the footer
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/whistle@0.6.1
+
 ## 0.26.0
 
 ### Minor Changes
