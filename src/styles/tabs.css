@@ -54,7 +54,7 @@
   );
 }
 .caps-tabs-segmented > .tab:focus-visible {
-  outline: 2px solid var(--color-info);
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: 1px;
 }
 /* A thumb needs the full touch target; the compact height is for fine pointers. */

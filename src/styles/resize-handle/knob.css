@@ -17,7 +17,7 @@
   cursor: col-resize;
 }
 .caps-resize-handle:focus-visible {
-  outline: 2px solid var(--color-info);
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: 2px;
 }
 .caps-resize-handle:active {

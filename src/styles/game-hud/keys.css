@@ -27,7 +27,6 @@
   --caps-keycap-context-travel: 2px;
   --caps-keycap-selected-ink: var(--color-primary-content);
   --caps-keycap-selected-face: var(--color-primary);
-  --caps-keycap-focus-ink: var(--color-accent);
   --caps-keycap-shortcut-ink: var(--color-base-content);
   --caps-keycap-shortcut-face: var(--card-paper);
   --caps-keycap-shortcut-border: 1px solid var(--card-ink);

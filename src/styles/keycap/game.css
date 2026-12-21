@@ -99,7 +99,7 @@
   );
 }
 .caps-keycap-button:focus-visible {
-  outline: 2px solid var(--caps-keycap-focus-ink, var(--color-base-content));
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: 2px;
 }
 /* Role keys tint the face; the full colour stays on the role's lamp. */
@@ -169,7 +169,6 @@
 .caps-window {
   --caps-keycap-hover-face: var(--color-base-300);
   --caps-keycap-hover-image: none;
-  --caps-keycap-focus-ink: var(--color-info);
   --caps-keycap-label-line-height: 1.25;
   --caps-keycap-label-min-width: 0;
   --caps-keycap-shortcut-flex: none;

@@ -73,7 +73,7 @@
   background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
 }
 .empty-state-action:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: -2px;
 }
 .empty-state-action:disabled {

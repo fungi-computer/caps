@@ -102,7 +102,7 @@
       },
       ".caps-stage-plate-viewport:active": { "cursor": "grabbing" },
       ".caps-stage-plate-viewport:focus-visible": {
-        "outline": "var(--card-rule-width) dashed var(--card-rule)",
+        "outline": "var(--card-rule-width) dashed var(--caps-focus-ring)",
         "outlineOffset": "var(--spacing-xs)"
       },
       ".caps-stage-plate-viewport > canvas": {
@@ -436,7 +436,7 @@
         "containerType": "inline-size"
       },
       ".caps-cigarette-card:focus-visible": {
-        "outline": "2px solid var(--card-accent)",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "6px"
       },
       ".caps-cigarette-card-inner": {
@@ -1073,7 +1073,7 @@
       },
       ".caps-collage-item > a:focus-visible": { "outline": "none" },
       ".caps-collage-item > a:focus-visible .caps-collage-note": {
-        "outline": "2px solid currentColor",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "6px"
       },
       ".caps-collage-item > a:hover .caps-specimen-label-title": {
@@ -1372,7 +1372,7 @@
         "boxShadow": "var(\n    --caps-keycap-active-shadow,\n    var(--caps-keycap-pressed-shadow)\n  )"
       },
       ".caps-keycap-button:focus-visible": {
-        "outline": "2px solid var(--caps-keycap-focus-ink, var(--color-base-content))",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "2px"
       },
       ".caps-keycap-button[data-tone=\"primary\"]": {

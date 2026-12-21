@@ -38,7 +38,7 @@
   container-type: inline-size;
 }
 .caps-cigarette-card:focus-visible {
-  outline: 2px solid var(--card-accent);
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: 6px;
 }
 .caps-cigarette-card-inner {

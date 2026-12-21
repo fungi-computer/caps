@@ -305,7 +305,7 @@
       },
       ".caps-app-bar-close:hover": { "color": "var(--color-error)" },
       ".caps-app-bar button:focus-visible": {
-        "outline": "2px solid var(--color-info)",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "2px"
       },
       ".caps-app-bar-empty": {

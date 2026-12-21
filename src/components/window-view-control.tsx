@@ -34,10 +34,12 @@ export function renderWindowViews(
   const label = items.find((item) => item.id === value)?.label ?? "Choose view";
   return (
     <div {...root} className="caps-window-views" data-presentation={mode}>
-      <span data-view-measure aria-hidden="true">
-        {items.map((item) => (
-          <span key={item.id}>{viewLabel(item)}</span>
-        ))}
+      <span className="caps-window-view-measure" aria-hidden="true">
+        <span data-view-measure>
+          {items.map((item) => (
+            <span key={item.id}>{viewLabel(item)}</span>
+          ))}
+        </span>
       </span>
       {mode === "menu" ? (
         <DropdownMenu modal={false}>

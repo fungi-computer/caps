@@ -45,7 +45,7 @@
   cursor: grabbing;
 }
 .caps-stage-plate-viewport:focus-visible {
-  outline: var(--card-rule-width) dashed var(--card-rule);
+  outline: var(--card-rule-width) dashed var(--caps-focus-ring);
   outline-offset: var(--spacing-xs);
 }
 .caps-stage-plate-viewport > canvas {

@@ -48,7 +48,7 @@
       "path": "../src/components/window-view-control.tsx",
       "type": "registry:ui",
       "target": "@ui/window-view-control.tsx",
-      "content": "import { ChevronDown } from \"lucide-react\";\nimport type { CSSProperties, Ref } from \"react\";\nimport type {\n  WindowView,\n  WindowViewsProps,\n  WindowViewsPresentation,\n} from \"./window-views.js\";\nimport { WindowMenuItems } from \"./window-crumbs.js\";\nimport { Button } from \"./button.js\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuTrigger,\n} from \"./dropdown-menu.js\";\n\nfunction viewLabel(item: WindowView) {\n  return (\n    <>\n      {item.icon}\n      {item.label}\n      {item.count !== undefined && (\n        <span className=\"caps-window-view-count\">{item.count}</span>\n      )}\n    </>\n  );\n}\n\n/** Render the chosen presentation; its owner measures space and owns the root. */\nexport function renderWindowViews(\n  { items, value, onChange, popover }: WindowViewsProps,\n  mode: Exclude<WindowViewsPresentation, \"auto\">,\n  root?: { ref?: Ref<HTMLDivElement>; style?: CSSProperties },\n) {\n  const label = items.find((item) => item.id === value)?.label ?? \"Choose view\";\n  return (\n    <div {...root} className=\"caps-window-views\" data-presentation={mode}>\n      <span data-view-measure aria-hidden=\"true\">\n        {items.map((item) => (\n          <span key={item.id}>{viewLabel(item)}</span>\n        ))}\n      </span>\n      {mode === \"menu\" ? (\n        <DropdownMenu modal={false}>\n          <DropdownMenuTrigger\n            render={<Button size=\"xs\" variant=\"ghost\" />}\n            aria-label={`View: ${label}`}\n          >\n            <span className=\"caps-window-view-label\">{label}</span>\n            <ChevronDown aria-hidden=\"true\" size={12} />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent container={popover} align=\"start\">\n            <WindowMenuItems items={items} value={value} onAction={onChange} />\n          </DropdownMenuContent>\n        </DropdownMenu>\n      ) : (\n        <div role=\"tablist\" aria-label=\"Views\">\n          {items.map((item) => (\n            <button\n              key={item.id}\n              type=\"button\"\n              role=\"tab\"\n              aria-label={item.label}\n              aria-selected={item.id === value}\n              tabIndex={item.id === value ? 0 : -1}\n              title={item.hint ? `${item.label} · ${item.hint}` : item.label}\n              onClick={() => {\n                onChange(item.id);\n              }}\n              onKeyDown={(event) => {\n                if (event.altKey || event.ctrlKey || event.metaKey) return;\n                const index = items.indexOf(item);\n                const next =\n                  event.key === \"Home\"\n                    ? 0\n                    : event.key === \"End\"\n                      ? items.length - 1\n                      : event.key === \"ArrowRight\"\n                        ? (index + 1) % items.length\n                        : event.key === \"ArrowLeft\"\n                          ? (index + items.length - 1) % items.length\n                          : -1;\n                const target = items[next];\n                if (!target) return;\n                event.preventDefault();\n                event.currentTarget.parentElement\n                  ?.querySelectorAll<HTMLButtonElement>('[role=\"tab\"]')\n                  .item(next)\n                  .focus();\n                onChange(target.id);\n              }}\n            >\n              {mode === \"icons\" ? item.icon : viewLabel(item)}\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+      "content": "import { ChevronDown } from \"lucide-react\";\nimport type { CSSProperties, Ref } from \"react\";\nimport type {\n  WindowView,\n  WindowViewsProps,\n  WindowViewsPresentation,\n} from \"./window-views.js\";\nimport { WindowMenuItems } from \"./window-crumbs.js\";\nimport { Button } from \"./button.js\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuTrigger,\n} from \"./dropdown-menu.js\";\n\nfunction viewLabel(item: WindowView) {\n  return (\n    <>\n      {item.icon}\n      {item.label}\n      {item.count !== undefined && (\n        <span className=\"caps-window-view-count\">{item.count}</span>\n      )}\n    </>\n  );\n}\n\n/** Render the chosen presentation; its owner measures space and owns the root. */\nexport function renderWindowViews(\n  { items, value, onChange, popover }: WindowViewsProps,\n  mode: Exclude<WindowViewsPresentation, \"auto\">,\n  root?: { ref?: Ref<HTMLDivElement>; style?: CSSProperties },\n) {\n  const label = items.find((item) => item.id === value)?.label ?? \"Choose view\";\n  return (\n    <div {...root} className=\"caps-window-views\" data-presentation={mode}>\n      <span className=\"caps-window-view-measure\" aria-hidden=\"true\">\n        <span data-view-measure>\n          {items.map((item) => (\n            <span key={item.id}>{viewLabel(item)}</span>\n          ))}\n        </span>\n      </span>\n      {mode === \"menu\" ? (\n        <DropdownMenu modal={false}>\n          <DropdownMenuTrigger\n            render={<Button size=\"xs\" variant=\"ghost\" />}\n            aria-label={`View: ${label}`}\n          >\n            <span className=\"caps-window-view-label\">{label}</span>\n            <ChevronDown aria-hidden=\"true\" size={12} />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent container={popover} align=\"start\">\n            <WindowMenuItems items={items} value={value} onAction={onChange} />\n          </DropdownMenuContent>\n        </DropdownMenu>\n      ) : (\n        <div role=\"tablist\" aria-label=\"Views\">\n          {items.map((item) => (\n            <button\n              key={item.id}\n              type=\"button\"\n              role=\"tab\"\n              aria-label={item.label}\n              aria-selected={item.id === value}\n              tabIndex={item.id === value ? 0 : -1}\n              title={item.hint ? `${item.label} · ${item.hint}` : item.label}\n              onClick={() => {\n                onChange(item.id);\n              }}\n              onKeyDown={(event) => {\n                if (event.altKey || event.ctrlKey || event.metaKey) return;\n                const index = items.indexOf(item);\n                const next =\n                  event.key === \"Home\"\n                    ? 0\n                    : event.key === \"End\"\n                      ? items.length - 1\n                      : event.key === \"ArrowRight\"\n                        ? (index + 1) % items.length\n                        : event.key === \"ArrowLeft\"\n                          ? (index + items.length - 1) % items.length\n                          : -1;\n                const target = items[next];\n                if (!target) return;\n                event.preventDefault();\n                event.currentTarget.parentElement\n                  ?.querySelectorAll<HTMLButtonElement>('[role=\"tab\"]')\n                  .item(next)\n                  .focus();\n                onChange(target.id);\n              }}\n            >\n              {mode === \"icons\" ? item.icon : viewLabel(item)}\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n"
     }
   ],
   "css": {
@@ -62,6 +62,7 @@
         "minHeight": "0",
         "overflow": "hidden",
         "isolation": "isolate",
+        "outline": "none",
         "color": "var(--color-base-content)",
         "background": "var(--caps-window-face, var(--color-base-100))",
         "backgroundImage": "var(--caps-window-image, none)",
@@ -75,15 +76,14 @@
         "flex": "0 1 auto",
         "scrollbarWidth": "thin"
       },
-      ".caps-window[data-active=\"true\"]": {
-        "borderColor": "var(\n      --caps-window-border-active,\n      color-mix(in srgb, var(--color-primary) 50%, var(--color-base-300))\n    )",
-        "boxShadow": "var(\n      --caps-window-shadow,\n      var(\n        --stipe-shadow-raised,\n        0 0 0 calc(var(--depth) * 1px)\n          color-mix(\n            in srgb,\n            var(--color-primary) calc(var(--depth) * 10%),\n            transparent\n          ),\n        0 calc(var(--depth) * 4px) calc(var(--depth) * 12px)\n          color-mix(\n            in srgb,\n            var(--color-base-content) calc(var(--depth) * 6%),\n            transparent\n          )\n      )\n    )"
-      },
-      ".caps-window[data-active=\"true\"] .caps-window-header": {
-        "background": "color-mix(\n      in oklab,\n      var(--color-primary)\n        var(\n          --caps-window-header-active-tint,\n          var(--caps-window-header-tint, 0%)\n        ),\n      var(--caps-window-header-face, var(--color-base-200))\n    )"
-      },
       ".caps-window[data-floating=\"true\"]": {
         "boxShadow": "var(\n      --caps-window-shadow,\n      var(\n        --stipe-shadow-raised,\n        0 calc(var(--depth) * 2px) calc(var(--depth) * 4px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 30%),\n            transparent\n          ),\n        0 calc(var(--depth) * 12px) calc(var(--depth) * 28px)\n          calc(var(--depth) * -8px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 55%),\n            transparent\n          )\n      )\n    )"
+      },
+      ".caps-window[data-active=\"false\"]": {
+        "boxShadow": "0 calc(var(--depth) * 1px) calc(var(--depth) * 2px)\n      color-mix(\n        in oklab,\n        light-dark(var(--color-base-content), black) calc(var(--depth) * 3%),\n        transparent\n      )"
+      },
+      ".caps-window[data-active=\"false\"] .caps-window-header > *": {
+        "opacity": 0.6
       },
       ".caps-window-header": {
         "boxSizing": "border-box",
@@ -130,7 +130,7 @@
         "cursor": "grabbing"
       },
       ".caps-window-title:focus-visible": {
-        "outline": "2px solid var(--color-info)",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "-3px",
         "borderRadius": "var(--radius-selector)"
       },
@@ -345,6 +345,13 @@
         "minWidth": "0",
         "flex": "0 1 auto"
       },
+      ".caps-window-view-measure": {
+        "position": "absolute",
+        "inset": "0",
+        "overflow": "clip",
+        "visibility": "hidden",
+        "pointerEvents": "none"
+      },
       ".caps-window-views [data-view-measure]": {
         "position": "absolute",
         "visibility": "hidden",
@@ -397,7 +404,7 @@
         "boxShadow": "var(\n      --stipe-shadow-raised,\n      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),\n      0 calc(var(--depth) * 1px) 0\n        color-mix(\n          in oklab,\n          var(--color-base-content) calc(var(--depth) * 16%),\n          transparent\n        )\n    )"
       },
       ".caps-window-views [role=\"tab\"]:focus-visible": {
-        "outline": "2px solid var(--color-info)",
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "-2px"
       },
       ".caps-window-views[data-presentation=\"icons\"] [role=\"tab\"]": {
@@ -414,7 +421,6 @@
       ".caps-window": {
         "--caps-keycap-hover-face": "var(--color-base-300)",
         "--caps-keycap-hover-image": "none",
-        "--caps-keycap-focus-ink": "var(--color-info)",
         "--caps-keycap-label-line-height": "1.25",
         "--caps-keycap-label-min-width": "0",
         "--caps-keycap-shortcut-flex": "none",

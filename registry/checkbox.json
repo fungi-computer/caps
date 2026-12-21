@@ -131,8 +131,8 @@
         "color": "inherit",
         "opacity": 1
       },
-      ".caps-checkbox[data-appearance=\"compact\"]:focus-within": {
-        "outline": "2px solid currentcolor",
+      ".caps-checkbox[data-appearance=\"compact\"]:has(input:focus-visible)": {
+        "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "2px",
         "borderRadius": "calc(var(--radius-selector) / 2)"
       }

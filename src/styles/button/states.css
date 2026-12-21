@@ -137,7 +137,7 @@
   background: var(--color-base-300);
 }
 .caps-button.caps-button-menubar:focus-visible {
-  outline: 2px solid var(--color-info);
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: -2px;
 }
 

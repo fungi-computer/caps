@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.25.1
+
+### Patch Changes
+
+- Changes since 0.25.0:
+
+  - fix(caps): publish the clipped window view probe
+  - fix(bonsai): move repository views into the window header
+  - fix(caps): soften inactive window shadows in both color schemes
+  - fix(tourtois): keep window activation out of control focus
+
 ## 0.25.0
 
 ### Minor Changes

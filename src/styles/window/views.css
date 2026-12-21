@@ -59,6 +59,14 @@
     min-width: 0;
     flex: 0 1 auto;
   }
+  /* Keep the intrinsic-width probe out of scrollable overflow, without clipping keys or their focus rings. */
+  .caps-window-view-measure {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    visibility: hidden;
+    pointer-events: none;
+  }
   .caps-window-views [data-view-measure] {
     position: absolute;
     visibility: hidden;
@@ -122,7 +130,7 @@
     );
   }
   .caps-window-views [role="tab"]:focus-visible {
-    outline: 2px solid var(--color-info);
+    outline: 2px solid var(--caps-focus-ring);
     outline-offset: -2px;
   }
   .caps-window-views[data-presentation="icons"] [role="tab"] {

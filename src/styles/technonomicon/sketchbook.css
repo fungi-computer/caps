@@ -255,7 +255,7 @@
   outline: none;
 }
 .caps-collage-item > a:focus-visible .caps-collage-note {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--caps-focus-ring);
   outline-offset: 6px;
 }
 .caps-collage-item > a:hover .caps-specimen-label-title {

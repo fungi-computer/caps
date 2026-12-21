@@ -195,7 +195,7 @@
   text-underline-offset: 0.2em;
 }
 .caps-spec-faq-question:focus-visible {
-  outline: calc(var(--border) * 2) solid var(--color-base-content);
+  outline: calc(var(--border) * 2) solid var(--caps-focus-ring);
   outline-offset: var(--spacing-xs);
 }
 .caps-spec-faq-number {

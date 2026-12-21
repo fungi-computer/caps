@@ -565,6 +565,7 @@
             "minHeight": "0",
             "overflow": "hidden",
             "isolation": "isolate",
+            "outline": "none",
             "color": "var(--color-base-content)",
             "background": "var(--caps-window-face, var(--color-base-100))",
             "backgroundImage": "var(--caps-window-image, none)",
@@ -578,15 +579,14 @@
             "flex": "0 1 auto",
             "scrollbarWidth": "thin"
           },
-          ".caps-window[data-active=\"true\"]": {
-            "borderColor": "var(\n      --caps-window-border-active,\n      color-mix(in srgb, var(--color-primary) 50%, var(--color-base-300))\n    )",
-            "boxShadow": "var(\n      --caps-window-shadow,\n      var(\n        --stipe-shadow-raised,\n        0 0 0 calc(var(--depth) * 1px)\n          color-mix(\n            in srgb,\n            var(--color-primary) calc(var(--depth) * 10%),\n            transparent\n          ),\n        0 calc(var(--depth) * 4px) calc(var(--depth) * 12px)\n          color-mix(\n            in srgb,\n            var(--color-base-content) calc(var(--depth) * 6%),\n            transparent\n          )\n      )\n    )"
-          },
-          ".caps-window[data-active=\"true\"] .caps-window-header": {
-            "background": "color-mix(\n      in oklab,\n      var(--color-primary)\n        var(\n          --caps-window-header-active-tint,\n          var(--caps-window-header-tint, 0%)\n        ),\n      var(--caps-window-header-face, var(--color-base-200))\n    )"
-          },
           ".caps-window[data-floating=\"true\"]": {
             "boxShadow": "var(\n      --caps-window-shadow,\n      var(\n        --stipe-shadow-raised,\n        0 calc(var(--depth) * 2px) calc(var(--depth) * 4px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 30%),\n            transparent\n          ),\n        0 calc(var(--depth) * 12px) calc(var(--depth) * 28px)\n          calc(var(--depth) * -8px)\n          color-mix(\n            in srgb,\n            var(--color-base-300) calc(var(--depth) * 55%),\n            transparent\n          )\n      )\n    )"
+          },
+          ".caps-window[data-active=\"false\"]": {
+            "boxShadow": "0 calc(var(--depth) * 1px) calc(var(--depth) * 2px)\n      color-mix(\n        in oklab,\n        light-dark(var(--color-base-content), black) calc(var(--depth) * 3%),\n        transparent\n      )"
+          },
+          ".caps-window[data-active=\"false\"] .caps-window-header > *": {
+            "opacity": 0.6
           },
           ".caps-window-header": {
             "boxSizing": "border-box",
@@ -635,7 +635,7 @@
             "cursor": "grabbing"
           },
           ".caps-window-title:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "-3px",
             "borderRadius": "var(--radius-selector)"
           },
@@ -854,6 +854,13 @@
             "minWidth": "0",
             "flex": "0 1 auto"
           },
+          ".caps-window-view-measure": {
+            "position": "absolute",
+            "inset": "0",
+            "overflow": "clip",
+            "visibility": "hidden",
+            "pointerEvents": "none"
+          },
           ".caps-window-views [data-view-measure]": {
             "position": "absolute",
             "visibility": "hidden",
@@ -906,7 +913,7 @@
             "boxShadow": "var(\n      --stipe-shadow-raised,\n      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),\n      0 calc(var(--depth) * 1px) 0\n        color-mix(\n          in oklab,\n          var(--color-base-content) calc(var(--depth) * 16%),\n          transparent\n        )\n    )"
           },
           ".caps-window-views [role=\"tab\"]:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "-2px"
           },
           ".caps-window-views[data-presentation=\"icons\"] [role=\"tab\"]": {
@@ -923,7 +930,6 @@
           ".caps-window": {
             "--caps-keycap-hover-face": "var(--color-base-300)",
             "--caps-keycap-hover-image": "none",
-            "--caps-keycap-focus-ink": "var(--color-info)",
             "--caps-keycap-label-line-height": "1.25",
             "--caps-keycap-label-min-width": "0",
             "--caps-keycap-shortcut-flex": "none",
@@ -1038,7 +1044,7 @@
             "strokeDasharray": "1"
           },
           ".caps-button:focus-visible": {
-            "outline": "2px solid var(--color-base-content)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "3px"
           },
           ".caps-button-ghost-destructive:is(:hover, :focus-visible)": {
@@ -1186,7 +1192,7 @@
             "background": "var(--color-base-300)"
           },
           ".caps-button.caps-button-menubar:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "-2px"
           },
           ".caps-button-filled.caps-input-group-control": {
@@ -1380,17 +1386,13 @@
             "color": "color-mix(\n    in oklab,\n    var(--color-base-content) 85%,\n    var(--color-base-100)\n  )",
             "opacity": 1
           },
-          ".caps-input:focus": {
-            "--caps-input-edge": "var(--color-info)",
-            "--caps-input-edge-width": "2px",
-            "outline": "none"
+          ".caps-input:focus-visible": {
+            "outline": "2px solid var(--caps-focus-ring)",
+            "outlineOffset": "2px"
           },
           ".caps-input[aria-invalid]:not([aria-invalid=\"false\"])": {
             "--caps-input-edge": "var(--color-error)",
             "--caps-input-edge-width": "1px"
-          },
-          ".caps-input[aria-invalid]:not([aria-invalid=\"false\"]):focus": {
-            "--caps-input-edge-width": "2px"
           },
           ".caps-input:read-only": { "cursor": "default" },
           ".caps-input:disabled": {
@@ -1399,7 +1401,7 @@
             "cursor": "not-allowed"
           },
           "@media (forced-colors: active)": {
-            ".caps-input:focus": {
+            ".caps-input:focus-visible": {
               "outline": "2px solid Highlight",
               "outlineOffset": "2px"
             }
@@ -2530,7 +2532,7 @@
           },
           ".caps-app-bar-close:hover": { "color": "var(--color-error)" },
           ".caps-app-bar button:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "2px"
           },
           ".caps-app-bar-empty": {
@@ -2804,7 +2806,7 @@
             "opacity": 0.4
           },
           ".caps-select:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "2px"
           },
           ".caps-select[aria-invalid=\"true\"]": {
@@ -2905,7 +2907,7 @@
           ".caps-combobox-check svg": { "width": "100%", "height": "100%" },
           "@media (forced-colors: active)": {
             ".caps-select:focus-visible": { "outlineColor": "Highlight" },
-            ".caps-input:focus": {
+            ".caps-input:focus-visible": {
               "outline": "2px solid Highlight",
               "outlineOffset": "2px"
             }
@@ -2914,17 +2916,13 @@
             "color": "color-mix(\n    in oklab,\n    var(--color-base-content) 85%,\n    var(--color-base-100)\n  )",
             "opacity": 1
           },
-          ".caps-input:focus": {
-            "--caps-input-edge": "var(--color-info)",
-            "--caps-input-edge-width": "2px",
-            "outline": "none"
+          ".caps-input:focus-visible": {
+            "outline": "2px solid var(--caps-focus-ring)",
+            "outlineOffset": "2px"
           },
           ".caps-input[aria-invalid]:not([aria-invalid=\"false\"])": {
             "--caps-input-edge": "var(--color-error)",
             "--caps-input-edge-width": "1px"
-          },
-          ".caps-input[aria-invalid]:not([aria-invalid=\"false\"]):focus": {
-            "--caps-input-edge-width": "2px"
           },
           ".caps-input:read-only": { "cursor": "default" },
           ".caps-input:disabled": {
@@ -3438,7 +3436,7 @@
             "textUnderlineOffset": "0.2em"
           },
           ".caps-spec-faq-question:focus-visible": {
-            "outline": "calc(var(--border) * 2) solid var(--color-base-content)",
+            "outline": "calc(var(--border) * 2) solid var(--caps-focus-ring)",
             "outlineOffset": "var(--spacing-xs)"
           },
           ".caps-spec-faq-number": {
@@ -3999,7 +3997,7 @@
           },
           ".caps-stage-plate-viewport:active": { "cursor": "grabbing" },
           ".caps-stage-plate-viewport:focus-visible": {
-            "outline": "var(--card-rule-width) dashed var(--card-rule)",
+            "outline": "var(--card-rule-width) dashed var(--caps-focus-ring)",
             "outlineOffset": "var(--spacing-xs)"
           },
           ".caps-stage-plate-viewport > canvas": {
@@ -4336,7 +4334,7 @@
             "containerType": "inline-size"
           },
           ".caps-cigarette-card:focus-visible": {
-            "outline": "2px solid var(--card-accent)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "6px"
           },
           ".caps-cigarette-card-inner": {
@@ -4979,7 +4977,7 @@
           },
           ".caps-collage-item > a:focus-visible": { "outline": "none" },
           ".caps-collage-item > a:focus-visible .caps-collage-note": {
-            "outline": "2px solid currentColor",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "6px"
           },
           ".caps-collage-item > a:hover .caps-specimen-label-title": {
@@ -5282,7 +5280,7 @@
             "boxShadow": "var(\n    --caps-keycap-active-shadow,\n    var(--caps-keycap-pressed-shadow)\n  )"
           },
           ".caps-keycap-button:focus-visible": {
-            "outline": "2px solid var(--caps-keycap-focus-ink, var(--color-base-content))",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "2px"
           },
           ".caps-keycap-button[data-tone=\"primary\"]": {
@@ -5675,7 +5673,7 @@
             "opacity": 0.4
           },
           ".caps-select:focus-visible": {
-            "outline": "2px solid var(--color-info)",
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "2px"
           },
           ".caps-select[aria-invalid=\"true\"]": {
@@ -5830,8 +5828,8 @@
             "color": "inherit",
             "opacity": 1
           },
-          ".caps-checkbox[data-appearance=\"compact\"]:focus-within": {
-            "outline": "2px solid currentcolor",
+          ".caps-checkbox[data-appearance=\"compact\"]:has(input:focus-visible)": {
+            "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "2px",
             "borderRadius": "calc(var(--radius-selector) / 2)"
           }

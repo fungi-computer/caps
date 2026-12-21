@@ -45,7 +45,7 @@
   text-decoration: none;
 }
 .caps-masthead-nameplate:focus-visible {
-  outline: var(--card-rule-width) dashed var(--card-rule);
+  outline: var(--card-rule-width) dashed var(--caps-focus-ring);
   outline-offset: var(--spacing-sm);
 }
 .caps-masthead-wordmark {
@@ -206,7 +206,7 @@
   background: color-mix(in srgb, var(--card-ink) 8%, transparent);
 }
 .caps-section-bar-link:focus-visible {
-  outline: var(--card-rule-width) dashed var(--card-rule);
+  outline: var(--card-rule-width) dashed var(--caps-focus-ring);
   outline-offset: calc(var(--spacing-2xs) * -2);
 }
 .caps-section-bar-link[aria-current="page"] {
@@ -243,7 +243,7 @@
   background: color-mix(in srgb, var(--card-ink) 8%, transparent);
 }
 .caps-section-bar-tools > button:focus-visible {
-  outline: var(--card-rule-width) dashed var(--card-rule);
+  outline: var(--card-rule-width) dashed var(--caps-focus-ring);
 }
 .caps-folio {
   border-top: calc(var(--card-rule-width) * 3) double var(--card-rule);

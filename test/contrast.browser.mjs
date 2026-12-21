@@ -1,4 +1,9 @@
 import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Checkbox } from "../dist/components/checkbox.js";
+import { Input } from "../dist/components/input.js";
+import { Button } from "../dist/components/button.js";
 import { readFile } from "node:fs/promises";
 import process from "node:process";
 import { URL } from "node:url";
@@ -73,6 +78,75 @@ try {
     }
   });
   await page.addStyleTag({ content: caps });
+  const controls = renderToStaticMarkup(
+    createElement(
+      "div",
+      { id: "focus-controls" },
+      createElement(Button, { id: "focus-button" }, "Continue"),
+      createElement(Input, { id: "focus-input", "aria-label": "Name" }),
+      createElement(Checkbox, {
+        id: "focus-check",
+        appearance: "compact",
+        "aria-label": "Include",
+      }),
+      createElement("span", {
+        id: "focus-ink",
+        style: { color: "var(--caps-focus-ring)" },
+      }),
+    ),
+  );
+  await page
+    .locator("#scope")
+    .evaluate(
+      (node, markup) => node.insertAdjacentHTML("beforeend", markup),
+      controls,
+    );
+  for (const theme of ["latte", "mocha"]) {
+    await page.locator("#scope").evaluate((node, value) => {
+      node.dataset.theme = value;
+    }, theme);
+    const checkbox = page.locator("#focus-check");
+    // Enter by pointer from another control, independently of the previous theme.
+    await page.locator("#focus-button").click();
+    await checkbox.click();
+    assert.equal(
+      await checkbox.evaluate(
+        (node) => globalThis.getComputedStyle(node.parentElement).outlineStyle,
+      ),
+      "none",
+      `${theme}: pointer checkbox has no ring`,
+    );
+    await page.keyboard.press("Tab");
+    for (const id of ["focus-button", "focus-input", "focus-check"]) {
+      await page.locator(`#${id}`).focus();
+      const sample = await page.locator(`#${id}`).evaluate((node) => {
+        const target = node.type === "checkbox" ? node.parentElement : node;
+        const css = globalThis.getComputedStyle(target);
+        return {
+          visible: node.matches(":focus-visible"),
+          style: css.outlineStyle,
+          width: parseFloat(css.outlineWidth),
+          color: css.outlineColor,
+          token: globalThis.getComputedStyle(
+            globalThis.document.querySelector("#focus-ink"),
+          ).color,
+        };
+      });
+      assert.equal(
+        sample.visible,
+        true,
+        `${theme}/${id}: keyboard focus is visible`,
+      );
+      assert.equal(sample.style, "solid");
+      assert.ok(sample.width >= 2);
+      assert.equal(
+        sample.color,
+        sample.token,
+        `${theme}/${id}: shared Caps focus token`,
+      );
+    }
+  }
+  await page.locator("#focus-controls").evaluate((node) => node.remove());
   // Measure settled colors, not a mid-transition frame.
   await page.addStyleTag({
     content: "*, *::before, *::after { transition: none !important; }",
