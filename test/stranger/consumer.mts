@@ -1,6 +1,8 @@
 import { createElement } from "react";
 import { useForm } from "@tanstack/react-form";
 import { Schema } from "effect";
+import * as z from "zod";
+import { formCommand } from "@fungi.computer/caps/form-command";
 import {
   FormField,
   SubmitFooter,
@@ -113,6 +115,14 @@ export function Settings() {
         Schema.Struct({ profile: Schema.Struct({ name: Schema.String }) }),
       ),
     },
+  });
+  formCommand({
+    id: "save-profile",
+    title: "Save profile",
+    category: "Profile",
+    projections: { agent: {} },
+    form,
+    fields: z.object({ "profile.name": z.string() }),
   });
   FormField({
     form,

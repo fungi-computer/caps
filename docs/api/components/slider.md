@@ -61,7 +61,7 @@ Props accepted by Slider.
 ```ts
 const Slider: ForwardRefExoticComponent<
   object &
-    Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> &
+    Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> &
     RefAttributes<HTMLInputElement>
 >;
 ```

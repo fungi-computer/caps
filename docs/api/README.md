@@ -132,6 +132,7 @@
 | [components/wizard](components/wizard.md)                                           | -           |
 | [enhance/cigarette-card](enhance/cigarette-card.md)                                 | -           |
 | [enhance/sketch](enhance/sketch.md)                                                 | -           |
+| [form-command](form-command.md)                                                     | -           |
 | [form](form.md)                                                                     | -           |
 | [lib/cn](lib/cn.md)                                                                 | -           |
 | [lib/container-width](lib/container-width.md)                                       | -           |

@@ -205,7 +205,7 @@ const NumberField: ForwardRefExoticComponent<
   object &
     Omit<
       InputHTMLAttributes<HTMLInputElement>,
-      "value" | "defaultValue" | "onChange" | "type" | "max" | "min" | "step"
+      "type" | "value" | "onChange" | "defaultValue" | "max" | "min" | "step"
     > &
     RefAttributes<HTMLInputElement>
 >;

@@ -81,7 +81,7 @@ const RadioGroup: ForwardRefExoticComponent<
   object &
     Omit<
       FieldsetHTMLAttributes<HTMLFieldSetElement>,
-      "defaultValue" | "onChange"
+      "onChange" | "defaultValue"
     > &
     RefAttributes<HTMLFieldSetElement>
 >;
@@ -98,7 +98,7 @@ const RadioGroupItem: ForwardRefExoticComponent<
   object &
     Omit<
       InputHTMLAttributes<HTMLInputElement>,
-      "name" | "value" | "defaultChecked" | "type" | "checked"
+      "type" | "value" | "name" | "defaultChecked" | "checked"
     > &
     RefAttributes<HTMLInputElement>
 >;
@@ -116,7 +116,7 @@ const RadioGroupCard: ForwardRefExoticComponent<
     object &
     Omit<
       InputHTMLAttributes<HTMLInputElement>,
-      "name" | "value" | "defaultChecked" | "type" | "checked"
+      "type" | "value" | "name" | "defaultChecked" | "checked"
     > &
     RefAttributes<HTMLInputElement>
 >;

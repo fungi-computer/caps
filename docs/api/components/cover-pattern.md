@@ -33,7 +33,7 @@ Props accepted by CoverPattern.
 ```ts
 const CoverPattern: ForwardRefExoticComponent<
   object &
-    Omit<SVGAttributes<SVGSVGElement>, "role" | "aria-label" | "children"> &
+    Omit<SVGAttributes<SVGSVGElement>, "children" | "aria-label" | "role"> &
     RefAttributes<SVGSVGElement>
 >;
 ```

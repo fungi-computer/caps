@@ -71,6 +71,45 @@ Use [`SchemaForm`](#schema-forms) for a schema-backed form, or
 [`Field` and `FormFooter`](#forms) when you own the layout. Your app supplies
 validation and the save operation.
 
+### Let an Agent fill the same form
+
+`formCommand` from `@fungi.computer/caps/form-command` binds one mounted
+TanStack form to an ordinary Whistle command. Register it with Agar's
+`registerCatalog` and dispose that registration when the form unmounts:
+
+```ts
+const release = registerCatalog(app.commands, [
+  formCommand({
+    id: "profile",
+    title: "Save profile",
+    category: "Profile",
+    projections: { agent: {} },
+    form,
+    fields: z.object({ name: z.string() }),
+  }),
+]);
+```
+
+The command's identity and projections must match its App Release declaration.
+`fields` explicitly selects exposed paths and their input validators; omit
+secret fields. Schemas containing defaults are rejected before registration,
+including nested defaults and JSON Schema metadata defaults. Initial values
+belong in the rendered form, never the exposed field contract.
+`ui.form({ operation: "list" })` returns live field contracts without reading
+values. Set uses `form.setFieldValue`, and submit awaits `form.handleSubmit`,
+including asynchronous validation. Partial field batches are validated before
+any field changes. The normal submit handler must throw or retain a refusal in
+TanStack's error map; resolving without an error means that handler finished,
+not that background work completed.
+
+A direct `Whistle.contribute` must carry host-owned source authority; omission
+refuses Agent set and submit. The shared Whistle execution door also guards
+Agar-registered forms. An Agent has no human approval authority. Apps holding
+any human-class or unclassified host handle refuse Agent dispatch. A person can
+still edit and submit the form normally. Such Apps need operation-bound,
+host-rendered confirmation before Agent dispatch can be enabled; this helper
+supplies no confirmation bypass.
+
 ### Add a dialog or menu
 
 Start with [`DialogContent` or `DropdownMenuContent`](#dialogs-and-menus). Keep

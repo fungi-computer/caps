@@ -32,7 +32,7 @@ Props accepted by Switch.
 ```ts
 const Switch: ForwardRefExoticComponent<
   object &
-    Omit<InputHTMLAttributes<HTMLInputElement>, "defaultValue" | "type"> &
+    Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "defaultValue"> &
     RefAttributes<HTMLInputElement>
 >;
 ```

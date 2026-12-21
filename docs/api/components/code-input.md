@@ -50,7 +50,7 @@ const CodeInput: ForwardRefExoticComponent<
   object &
     Omit<
       InputHTMLAttributes<HTMLInputElement>,
-      "value" | "defaultValue" | "onChange" | "size" | "maxLength"
+      "value" | "onChange" | "defaultValue" | "size" | "maxLength"
     > &
     RefAttributes<HTMLInputElement>
 >;

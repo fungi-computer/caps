@@ -1,4 +1,4 @@
-import { ChevronDown, Ellipsis, Play } from "lucide-react";
+import { ChevronDown, Ellipsis, FolderTree, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "./button.js";
 import { Status, type StatusTone } from "./status.js";
@@ -24,7 +24,7 @@ export type WindowCommand = {
   id: string;
   label: string;
   /** Render a supported glyph alone; label remains the accessible name. */
-  icon?: "play";
+  icon?: "play" | "folder";
   /** Which Caps button a primary command wears; default `outline`. */
   variant?: "primary" | "outline" | "ghost";
   /** A menu item that removes or discards something. */
@@ -247,10 +247,10 @@ export function WindowCommands({
   return (
     <div className="caps-window-commands" role="group" aria-label="Commands">
       {primary?.map((command) =>
-        command.icon === "play" ? (
+        command.icon !== undefined ? (
           <IconButton
             key={command.id}
-            icon={<Play />}
+            icon={command.icon === "play" ? <Play /> : <FolderTree />}
             aria-label={command.label}
             title={command.hint ?? command.label}
             style={command.hint ? { pointerEvents: "auto" } : undefined}

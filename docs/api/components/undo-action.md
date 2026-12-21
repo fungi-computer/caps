@@ -83,7 +83,7 @@ Props accepted by UndoAction.
 ```ts
 const UndoAction: ForwardRefExoticComponent<
   object &
-    Omit<ButtonProps, "children" | "onClick" | "result" | "resultLabel"> &
+    Omit<ButtonProps, "children" | "result" | "onClick" | "resultLabel"> &
     RefAttributes<HTMLButtonElement>
 >;
 ```

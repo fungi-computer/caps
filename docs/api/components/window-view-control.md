@@ -10,6 +10,27 @@
 
 ## Functions
 
+### windowViewIconsWidth()
+
+```ts
+function windowViewIconsWidth(root, count): number;
+```
+
+Width of icon targets and their gaps, using the active pointer's CSS size.
+
+#### Parameters
+
+| Parameter | Type          |
+| --------- | ------------- |
+| `root`    | `HTMLElement` |
+| `count`   | `number`      |
+
+#### Returns
+
+`number`
+
+---
+
 ### renderWindowViews()
 
 ```ts

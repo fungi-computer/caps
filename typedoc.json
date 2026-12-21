@@ -8,7 +8,8 @@
     "src/components",
     "src/blocks",
     "src/enhance",
-    "src/form.tsx"
+    "src/form.tsx",
+    "src/form-command.ts"
   ],
   "exclude": [
     "src/**/*.test.tsx",

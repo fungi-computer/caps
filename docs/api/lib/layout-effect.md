@@ -20,22 +20,14 @@ const useIsomorphicLayoutEffect: (effect, deps?) => void;
 warns that a layout effect does nothing during server rendering; an effect that
 never runs there is the same behavior without the warning.
 
-The signature is identical to `useEffect`, but it fires synchronously after all
-DOM mutations. Use this to read layout from the DOM and synchronously re-render.
-Updates scheduled inside `useLayoutEffect` will be flushed synchronously, before
-the browser has a chance to paint.
-
-Prefer the standard `useEffect` when possible to avoid blocking visual updates.
-
-If you’re migrating code from a class component, `useLayoutEffect` fires in the
-same phase as `componentDidMount` and `componentDidUpdate`.
+Accepts a function that contains imperative, possibly effectful code.
 
 #### Parameters
 
-| Parameter | Type             |
-| --------- | ---------------- |
-| `effect`  | `EffectCallback` |
-| `deps?`   | `DependencyList` |
+| Parameter | Type             | Description                                                             |
+| --------- | ---------------- | ----------------------------------------------------------------------- |
+| `effect`  | `EffectCallback` | Imperative function that can return a cleanup function                  |
+| `deps?`   | `DependencyList` | If present, effect will only activate if the values in the list change. |
 
 #### Returns
 
@@ -47,4 +39,4 @@ same phase as `componentDidMount` and `componentDidUpdate`.
 
 #### See
 
-[https://react.dev/reference/react/useLayoutEffect](https://react.dev/reference/react/useLayoutEffect)
+[https://react.dev/reference/react/useEffect](https://react.dev/reference/react/useEffect)

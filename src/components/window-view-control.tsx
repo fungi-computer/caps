@@ -13,6 +13,15 @@ import {
   DropdownMenuTrigger,
 } from "./dropdown-menu.js";
 
+/** Width of icon targets and their gaps, using the active pointer's CSS size. */
+export function windowViewIconsWidth(root: HTMLElement, count: number): number {
+  const probe = root.querySelector<HTMLElement>("[data-view-measure]") ?? root;
+  const style = getComputedStyle(probe);
+  const size = parseFloat(style.getPropertyValue("--caps-touch-target")) || 24;
+  const gap = parseFloat(style.columnGap) || 0;
+  return count * size + Math.max(0, count - 1) * gap;
+}
+
 function viewLabel(item: WindowView) {
   return (
     <>

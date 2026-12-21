@@ -45,7 +45,7 @@ pressed state. Returns a cleanup that removes the listener.
 
 | Parameter | Type                        | Default value |
 | --------- | --------------------------- | ------------- |
-| `root`    | `Document` \| `HTMLElement` | `document`    |
+| `root`    | `HTMLElement` \| `Document` | `document`    |
 
 #### Returns
 

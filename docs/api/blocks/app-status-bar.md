@@ -320,7 +320,7 @@ A menu opened; the host may close its other popups.
 
 ```ts
 const StatusBarGrip: ForwardRefExoticComponent<
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type"> &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"> &
     RefAttributes<HTMLButtonElement>
 >;
 ```

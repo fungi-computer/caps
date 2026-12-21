@@ -20,7 +20,10 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import type { WindowView, WindowViewsPresentation } from "./window-views.js";
-import { renderWindowViews } from "./window-view-control.js";
+import {
+  renderWindowViews,
+  windowViewIconsWidth,
+} from "./window-view-control.js";
 export { WindowViews } from "./window-views.js";
 export type {
   WindowView,
@@ -224,7 +227,8 @@ export function WindowHeader({
       const presentation =
         labelWidth <= room
           ? "labels"
-          : views.every((item) => item.icon) && views.length * 26 <= room
+          : views.every((item) => item.icon) &&
+              windowViewIconsWidth(node, views.length) <= room
             ? "icons"
             : "menu";
       setSpill(spill);

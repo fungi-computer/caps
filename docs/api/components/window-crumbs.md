@@ -67,7 +67,7 @@ label: string;
 ##### icon?
 
 ```ts
-optional icon?: "play";
+optional icon?: "play" | "folder";
 ```
 
 Render a supported glyph alone; label remains the accessible name.
@@ -177,8 +177,8 @@ Shared rows for window commands and radio-style sibling views.
 
 | Parameter                     | Type                                                                                                                                                                                  | Description                            |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `__namedParameters`           | \{ `items`: readonly `Pick`\<[`WindowCommand`](#windowcommand), `"label"` \| `"id"` \| `"tone"` \| `"disabled"`\> & `object`[]; `value?`: `string`; `onAction?`: (`id`) => `void`; \} | -                                      |
-| `__namedParameters.items`     | readonly `Pick`\<[`WindowCommand`](#windowcommand), `"label"` \| `"id"` \| `"tone"` \| `"disabled"`\> & `object`[]                                                                    | -                                      |
+| `__namedParameters`           | \{ `items`: readonly `Pick`\<[`WindowCommand`](#windowcommand), `"id"` \| `"label"` \| `"tone"` \| `"disabled"`\> & `object`[]; `value?`: `string`; `onAction?`: (`id`) => `void`; \} | -                                      |
+| `__namedParameters.items`     | readonly `Pick`\<[`WindowCommand`](#windowcommand), `"id"` \| `"label"` \| `"tone"` \| `"disabled"`\> & `object`[]                                                                    | -                                      |
 | `__namedParameters.value?`    | `string`                                                                                                                                                                              | Selected view id for radio rows.       |
 | `__namedParameters.onAction?` | (`id`) => `void`                                                                                                                                                                      | Deliver the selected row to its owner. |
 

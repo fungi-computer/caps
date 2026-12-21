@@ -163,4 +163,25 @@
     max-height: 32px;
     --caps-app-status-bar-key-height: 24px;
   }
+  /* Fine pointers keep compact bars; fingers retain their full target size. */
+  @media (pointer: coarse) {
+    .caps-window-header[data-caps-bar],
+    .caps-window-header[data-caps-bar][data-density="compact"] {
+      --caps-touch-target: 44px;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
+    }
+    .caps-window-views {
+      --caps-touch-target: 44px;
+    }
+    .caps-window-header[data-caps-bar] :is(.caps-button, [role="tab"]),
+    .caps-window-views :is([role="tab"], [data-view-measure] > span) {
+      --size: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
+    }
+  }
 }

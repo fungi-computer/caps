@@ -1,5 +1,22 @@
 # @fungi.computer/caps
 
+## 0.26.0
+
+### Minor Changes
+
+- Changes since 0.25.2:
+
+  - fix(whistle): guard native agent execution and form schemas
+  - fix(caps): declare the form bridge packed dependency
+  - feat(whistle): expose mounted forms through agent ui tools
+  - fix(caps): preserve touch targets in compact headers
+  - fix(prints): move library controls into window chrome
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/whistle@0.6.0
+
 ## 0.25.2
 
 ### Patch Changes

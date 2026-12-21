@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { renderWindowViews } from "./window-view-control.js";
+import {
+  renderWindowViews,
+  windowViewIconsWidth,
+} from "./window-view-control.js";
 
 /** A sibling view; the label is always its accessible name. */
 export type WindowView = {
@@ -40,7 +43,7 @@ export function WindowViews(props: WindowViewsProps) {
         node.clientWidth >= labels
           ? "labels"
           : items.every((item) => item.icon) &&
-              node.clientWidth >= items.length * 26
+              node.clientWidth >= windowViewIconsWidth(node, items.length)
             ? "icons"
             : "menu",
       );

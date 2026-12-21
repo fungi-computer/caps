@@ -195,6 +195,33 @@ try {
       descending.get(width),
       `path + views at ${width}px does not depend on resize direction`,
     );
+  const touch = await browser.newContext({ hasTouch: true, isMobile: true });
+  try {
+    const finger = await touch.newPage();
+    for (const width of [1440, 600, 390]) {
+      await finger.setViewportSize({ width, height: 900 });
+      await finger.goto(`${origin}/?story=layouts--window-views&mode=preview`);
+      const header = finger.locator(".caps-window-header");
+      await header.locator(".caps-window-views").waitFor();
+      assert.equal((await header.boundingBox())?.height, 44);
+      for (const button of await header
+        .locator('.caps-button:visible, [role="tab"]:visible')
+        .all()) {
+        const box = await button.boundingBox();
+        assert.ok(
+          box && box.width >= 44 && box.height >= 44,
+          "coarse-pointer header targets stay 44px",
+        );
+      }
+      const title = await header.locator(".caps-window-title").boundingBox();
+      assert.ok(
+        title && title.width >= 64,
+        "touch header retains its drag floor",
+      );
+    }
+  } finally {
+    await touch.close();
+  }
   console.log(
     "PASS WindowViews: measured labels → footer spill → icons → menu, resize restoration, keyboard/menu selection, 32px chrome at 1440/600/390 light/dark",
   );

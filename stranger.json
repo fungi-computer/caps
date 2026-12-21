@@ -256,6 +256,8 @@
     "package/dist/enhance/cigarette-card.js",
     "package/dist/enhance/sketch.d.ts",
     "package/dist/enhance/sketch.js",
+    "package/dist/form-command.d.ts",
+    "package/dist/form-command.js",
     "package/dist/form-error.d.ts",
     "package/dist/form-error.js",
     "package/dist/form-fields.d.ts",
@@ -414,6 +416,7 @@
     "package/docs/api/components/wizard.md",
     "package/docs/api/enhance/cigarette-card.md",
     "package/docs/api/enhance/sketch.md",
+    "package/docs/api/form-command.md",
     "package/docs/api/form.md",
     "package/docs/api/lib/cn.md",
     "package/docs/api/lib/container-width.md",
@@ -584,7 +587,7 @@
     "package/src/styles/window/views.css",
     "package/src/styles/wizard.css"
   ],
-  "localDependencies": ["../stipe"],
+  "localDependencies": ["../stipe", "../whistle"],
   "runtimeFixture": "test/stranger/runtime.mjs",
   "typechecks": [
     {

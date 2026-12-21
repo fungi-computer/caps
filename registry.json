@@ -700,6 +700,20 @@
               "minWidth": "44px",
               "minHeight": "44px",
               "flexShrink": 0
+            },
+            ".caps-window-header[data-caps-bar],.caps-window-header[data-caps-bar][data-density=\"compact\"]": {
+              "--caps-touch-target": "44px",
+              "height": "44px",
+              "minHeight": "44px",
+              "maxHeight": "44px"
+            },
+            ".caps-window-views": { "--caps-touch-target": "44px" },
+            ".caps-window-header[data-caps-bar] :is(.caps-button, [role=\"tab\"]),.caps-window-views :is([role=\"tab\"], [data-view-measure] > span)": {
+              "--size": "44px",
+              "minWidth": "44px",
+              "height": "44px",
+              "minHeight": "44px",
+              "maxHeight": "44px"
             }
           },
           ".caps-window-header > .caps-window-icon": {
@@ -1225,7 +1239,16 @@
             "height": "24px",
             "maxHeight": "24px"
           },
-          ".caps-window-views > .caps-button": { "maxWidth": "100%" }
+          ".caps-window-views > .caps-button": { "maxWidth": "100%" },
+          "@media (pointer: coarse)": {
+            ".caps-window-header[data-caps-bar] :is(.caps-button, [role=\"tab\"])": {
+              "--size": "44px",
+              "minWidth": "44px",
+              "height": "44px",
+              "minHeight": "44px",
+              "maxHeight": "44px"
+            }
+          }
         },
         "@media (prefers-reduced-motion: reduce)": {
           ".caps-button-filled:not(:disabled):not([aria-disabled=\"true\"])": {

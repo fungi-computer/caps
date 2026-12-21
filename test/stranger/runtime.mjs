@@ -3,6 +3,7 @@ import { URL } from "node:url";
 
 const publicModules = [
   "form",
+  "form-command",
   "blocks/async-state",
   "blocks/command-menu",
   "blocks/composer",

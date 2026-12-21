@@ -12,6 +12,28 @@ import {
 afterEach(cleanup);
 
 describe("Window", () => {
+  it("renders Collections as an accessible icon command and relays its activation", () => {
+    const onAction = vi.fn();
+    const view = render(
+      <WindowHeader
+        title="Prints"
+        primary={[{ id: "collections", label: "Collections", icon: "folder" }]}
+        onAction={onAction}
+      />,
+    );
+    const button = requireValue(
+      view.container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Collections"]',
+      ),
+      "Collections command",
+    );
+    expect(button.querySelector("svg")).not.toBeNull();
+    act(() => {
+      button.click();
+    });
+    expect(onAction).toHaveBeenCalledWith("collections");
+  });
+
   it("opens a bead's maintained tooltip from keyboard focus without inventing an action", () => {
     vi.useFakeTimers();
     try {

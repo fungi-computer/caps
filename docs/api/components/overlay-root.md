@@ -62,8 +62,8 @@ function OverlayPopoverScope(
   | string
   | number
   | boolean
-  | Element
   | Iterable<ReactNode, any, any>
+  | Element
   | null
   | undefined;
 ```
@@ -83,8 +83,8 @@ document body and need no scope.
 
 #### Returns
 
-\| `string` \| `number` \| `boolean` \| `Element` \| `Iterable`\<`ReactNode`,
-`any`, `any`\> \| `null` \| `undefined`
+\| `string` \| `number` \| `boolean` \| `Iterable`\<`ReactNode`, `any`, `any`\>
+\| `Element` \| `null` \| `undefined`
 
 ---
 
