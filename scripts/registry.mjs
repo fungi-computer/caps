@@ -63,6 +63,7 @@ const capsCssScopes = new Map([
   ["listbox", ["caps-glide"]],
   ["command-menu", ["caps-glide"]],
   ["window", ["caps-window"]],
+  ["dialog", ["caps-dialog"]],
   ["status", ["caps-status"]],
   ["checkbox", ["caps-checkbox"]],
   ["icon-checkbox", ["caps-icon-choice"]],

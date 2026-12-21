@@ -70,6 +70,7 @@
 }
 
 @layer utilities {
+  @import "./styles/dialog-sheet.css";
   @import "./styles/manga-panel.css";
   @import "./styles/loader.css";
   @import "./styles/alert/frame.css";

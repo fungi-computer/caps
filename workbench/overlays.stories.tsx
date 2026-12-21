@@ -1,5 +1,6 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { useMemo, useRef, useState } from "react";
+import { MaosaicoRank } from "@fungi.computer/maosaico";
 
 import { Button } from "@fungi.computer/caps/components/button";
 import {
@@ -89,6 +90,41 @@ export const FillDialog: Story = () => (
     </DialogContent>
   </Dialog>
 );
+
+/** A nonmodal inspector stays inside its App and leaves the canvas usable. */
+export const InspectorSheet: Story = () => {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  return (
+    <div
+      ref={setContainer}
+      className="relative h-96 w-full max-w-lg bg-base-200"
+    >
+      <Dialog modal={false}>
+        <DialogTrigger render={<Button size="sm" />}>Edit step</DialogTrigger>
+        <DialogContent
+          container={container}
+          size="sheet"
+          render={<MaosaicoRank layer="dialog" />}
+        >
+          <div className="flex items-center justify-between p-sm">
+            <DialogTitle>Step</DialogTitle>
+            <DialogClose render={<Button size="xs" variant="ghost" />}>
+              Close
+            </DialogClose>
+          </div>
+          <div className="grid gap-sm p-sm">
+            <DialogDescription>
+              Change the message while keeping the canvas visible.
+            </DialogDescription>
+            <Field label="Text">
+              <Input defaultValue="Garden plan ready for review" />
+            </Field>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
 
 /** A default dialog on a phone keeps a 16px gutter (safe-area aware) on each side. */
 export const PhoneGutterDialog: Story = () => (

@@ -25,7 +25,7 @@ import {
 afterEach(cleanup);
 
 it.each(
-  ([undefined, "default", "fill"] as const).flatMap((size) =>
+  ([undefined, "default", "fill", "sheet"] as const).flatMap((size) =>
     [false, true].map((composed) => ({
       size,
       composed,
@@ -69,8 +69,12 @@ it.each(
   } else {
     expect(popup.classList.contains("caps-dialog-popup-default")).toBe(true);
     expect(popup.classList.contains("inset-0")).toBe(false);
-    expect(popup.classList.contains("-translate-x-1/2")).toBe(composed);
-    expect(popup.classList.contains("-translate-y-1/2")).toBe(composed);
+    expect(popup.classList.contains("-translate-x-1/2")).toBe(
+      composed && size !== "sheet",
+    );
+    expect(popup.classList.contains("-translate-y-1/2")).toBe(
+      composed && size !== "sheet",
+    );
   }
 });
 
@@ -409,7 +413,7 @@ it("preserves event and trigger identity while exposing live flags", () => {
   expect(details.isPropagationAllowed).toBe(true);
 });
 
-it.each(["default", "fill"] as const)(
+it.each(["default", "fill", "sheet"] as const)(
   "local Escape closes size=%s once and restores the trigger focus",
   async (size) => {
     const onOpenChange =
@@ -447,7 +451,7 @@ it.each(["default", "fill"] as const)(
   },
 );
 
-it.each(["default", "fill"] as const)(
+it.each(["default", "fill", "sheet"] as const)(
   "size=%s respects finalFocus=false",
   async (size) => {
     const view = render(

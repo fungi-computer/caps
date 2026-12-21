@@ -2186,7 +2186,34 @@
           "target": "@ui/overlay-root.tsx"
         }
       ],
-      "css": { "@import \"@fungi.computer/stipe/styles.css\"": {} }
+      "css": {
+        "@import \"@fungi.computer/stipe/styles.css\"": {},
+        "@plugin \"@tailwindcss/typography\"": {},
+        "@layer components": {
+          ".caps-dialog-popup-default": {
+            "width": "min(\n    var(--container-lg),\n    calc(\n      100% - max(1rem, env(safe-area-inset-left)) -\n        max(1rem, env(safe-area-inset-right))\n    )\n  )",
+            "maxWidth": "none",
+            "maxHeight": "calc(\n    100dvh - max(1rem, env(safe-area-inset-top)) -\n      max(1rem, env(safe-area-inset-bottom))\n  )"
+          }
+        },
+        "@layer utilities": {
+          ".caps-dialog-popup[data-size=\"sheet\"]": {
+            "position": "absolute",
+            "insetInline": "0",
+            "insetBlockEnd": "0",
+            "width": "100%",
+            "maxHeight": "min(65%, 32rem)",
+            "padding": "0",
+            "borderEndStartRadius": "0",
+            "borderEndEndRadius": "0"
+          }
+        },
+        "@property --caps-game-host-ink": {
+          "syntax": "\"<color>\"",
+          "inherits": "true",
+          "initialValue": "black"
+        }
+      }
     },
     {
       "name": "mosaic",

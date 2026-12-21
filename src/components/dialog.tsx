@@ -137,8 +137,8 @@ export const DialogBackdrop = forwardRef<
 
 /** Props accepted by DialogPopup. */
 export type DialogPopupProps = BaseDialog.Popup.Props & {
-  /** Fill the portal's positioning context instead of using the default width. */
-  size?: "default" | "fill";
+  /** Fill the portal, or anchor a sheet to the bottom of its positioning context. */
+  size?: "default" | "fill" | "sheet";
 };
 
 /** The styled popup with Base UI composition and caller-controlled focus targets. */

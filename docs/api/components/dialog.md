@@ -72,9 +72,9 @@ Props accepted by DialogPopup.
 
 #### Type Declaration
 
-| Name    | Type                    | Description                                                               |
-| ------- | ----------------------- | ------------------------------------------------------------------------- |
-| `size?` | `"default"` \| `"fill"` | Fill the portal's positioning context instead of using the default width. |
+| Name    | Type                                 | Description                                                                  |
+| ------- | ------------------------------------ | ---------------------------------------------------------------------------- |
+| `size?` | `"default"` \| `"fill"` \| `"sheet"` | Fill the portal, or anchor a sheet to the bottom of its positioning context. |
 
 ---
 
