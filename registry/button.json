@@ -88,6 +88,9 @@
         "strokeLinejoin": "round",
         "strokeDasharray": "1"
       },
+      ".caps-button": {
+        "fontSize": "var(--caps-button-font-size, var(--fontsize, 0.875rem))"
+      },
       ".caps-button:focus-visible": {
         "outline": "2px solid var(--caps-focus-ring)",
         "outlineOffset": "3px"

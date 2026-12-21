@@ -55,6 +55,35 @@ try {
             ?.getAttribute("data-presentation") !== "auto",
       );
       await measureChrome(page, ".caps-window");
+      if (name === "1440") {
+        const sizes = await pane
+          .locator(".caps-window-header")
+          .evaluate((header) => {
+            const font = (node) => globalThis.getComputedStyle(node).fontSize;
+            return {
+              title: font(header.querySelector(".caps-window-name")),
+              views: [...header.querySelectorAll('[role="tab"]')].map(font),
+              commands: [
+                ...header.querySelectorAll(
+                  ".caps-window-commands > .caps-button",
+                ),
+              ].map(font),
+            };
+          });
+        assert.ok(
+          parseFloat(sizes.title) >= 14,
+          "readable Caps small header text",
+        );
+        assert.ok(sizes.views.length > 0);
+        assert.deepEqual(
+          sizes.views,
+          sizes.views.map(() => sizes.title),
+        );
+        assert.deepEqual(
+          sizes.commands,
+          sizes.commands.map(() => sizes.title),
+        );
+      }
       const inset = await pane
         .locator("[data-chrome-content]")
         .evaluate((body) => {

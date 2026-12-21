@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.27.1
+
+### Patch Changes
+
+- Changes since 0.27.0:
+
+  - fix(caps): refresh registry for header typography
+  - fix(caps): let buttons consume the header font token
+  - fix(trellis): give narrow workflow lists more room
+
 ## 0.27.0
 
 ### Minor Changes

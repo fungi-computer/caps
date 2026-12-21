@@ -317,6 +317,8 @@
         "overflow": "auto"
       },
       ".caps-window-header[data-caps-bar]": {
+        "--caps-window-path-size": "var(--text-sm)",
+        "--caps-button-font-size": "var(\n      --caps-window-title-size,\n      var(--caps-window-path-size)\n    )",
         "height": "32px",
         "maxHeight": "32px"
       },
@@ -390,7 +392,7 @@
         "border": "0",
         "borderRadius": "var(--radius-selector)",
         "fontFamily": "var(--caps-label-font, inherit)",
-        "fontSize": "11px",
+        "fontSize": "var(--caps-window-title-size, var(--caps-window-path-size))",
         "fontWeight": 600,
         "lineHeight": 1,
         "whiteSpace": "nowrap",

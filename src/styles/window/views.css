@@ -12,6 +12,11 @@
     min-width: 24px;
   }
   .caps-window-header[data-caps-bar] {
+    --caps-window-path-size: var(--text-sm);
+    --caps-button-font-size: var(
+      --caps-window-title-size,
+      var(--caps-window-path-size)
+    );
     height: 32px;
     max-height: 32px;
   }
@@ -91,7 +96,7 @@
     border: 0;
     border-radius: var(--radius-selector);
     font-family: var(--caps-label-font, inherit);
-    font-size: 11px;
+    font-size: var(--caps-window-title-size, var(--caps-window-path-size));
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
