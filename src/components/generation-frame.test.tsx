@@ -90,3 +90,64 @@ test("a stoppable send key becomes Stop while busy", () => {
   });
   expect(stop).toHaveBeenCalledOnce();
 });
+
+test.each([false, true])(
+  "completion is a short opacity cross-fade with reduced motion=%s",
+  (reduced) => {
+    // jsdom has no WAAPI renderer; the Prints frame proof exercises real Chromium.
+    const descriptor = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "animate",
+    );
+    const calls: { frames: Keyframe[]; options: KeyframeAnimationOptions }[] =
+      [];
+    const animations: EventTarget[] = [];
+    vi.stubGlobal("matchMedia", () => ({
+      matches: reduced,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    Object.defineProperty(HTMLElement.prototype, "animate", {
+      configurable: true,
+      value: (frames: Keyframe[], options: KeyframeAnimationOptions) => {
+        calls.push({ frames, options });
+        const animation = Object.assign(new EventTarget(), {
+          cancel: () => undefined,
+        });
+        animations.push(animation);
+        return animation;
+      },
+    });
+    try {
+      const host = mount(frame("generating"));
+      calls.length = 0;
+      animations.length = 0;
+      act(() => {
+        root?.render(frame("done"));
+      });
+      if (reduced) expect(calls).toHaveLength(0);
+      else {
+        expect(calls).toHaveLength(2);
+        for (const call of calls) {
+          expect(Number(call.options.duration)).toBeLessThanOrEqual(200);
+          expect(
+            call.frames.every(
+              (keyframe) =>
+                keyframe.transform === undefined &&
+                keyframe.filter === undefined,
+            ),
+          ).toBe(true);
+        }
+        act(() => {
+          animations[0]?.dispatchEvent(new Event("finish"));
+        });
+      }
+      expect(host.querySelector('[data-layer="placeholder"]')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+      if (descriptor)
+        Object.defineProperty(HTMLElement.prototype, "animate", descriptor);
+      else Reflect.deleteProperty(HTMLElement.prototype, "animate");
+    }
+  },
+);

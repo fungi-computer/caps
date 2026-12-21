@@ -879,6 +879,8 @@ export function NotesWindow({
 Clicking the launcher reveals available apps to the right and an optional
 primary action above. You own app identity, icons, selected state and callbacks.
 Caps owns disclosure, Anime.js springs, overflow and keyboard focus.
+Available-App buttons keep a fixed hit box while their icon and label content
+springs into place.
 
 ```tsx
 import { AppBar } from "@fungi.computer/caps/blocks/app-bar";

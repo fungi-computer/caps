@@ -2404,6 +2404,16 @@
             "padding": "var(--spacing-sm)",
             "background": "transparent"
           },
+          ".caps-app-bar-content": {
+            "display": "flex",
+            "flexDirection": "inherit",
+            "alignItems": "inherit",
+            "justifyContent": "inherit",
+            "gap": "inherit",
+            "width": "100%",
+            "minWidth": "0",
+            "pointerEvents": "none"
+          },
           ".caps-app-bar-button:hover,.caps-app-bar-button:focus-visible": {
             "background": "color-mix(in oklab, var(--color-base-content) 6%, transparent)"
           },

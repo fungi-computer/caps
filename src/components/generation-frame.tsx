@@ -43,8 +43,8 @@ const defaultLabels = {
 /**
  * One fixed frame for a generation, from queued to done: the frame keeps
  * its size the whole time, so nothing around it moves. The finished media
- * develops inside it (it sharpens out of a soft blur), and a failure dims the
- * frame behind its message. Reduced motion keeps short fades only.
+ * appears through one short cross-fade, and a failure dims the frame behind
+ * its message. Reduced motion updates the contents immediately.
  */
 export const GenerationFrame = forwardRef<HTMLDivElement, GenerationFrameProps>(
   function GenerationFrame(
@@ -86,6 +86,10 @@ export const GenerationFrame = forwardRef<HTMLDivElement, GenerationFrameProps>(
         return;
       }
       const motion = readMotion(element);
+      if (motion.reduced) {
+        setDeveloping(false);
+        return;
+      }
       const easing = motionEasing(motion, motion.ease);
       const animations: Animation[] = [];
       const media = element.querySelector<HTMLElement>(
@@ -98,20 +102,12 @@ export const GenerationFrame = forwardRef<HTMLDivElement, GenerationFrameProps>(
         ':scope > [data-layer="failure"]',
       );
       if (status === "done" && media) {
-        // The picture develops: it sharpens and settles out of a soft blur.
-        const develop = media.animate(
-          motion.reduced
-            ? [{ opacity: 0 }, { opacity: 1 }]
-            : [
-                { opacity: 0, filter: "blur(10px)", transform: "scale(1.03)" },
-                { opacity: 1, filter: "blur(0px)", transform: "none" },
-              ],
-          {
-            duration: motion.reduced ? motion.fast : motion.slow * 2,
-            easing,
-            fill: "backwards",
-          },
-        );
+        // Completion changes pixels inside the reserved frame, never geometry.
+        const develop = media.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: motion.fast,
+          easing,
+          fill: "backwards",
+        });
         develop.addEventListener("finish", () => {
           setDeveloping(false);
         });
@@ -119,7 +115,7 @@ export const GenerationFrame = forwardRef<HTMLDivElement, GenerationFrameProps>(
         if (placeholder)
           animations.push(
             placeholder.animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: motion.reduced ? motion.fast : motion.slow,
+              duration: motion.fast,
               easing,
               fill: "forwards",
             }),
@@ -127,21 +123,15 @@ export const GenerationFrame = forwardRef<HTMLDivElement, GenerationFrameProps>(
       }
       if (status === "failed" && note)
         animations.push(
-          note.animate(
-            [
-              {
-                opacity: 0,
-                transform: `translateY(${String(motion.distance)}px)`,
-              },
-              { opacity: 1, transform: "none" },
-            ],
-            { duration: motion.normal, easing },
-          ),
+          note.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: motion.fast,
+            easing,
+          }),
         );
       if (before === "failed" && placeholder)
         animations.push(
           placeholder.animate([{ opacity: 0.4 }, { opacity: 1 }], {
-            duration: motion.normal,
+            duration: motion.fast,
             easing,
           }),
         );

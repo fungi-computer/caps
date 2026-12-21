@@ -77,6 +77,45 @@ try {
       );
       await page.close();
     }
+  // Entrances may decorate an App, but its clickable box must already be still.
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.goto(`${origin}/?story=layouts--viewport-edge&mode=preview`);
+    await page.getByRole("button", { name: "Edge Apps", exact: true }).click();
+    const item = page.getByRole("button", { name: "Library", exact: true });
+    await item.waitFor({ state: "visible" });
+    const boxes = await item.evaluate(
+      (node) =>
+        new Promise((resolve) => {
+          const samples = [];
+          const sample = () => {
+            const box = node.getBoundingClientRect();
+            samples.push({
+              x: box.x,
+              y: box.y,
+              width: box.width,
+              height: box.height,
+            });
+            if (samples.length === 12) resolve(samples);
+            else globalThis.requestAnimationFrame(sample);
+          };
+          sample();
+        }),
+    );
+    const first = boxes[0];
+    for (const box of boxes)
+      for (const coordinate of ["x", "y", "width", "height"])
+        assert.ok(
+          Math.abs(box[coordinate] - first[coordinate]) <= 0.5,
+          `${width}px Library hit box moved during entrance: ${coordinate} ${first[coordinate]} -> ${box[coordinate]}`,
+        );
+    await item.click({ timeout: 1500 });
+    assert.equal(
+      await page.getByLabel("Dial edge result").textContent(),
+      "Library selected",
+    );
+    await page.close();
+  }
   for (const width of [1440, 390]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },

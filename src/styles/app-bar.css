@@ -140,6 +140,16 @@
   padding: var(--spacing-sm);
   background: transparent;
 }
+.caps-app-bar-content {
+  display: flex;
+  flex-direction: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
 .caps-app-bar-button:hover,
 .caps-app-bar-button:focus-visible {
   background: color-mix(in oklab, var(--color-base-content) 6%, transparent);

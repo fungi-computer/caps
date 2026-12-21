@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.25.2
+
+### Patch Changes
+
+- Changes since 0.25.1:
+
+  - fix(caps): keep app launch targets still during entrance
+  - fix(prints): keep navigation in a steady destination layout
+
 ## 0.25.1
 
 ### Patch Changes

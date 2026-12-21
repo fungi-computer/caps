@@ -140,12 +140,14 @@ function AppBarItemView({
           lift(false);
         }}
       >
-        <span ref={icon} className="caps-app-bar-icon" aria-hidden="true">
-          {item.icon ?? <PanelsTopLeft />}
+        <span className="caps-app-bar-content">
+          <span ref={icon} className="caps-app-bar-icon" aria-hidden="true">
+            {item.icon ?? <PanelsTopLeft />}
+          </span>
+          {available ? (
+            <span className="caps-app-bar-item-label">{item.label}</span>
+          ) : null}
         </span>
-        {available ? (
-          <span className="caps-app-bar-item-label">{item.label}</span>
-        ) : null}
       </button>
       {item.onClose ? (
         <button
@@ -289,11 +291,14 @@ export function AppBar({
     const motions: JSAnimation[] = [];
     if (immediate)
       motions.push(
-        animate(availableRef.current.querySelectorAll(".caps-app-bar-item"), {
-          y: 0,
-          scale: 1,
-          duration: 0,
-        }),
+        animate(
+          availableRef.current.querySelectorAll(".caps-app-bar-content"),
+          {
+            y: 0,
+            scale: 1,
+            duration: 0,
+          },
+        ),
       );
     if (reduced)
       motions.push(
@@ -311,12 +316,16 @@ export function AppBar({
     );
     if (expanded && !immediate)
       motions.push(
-        animate(availableRef.current.querySelectorAll(".caps-app-bar-item"), {
-          y: [8, 0],
-          scale: [0.9, 1],
-          delay: stagger(feel.stagger * (28 / motionDefaults.stagger)),
-          ...themedSpring(feel, { bounce: 0.35, duration: 360 }),
-        }),
+        // Decorate the contents without moving the button people are aiming at.
+        animate(
+          availableRef.current.querySelectorAll(".caps-app-bar-content"),
+          {
+            y: [8, 0],
+            scale: [0.9, 1],
+            delay: stagger(feel.stagger * (28 / motionDefaults.stagger)),
+            ...themedSpring(feel, { bounce: 0.35, duration: 360 }),
+          },
+        ),
       );
 
     return () => {

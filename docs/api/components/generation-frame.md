@@ -54,6 +54,6 @@ const GenerationFrame: ForwardRefExoticComponent<
 ```
 
 One fixed frame for a generation, from queued to done: the frame keeps its size
-the whole time, so nothing around it moves. The finished media develops inside
-it (it sharpens out of a soft blur), and a failure dims the frame behind its
-message. Reduced motion keeps short fades only.
+the whole time, so nothing around it moves. The finished media appears through
+one short cross-fade, and a failure dims the frame behind its message. Reduced
+motion updates the contents immediately.
