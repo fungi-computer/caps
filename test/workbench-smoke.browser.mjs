@@ -23,6 +23,10 @@ import {
 const refused = (status, text) =>
   `Failed to load resource: the server responded with a status of ${String(status)} (${text})`;
 const unavailable = [refused(503, "Service Unavailable")];
+/** Host page stories frame the real server document without `allow-scripts`, to
+ * keep its server-rendered state; Chromium logs the page script it blocked. */
+const blockedHostScript =
+  /^Blocked script execution in 'http:\/\/127\.0\.0\.1:\d+\/oyster-host-pages\/[a-z-]+\.html' because the document's frame is sandboxed and the 'allow-scripts' permission is not set\.$/u;
 const storyTimeoutMs = 20_000;
 const parallelPages = 6;
 
@@ -86,8 +90,9 @@ async function visitStory(context, baseUrl, storyId) {
       "grove--conversation-unavailable": [
         "Chat Session opening failed Error: This conversation is temporarily unavailable. Try again when your Agent reconnects.",
       ],
+      // The diagnostic names a fresh reference and a built asset each run.
       "grove--inbox-retry": [
-        '{"source":"agar","operation":"inbox.refresh","failureKind":"Error"} {}',
+        /^\{"source":"agar","operation":"inbox\.refresh","reason":"internal","ref":"[0-9a-f-]{36}","failureKind":"Error","code":"HOST_FAILURE","cause":\{"kind":"error","name":"AppError",/u,
       ],
       "grove--missing-session": [
         "Chat Session opening failed Error: Session baseline unavailable",
@@ -102,7 +107,8 @@ async function visitStory(context, baseUrl, storyId) {
       ],
       // Shed logs a redacted cause and names it in a toast (1b1cfc85f9).
       "shed--terminal-failed": ["Shed operation failed {}"],
-    }[storyId] ?? [];
+    }[storyId] ??
+    (storyId.startsWith("oyster--host-pages--") ? [blockedHostScript] : []);
   let rejectOnError;
   const errored = new Promise((_, reject) => {
     rejectOnError = reject;
@@ -120,7 +126,12 @@ async function visitStory(context, baseUrl, storyId) {
       reportedDesktopRefusal();
       if (desktopReports > 1)
         record("Desktop refusal was reported more than once");
-    } else if (!allowedFailures.includes(text)) record(`console: ${text}`);
+    } else if (
+      !allowedFailures.some((allowed) =>
+        allowed instanceof RegExp ? allowed.test(text) : allowed === text,
+      )
+    )
+      record(`console: ${text}`);
   });
   let timer;
   const timeout = new Promise((_, reject) => {
