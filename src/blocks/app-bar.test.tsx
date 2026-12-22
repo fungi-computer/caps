@@ -2,6 +2,7 @@ import { act } from "react";
 import { engine } from "animejs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireKey, render, requireValue } from "../test-utils/index.js";
+import { unmountWithToasts } from "../test-utils/toast-teardown.js";
 import { AppBar } from "./app-bar.js";
 import { OverlayRoot } from "../components/overlay-root.js";
 import { Toaster, toast } from "../components/toaster.js";
@@ -11,7 +12,7 @@ import {
   TooltipTrigger,
 } from "../components/tooltip.js";
 
-afterEach(cleanup);
+afterEach(() => unmountWithToasts(cleanup));
 
 const button = (container: HTMLElement, label: string) =>
   requireValue(

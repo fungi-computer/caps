@@ -2,6 +2,7 @@
 import { act, useState } from "react";
 import { afterEach, expect, it } from "vitest";
 import { cleanup, render, requireValue } from "../test-utils/index.js";
+import { unmountWithToasts } from "../test-utils/toast-teardown.js";
 import { OverlayRoot, type OverlayContainers } from "./overlay-root.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
@@ -14,9 +15,8 @@ import { Combobox, ComboboxTrigger } from "./combobox.js";
 import { Toaster, toast } from "./toaster.js";
 
 const roots: HTMLElement[] = [];
-afterEach(() => {
-  toast.dismiss();
-  cleanup();
+afterEach(async () => {
+  await unmountWithToasts(cleanup);
   for (const root of roots.splice(0)) root.remove();
 });
 

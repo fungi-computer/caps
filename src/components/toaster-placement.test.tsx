@@ -2,13 +2,13 @@
 import { act } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render } from "../test-utils/index.js";
+import { unmountWithToasts } from "../test-utils/toast-teardown.js";
 import { OverlayRoot } from "./overlay-root.js";
 import { Toaster, toast as toastApi } from "./toaster.js";
 
 const hosts: HTMLElement[] = [];
-afterEach(() => {
-  toastApi.dismiss();
-  cleanup();
+afterEach(async () => {
+  await unmountWithToasts(cleanup);
   for (const host of hosts.splice(0)) host.remove();
   // jsdom has no matchMedia; each test installs its own.
   Reflect.deleteProperty(window, "matchMedia");

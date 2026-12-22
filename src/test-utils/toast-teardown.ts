@@ -1,0 +1,59 @@
+import { toast } from "sonner";
+import { expect, vi } from "vitest";
+import { act } from "react";
+
+const timerStepMs = 50;
+
+/**
+ * Dismiss every toast and wait for Sonner to finish removing it. Sonner
+ * removes a closed toast on a delayed callback that survives unmount and
+ * throws "window is not defined" once jsdom is torn down. Call this while
+ * the Toaster is still mounted.
+ */
+async function clearToasts() {
+  const dismiss = async () => {
+    // A read can report its failure while an earlier toast is disappearing.
+    // Flush each dismissal into React and include notices delivered meanwhile.
+    await act(async () => {
+      // Sonner's close button already queued removal. Dismissing it again
+      // queues another removal after the first has removed its DOM node.
+      if (!document.querySelector('[data-sonner-toast][data-removed="true"]'))
+        toast.dismiss();
+      if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(timerStepMs);
+    });
+  };
+  if (vi.isFakeTimers()) {
+    // Spend the usual one-second cleanup budget in virtual time. vi.waitFor's
+    // own deadline uses real timers, so it would still race a loaded runner.
+    for (let elapsed = 0; elapsed < 1000; elapsed += timerStepMs) {
+      await dismiss();
+      if (!document.querySelector("[data-sonner-toast]")) return;
+    }
+    expect(document.querySelectorAll("[data-sonner-toast]")).toHaveLength(0);
+    return;
+  }
+  await vi.waitFor(async () => {
+    await dismiss();
+    expect(document.querySelectorAll("[data-sonner-toast]")).toHaveLength(0);
+  });
+}
+
+/** Drain the real renderer before unmount, then finish dismissals queued by effect cleanup. */
+export async function unmountWithToasts(unmount: () => void) {
+  try {
+    await clearToasts();
+  } finally {
+    act(unmount);
+    await act(async () => {
+      // Partial mocks can leave native RAF attached to an earlier fake clock.
+      // Drive the owned timer queue directly; real clocks await a real frame.
+      if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(timerStepMs);
+      else
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => {
+            resolve();
+          }),
+        );
+    });
+  }
+}
