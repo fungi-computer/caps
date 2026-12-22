@@ -224,6 +224,33 @@ try {
       descending.get(width),
       `path + views at ${width}px does not depend on resize direction`,
     );
+  // The host can put a narrow App window on a wide desktop.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await pane.evaluate((element) => {
+    element.style.width = "390px";
+  });
+  await page.waitForFunction(() =>
+    [
+      ...globalThis.document.querySelectorAll(
+        '.caps-window-crumb-item:not([data-caps-crumb-position="current"])',
+      ),
+    ].every((element) => element.getBoundingClientRect().width === 0),
+  );
+  const currentLabel = pane.locator(
+    '.caps-window-crumb-item[data-caps-crumb-position="current"] .caps-window-crumb-label',
+  );
+  assert.ok(
+    await currentLabel.isVisible(),
+    "the current object stays visible in a desktop split",
+  );
+  assert.ok(
+    (await currentLabel.innerText()).length > 1,
+    "the trail does not collapse to one initial",
+  );
+  await measureChrome(page, ".caps-window");
+  await pane.evaluate((element) => {
+    element.style.width = "";
+  });
   const touch = await browser.newContext({ hasTouch: true, isMobile: true });
   try {
     const finger = await touch.newPage();

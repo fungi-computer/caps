@@ -49,6 +49,23 @@
   .caps-window-header:has(> .caps-window-views) .caps-window-name {
     flex-shrink: 1;
   }
+  /* Path elision follows the actual window width, including desktop splits. */
+  .caps-window-header:has(> .caps-window-views) {
+    container: caps-window-chrome / inline-size;
+  }
+  @container caps-window-chrome (max-width: 40rem) {
+    .caps-window-crumbs:has(~ .caps-window-views)
+      .caps-window-crumb-item:not([data-caps-crumb-position="current"]) {
+      display: none;
+    }
+    .caps-window-crumbs:has(~ .caps-window-views)
+      .caps-window-crumb-item[data-caps-crumb-position="current"] {
+      max-width: 100%;
+    }
+    .caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb-separator {
+      display: none;
+    }
+  }
   .caps-window-secondary {
     display: flex;
     align-items: center;

@@ -348,6 +348,20 @@
       ".caps-window-header:has(> .caps-window-views) .caps-window-name": {
         "flexShrink": 1
       },
+      ".caps-window-header:has(> .caps-window-views)": {
+        "container": "caps-window-chrome / inline-size"
+      },
+      "@container caps-window-chrome (max-width: 40rem)": {
+        ".caps-window-crumbs:has(~ .caps-window-views)\n      .caps-window-crumb-item:not([data-caps-crumb-position=\"current\"])": {
+          "display": "none"
+        },
+        ".caps-window-crumbs:has(~ .caps-window-views)\n      .caps-window-crumb-item[data-caps-crumb-position=\"current\"]": {
+          "maxWidth": "100%"
+        },
+        ".caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb-separator": {
+          "display": "none"
+        }
+      },
       ".caps-window-secondary": {
         "display": "flex",
         "alignItems": "center",

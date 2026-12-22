@@ -1,5 +1,13 @@
 # @fungi.computer/caps
 
+## 0.27.2
+
+### Patch Changes
+
+- Changes since 0.27.1:
+
+  - fix(bonsai): align sections and clarify first-run actions
+
 ## 0.27.1
 
 ### Patch Changes
