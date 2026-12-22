@@ -84,6 +84,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top left;
+  transform-origin: top left;
   transition: transform var(--stipe-motion-normal) var(--stipe-motion-spring);
 }
 .caps-store-card[data-variant="cartridge"] .caps-store-cover {
@@ -150,4 +152,27 @@
   height: auto;
   min-height: 2rem;
   text-align: center;
+}
+
+.caps-store-card[data-density="compact"] .caps-store-footer {
+  height: 2rem;
+  padding-block: 0;
+  border-top: 0;
+  box-shadow: inset 0 1px 0 var(--color-base-300);
+  font-size: var(--text-xs);
+}
+.caps-store-card[data-density="compact"] .caps-store-meta {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  font-size: var(--text-xs);
+}
+.caps-store-card[data-density="compact"] .caps-store-meta > * {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.caps-store-card[data-density="compact"] .caps-store-action :focus-visible {
+  outline-offset: -2px;
 }

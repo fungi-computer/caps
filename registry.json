@@ -1359,9 +1359,6 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
-            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
-              "--caps-touch-target": "32px"
-            },
             ".caps-button:not(.caps-icon-button)": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -1572,9 +1569,6 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
-            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
-              "--caps-touch-target": "32px"
-            },
             ".caps-input": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -3189,9 +3183,6 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
-            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
-              "--caps-touch-target": "32px"
-            },
             ".caps-input,.caps-select": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -5988,9 +5979,6 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
-            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
-              "--caps-touch-target": "32px"
-            },
             ".caps-select": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -8771,6 +8759,8 @@
             "width": "100%",
             "height": "100%",
             "objectFit": "cover",
+            "objectPosition": "top left",
+            "transformOrigin": "top left",
             "transition": "transform var(--stipe-motion-normal) var(--stipe-motion-spring)"
           },
           ".caps-store-card[data-variant=\"cartridge\"] .caps-store-cover": {
@@ -8832,6 +8822,27 @@
             "height": "auto",
             "minHeight": "2rem",
             "textAlign": "center"
+          },
+          ".caps-store-card[data-density=\"compact\"] .caps-store-footer": {
+            "height": "2rem",
+            "paddingBlock": "0",
+            "borderTop": "0",
+            "boxShadow": "inset 0 1px 0 var(--color-base-300)",
+            "fontSize": "var(--text-xs)"
+          },
+          ".caps-store-card[data-density=\"compact\"] .caps-store-meta": {
+            "flexWrap": "nowrap",
+            "overflow": "hidden",
+            "fontSize": "var(--text-xs)"
+          },
+          ".caps-store-card[data-density=\"compact\"] .caps-store-meta > *": {
+            "overflow": "hidden",
+            "minWidth": "0",
+            "textOverflow": "ellipsis",
+            "whiteSpace": "nowrap"
+          },
+          ".caps-store-card[data-density=\"compact\"] .caps-store-action :focus-visible": {
+            "outlineOffset": "-2px"
           },
           "@media (prefers-reduced-motion: reduce)": {
             ".caps-store-card:is(:hover, :has(:focus-visible)) .caps-store-cover img": {

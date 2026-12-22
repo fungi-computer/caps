@@ -169,7 +169,7 @@ export const WindowComposition: Story = () => {
             Window details
           </DialogTrigger>
           <DialogContent
-            className="absolute inset-x-lg top-2xl translate-x-0 translate-y-0 mt-lg w-auto max-w-none space-y-lg"
+            className="absolute inset-x-lg top-2xl translate-x-0 translate-y-0 mt-lg w-auto max-w-none"
             container={windowElement}
             initialFocus={fieldRef}
             finalFocus={returnRef}
@@ -289,7 +289,7 @@ export const ShellLayers: Story = () => {
           <DialogTrigger render={<Button variant="outline" size="sm" />}>
             Move Agent
           </DialogTrigger>
-          <DialogContent className="space-y-lg">
+          <DialogContent>
             <DialogHeader>
               <DialogTitle>Move Agent</DialogTitle>
               <DialogDescription>

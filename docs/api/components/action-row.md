@@ -20,15 +20,15 @@ A full-width, structured action for a data list.
 
 #### Type Declaration
 
-| Name           | Type                       | Description                                                               |
-| -------------- | -------------------------- | ------------------------------------------------------------------------- |
-| `icon?`        | `ReactNode`                | -                                                                         |
-| `label`        | `ReactNode`                | -                                                                         |
-| `description?` | `ReactNode`                | -                                                                         |
-| `trailing?`    | `ReactNode`                | -                                                                         |
-| `density?`     | `"regular"` \| `"compact"` | -                                                                         |
-| `iconSize?`    | `"default"` \| `"lg"`      | `lg` gives a character-sized mark (a sprite head) more room than an icon. |
-| `appearance?`  | `"plain"` \| `"card"`      | `card` molds the row into its own raised plastic card.                    |
+| Name           | Type                       | Description                                                                                                    |
+| -------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `icon?`        | `ReactNode`                | -                                                                                                              |
+| `label`        | `ReactNode`                | -                                                                                                              |
+| `description?` | `ReactNode`                | -                                                                                                              |
+| `trailing?`    | `ReactNode`                | -                                                                                                              |
+| `density?`     | `"regular"` \| `"compact"` | `compact` is one 32px line: the description sits muted at the right. A compact `card` keeps two lines in 48px. |
+| `iconSize?`    | `"default"` \| `"lg"`      | `lg` gives a character-sized mark (a sprite head) more room than an icon.                                      |
+| `appearance?`  | `"plain"` \| `"card"`      | `card` molds the row into its own raised plastic card.                                                         |
 
 ## Functions
 

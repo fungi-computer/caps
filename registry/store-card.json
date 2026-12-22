@@ -16,7 +16,7 @@
       "path": "../src/components/store-card.tsx",
       "type": "registry:ui",
       "target": "@ui/store-card.tsx",
-      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\nimport { Badge } from \"./badge.js\";\nimport { Card } from \"./card.js\";\nimport { PriceTag, type PriceTagProps } from \"./price-tag.js\";\nimport { cn } from \"@/lib/cn\";\n\n/** A shelf entry with independent opening and acquisition controls. */\nexport type StoreCardProps = Omit<HTMLAttributes<HTMLDivElement>, \"title\"> &\n  Readonly<{\n    title: string;\n    tagline: string;\n    variant?: \"listing\" | \"cartridge\" | \"server\";\n    /** Split wide feature cards into cover and copy columns. */\n    layout?: \"stack\" | \"split\";\n    cover?: ReactNode;\n    icon?: ReactNode;\n    seller?: ReactNode;\n    price?: PriceTagProps[\"price\"];\n    badges?: readonly string[];\n    action?: ReactNode;\n    href?: string;\n    /** Open the listing independently of its footer action. */\n    onSelect?: () => void;\n  }>;\n\n/** Caps owns the cover, copy, metadata and independent interaction states. */\nexport function StoreCard({\n  title,\n  tagline,\n  variant = \"listing\",\n  layout = \"stack\",\n  cover,\n  icon,\n  seller,\n  price,\n  badges = [],\n  action,\n  href,\n  onSelect,\n  className,\n  ...props\n}: StoreCardProps) {\n  const content = (\n    <>\n      {cover ? <span className=\"caps-store-cover\">{cover}</span> : null}\n      <span className=\"caps-store-heading\">\n        {icon ? <span className=\"caps-store-icon\">{icon}</span> : null}\n        <span className=\"caps-store-copy\">\n          <strong className=\"caps-store-title\">{title}</strong>\n          <span className=\"caps-store-tagline\">{tagline}</span>\n        </span>\n      </span>\n    </>\n  );\n  return (\n    <Card\n      {...props}\n      role=\"article\"\n      aria-label={title}\n      variant=\"interactive\"\n      className={cn(\"caps-store-card\", className)}\n      data-variant={variant}\n      data-layout={layout}\n    >\n      <div className=\"caps-store-body\">\n        {href ? (\n          <a className=\"caps-store-open\" href={href}>\n            {content}\n          </a>\n        ) : onSelect ? (\n          <button className=\"caps-store-open\" type=\"button\" onClick={onSelect}>\n            {content}\n          </button>\n        ) : (\n          <div className=\"caps-store-open\">{content}</div>\n        )}\n        <footer className=\"caps-store-footer\">\n          <div className=\"caps-store-meta\">\n            {seller}\n            {badges.map((badge) => (\n              <Badge key={badge} tone=\"secondary\" variant=\"quiet\" size=\"sm\">\n                {badge.replaceAll(\"-\", \" \")}\n              </Badge>\n            ))}\n            {price ? <PriceTag price={price} /> : null}\n          </div>\n          {action ? <div className=\"caps-store-action\">{action}</div> : null}\n        </footer>\n      </div>\n    </Card>\n  );\n}\n"
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\nimport { Badge } from \"./badge.js\";\nimport { Card } from \"./card.js\";\nimport { PriceTag, type PriceTagProps } from \"./price-tag.js\";\nimport { cn } from \"@/lib/cn\";\n\n/** A shelf entry with independent opening and acquisition controls. */\nexport type StoreCardProps = Omit<HTMLAttributes<HTMLDivElement>, \"title\"> &\n  Readonly<{\n    title: string;\n    tagline: string;\n    variant?: \"listing\" | \"cartridge\" | \"server\";\n    /** Split wide feature cards into cover and copy columns. */\n    layout?: \"stack\" | \"split\";\n    /** Keep short marketplace metadata and its action on one 32px footer line. */\n    density?: \"regular\" | \"compact\";\n    cover?: ReactNode;\n    icon?: ReactNode;\n    seller?: ReactNode;\n    price?: PriceTagProps[\"price\"];\n    badges?: readonly string[];\n    action?: ReactNode;\n    href?: string;\n    /** Open the listing independently of its footer action. */\n    onSelect?: () => void;\n  }>;\n\n/** Caps owns the cover, copy, metadata and independent interaction states. */\nexport function StoreCard({\n  title,\n  tagline,\n  variant = \"listing\",\n  layout = \"stack\",\n  density = \"regular\",\n  cover,\n  icon,\n  seller,\n  price,\n  badges = [],\n  action,\n  href,\n  onSelect,\n  className,\n  ...props\n}: StoreCardProps) {\n  const content = (\n    <>\n      {cover ? <span className=\"caps-store-cover\">{cover}</span> : null}\n      <span className=\"caps-store-heading\">\n        {icon ? <span className=\"caps-store-icon\">{icon}</span> : null}\n        <span className=\"caps-store-copy\">\n          <strong className=\"caps-store-title\">{title}</strong>\n          <span className=\"caps-store-tagline\">{tagline}</span>\n        </span>\n      </span>\n    </>\n  );\n  return (\n    <Card\n      {...props}\n      role=\"article\"\n      aria-label={title}\n      variant=\"interactive\"\n      className={cn(\"caps-store-card\", className)}\n      data-variant={variant}\n      data-layout={layout}\n      data-density={density}\n    >\n      <div className=\"caps-store-body\">\n        {href ? (\n          <a className=\"caps-store-open\" href={href}>\n            {content}\n          </a>\n        ) : onSelect ? (\n          <button className=\"caps-store-open\" type=\"button\" onClick={onSelect}>\n            {content}\n          </button>\n        ) : (\n          <div className=\"caps-store-open\">{content}</div>\n        )}\n        <footer className=\"caps-store-footer\">\n          <div className=\"caps-store-meta\">\n            {seller}\n            {badges.map((badge) => (\n              <Badge key={badge} tone=\"secondary\" variant=\"quiet\" size=\"sm\">\n                {badge.replaceAll(\"-\", \" \")}\n              </Badge>\n            ))}\n            {price ? <PriceTag price={price} /> : null}\n          </div>\n          {action ? <div className=\"caps-store-action\">{action}</div> : null}\n        </footer>\n      </div>\n    </Card>\n  );\n}\n"
     },
     {
       "path": "../src/lib/cn.ts",
@@ -119,6 +119,8 @@
         "width": "100%",
         "height": "100%",
         "objectFit": "cover",
+        "objectPosition": "top left",
+        "transformOrigin": "top left",
         "transition": "transform var(--stipe-motion-normal) var(--stipe-motion-spring)"
       },
       ".caps-store-card[data-variant=\"cartridge\"] .caps-store-cover": {
@@ -180,6 +182,27 @@
         "height": "auto",
         "minHeight": "2rem",
         "textAlign": "center"
+      },
+      ".caps-store-card[data-density=\"compact\"] .caps-store-footer": {
+        "height": "2rem",
+        "paddingBlock": "0",
+        "borderTop": "0",
+        "boxShadow": "inset 0 1px 0 var(--color-base-300)",
+        "fontSize": "var(--text-xs)"
+      },
+      ".caps-store-card[data-density=\"compact\"] .caps-store-meta": {
+        "flexWrap": "nowrap",
+        "overflow": "hidden",
+        "fontSize": "var(--text-xs)"
+      },
+      ".caps-store-card[data-density=\"compact\"] .caps-store-meta > *": {
+        "overflow": "hidden",
+        "minWidth": "0",
+        "textOverflow": "ellipsis",
+        "whiteSpace": "nowrap"
+      },
+      ".caps-store-card[data-density=\"compact\"] .caps-store-action :focus-visible": {
+        "outlineOffset": "-2px"
       },
       "@media (prefers-reduced-motion: reduce)": {
         ".caps-store-card:is(:hover, :has(:focus-visible)) .caps-store-cover img": {

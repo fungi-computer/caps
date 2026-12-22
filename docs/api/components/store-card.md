@@ -19,6 +19,7 @@ type StoreCardProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> &
     tagline: string;
     variant?: "listing" | "cartridge" | "server";
     layout?: "stack" | "split";
+    density?: "regular" | "compact";
     cover?: ReactNode;
     icon?: ReactNode;
     seller?: ReactNode;

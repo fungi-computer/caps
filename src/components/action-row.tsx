@@ -8,6 +8,8 @@ export type ActionRowProps = Omit<ButtonProps, "children"> & {
   label: ReactNode;
   description?: ReactNode;
   trailing?: ReactNode;
+  /** `compact` is one 32px line: the description sits muted at the right. A
+   * compact `card` keeps two lines in 48px. */
   density?: "regular" | "compact";
   /** `lg` gives a character-sized mark (a sprite head) more room than an icon. */
   iconSize?: "default" | "lg";
@@ -34,7 +36,7 @@ export function ActionRow({
         "caps-action-row",
         appearance === "card" && "caps-action-row-card",
         density === "compact"
-          ? "h-auto min-h-10 w-full justify-start gap-xs px-xs py-2xs text-left"
+          ? "caps-action-row-compact h-auto w-full justify-start gap-xs px-xs text-left"
           : "h-auto min-h-14 w-full justify-start gap-sm px-sm py-xs text-left",
         buttonProps.className,
       )}

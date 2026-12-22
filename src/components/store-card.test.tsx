@@ -84,3 +84,25 @@ it("uses a native link for a cartridge and renders its cover and seller slots", 
   expect(host.querySelector("img")?.alt).toBe("A mossy clearing");
   expect(host.querySelector("footer a")?.getAttribute("href")).toBe("/source");
 });
+
+it("offers one compact metadata footer without changing regular game cards", () => {
+  const compact = document.createElement("div");
+  compact.innerHTML = renderToStaticMarkup(
+    <StoreCard
+      density="compact"
+      title="Shed"
+      tagline="Your Computers"
+      seller="Fungi"
+      action={<button>Open</button>}
+    />,
+  );
+  expect(
+    compact.querySelector(".caps-store-card")?.getAttribute("data-density"),
+  ).toBe("compact");
+  expect(compact.querySelectorAll("footer")).toHaveLength(1);
+  expect(compact.querySelector("footer")?.textContent).toBe("FungiOpen");
+  const regular = renderToStaticMarkup(
+    <StoreCard title="A world" tagline="Explore" variant="cartridge" />,
+  );
+  expect(regular).toContain('data-density="regular"');
+});

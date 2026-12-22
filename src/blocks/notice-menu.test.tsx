@@ -105,7 +105,17 @@ describe("NoticeMenu", () => {
       shown.bell.click();
     });
     expect(shown.container.textContent).toContain("Inkcap");
+    // The closed row says why on its own line; opening it says it once, in full.
     const cause = "Your Computer is offline.";
+    expect(
+      shown.container.querySelector(".caps-notice-row-cause")?.textContent,
+    ).toBe(cause);
+    act(() => {
+      shown.container
+        .querySelector<HTMLButtonElement>(".caps-notice-row-toggle")
+        ?.click();
+    });
+    expect(shown.container.querySelector(".caps-notice-row-cause")).toBeNull();
     expect(shown.container.textContent.split(cause).length).toBe(2);
   });
 

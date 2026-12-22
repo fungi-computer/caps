@@ -157,7 +157,8 @@ const DialogContent: ForwardRefExoticComponent<
 >;
 ```
 
-The default portal, backdrop and popup composition for a Dialog. Keeps child
+The default portal, backdrop and popup composition for a Dialog, with space
+between its sections unless the caller renders its own element. Keeps child
 state across closes. Like Base UI, only full modal mode has a backdrop.
 
 Inside a modal Dialog it mounts on open instead: the enclosing modal marks every

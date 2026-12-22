@@ -1,5 +1,27 @@
 # @fungi.computer/caps
 
+## 0.27.4
+
+### Patch Changes
+
+- Changes since 0.27.3:
+
+  - fix(caps): keep section spacing out of windows and navigation rails
+  - fix(caps): anchor listing pictures at the top left
+  - fix(apps): tighten bazaar listings and game setup
+  - fix(caps): remove redundant dialog spacing in demos
+  - fix(hub): keep computer deletion quiet until confirmation
+  - fix(caps): regenerate touch target registry
+  - fix(caps): keep a notice with a reason to 40px
+  - fix(caps): space a compact row's second fact, not its trailing status
+  - fix(caps): restore compact touch targets
+  - fix(caps): keep a compact row's trailing status clear of its second fact
+  - fix(caps): show a notice's reason on its own line
+  - fix(caps): keep a notice's reason for the opened row
+  - fix(caps): give a left-out status readout's room back
+  - fix(caps): set section headings in sentence case on the row edge
+  - fix(caps): make the compact row one 32px line
+
 ## 0.27.3
 
 ### Patch Changes

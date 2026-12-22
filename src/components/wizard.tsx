@@ -12,6 +12,7 @@ export function Wizard({
   disabled = false,
   nextDisabled = false,
   actions,
+  navigation = "steps",
 }: {
   steps: readonly WizardStep[];
   current: string;
@@ -20,38 +21,52 @@ export function Wizard({
   /** Validation may block advancing without preventing edits to previous steps. */
   nextDisabled?: boolean;
   actions?: ReactNode;
+  /** Plain numbered progress keeps navigation in Back and Next. */
+  navigation?: "steps" | "progress";
 }) {
   const id = useId();
   const index = steps.findIndex((step) => step.id === current);
   return (
     <div className="caps-wizard">
       <nav aria-label="Configuration steps">
-        <ol className="caps-wizard-steps">
-          {steps.map((step, stepIndex) => (
-            <li key={step.id}>
-              <Button
-                id={`${id}-${step.id}-label`}
-                type="button"
-                size="sm"
-                variant={current === step.id ? "outline" : "ghost"}
-                aria-current={current === step.id ? "step" : undefined}
-                aria-controls={`${id}-${step.id}`}
-                disabled={disabled}
-                onClick={() => {
-                  onStepChange(step.id);
-                }}
-              >
-                <span aria-hidden="true">{stepIndex + 1}.</span> {step.title}
-              </Button>
-            </li>
-          ))}
-        </ol>
+        {navigation === "progress" ? (
+          <p className="caps-wizard-progress" role="status" aria-current="step">
+            <span>
+              {index + 1} of {steps.length}
+            </span>
+            <span>{steps[index]?.title}</span>
+          </p>
+        ) : (
+          <ol className="caps-wizard-steps">
+            {steps.map((step, stepIndex) => (
+              <li key={step.id}>
+                <Button
+                  id={`${id}-${step.id}-label`}
+                  type="button"
+                  size="sm"
+                  variant={current === step.id ? "outline" : "ghost"}
+                  aria-current={current === step.id ? "step" : undefined}
+                  aria-controls={`${id}-${step.id}`}
+                  disabled={disabled}
+                  onClick={() => {
+                    onStepChange(step.id);
+                  }}
+                >
+                  <span aria-hidden="true">{stepIndex + 1}.</span> {step.title}
+                </Button>
+              </li>
+            ))}
+          </ol>
+        )}
       </nav>
       {steps.map((step) => (
         <section
           key={step.id}
           id={`${id}-${step.id}`}
-          aria-labelledby={`${id}-${step.id}-label`}
+          aria-labelledby={
+            navigation === "steps" ? `${id}-${step.id}-label` : undefined
+          }
+          aria-label={navigation === "progress" ? step.title : undefined}
           hidden={current !== step.id}
         >
           {step.content}
@@ -74,6 +89,7 @@ export function Wizard({
           <Button
             type="button"
             size="sm"
+            variant={navigation === "progress" ? "outline" : "primary"}
             disabled={disabled || nextDisabled}
             onClick={() => {
               const next = steps[index + 1];

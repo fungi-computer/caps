@@ -194,6 +194,32 @@
     cursor: pointer;
   }
 
+  /* A row with a reason has two lines, title and age then why, so it is 40px. */
+  .caps-notice-item[data-cause] .caps-status-tray-item {
+    height: 2.5rem;
+  }
+
+  .caps-notice-item[data-cause] .caps-status-tray-text {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 0;
+    line-height: 1.125rem;
+  }
+
+  .caps-notice-item[data-cause] .caps-status-tray-secondary {
+    display: contents;
+  }
+
+  .caps-notice-row-cause {
+    flex: 0 0 100%;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--stipe-fg-muted);
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    text-overflow: ellipsis;
+  }
+
   .caps-notice-item[data-resolved="true"] {
     color: var(--stipe-fg-muted);
   }

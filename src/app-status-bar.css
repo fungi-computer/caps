@@ -63,27 +63,15 @@
     white-space: nowrap;
   }
 
-  /* A readout with under six characters of room is left out, not shown as a
-     stub: its words wrap below the one visible line behind the empty mark. */
   .caps-app-status-item-text {
-    display: flex;
-    flex-wrap: wrap;
     min-width: 0;
-    height: 1lh;
-    overflow: hidden;
-  }
-
-  .caps-app-status-item-text::before {
-    content: "";
-    height: 100%;
-  }
-
-  .caps-app-status-item-text > span {
-    flex: 1 1 6ch;
-    min-width: 0;
-    max-width: max-content;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* A readout with under six characters of room takes none. */
+  .caps-app-status-item[data-left-out] {
+    display: none;
   }
 
   .caps-app-status-bar-end .caps-app-status-item {
@@ -253,10 +241,20 @@
       ~ .caps-status-bar-chip,
       ~ .caps-window-secondary:not(:empty)
     )
-  ) {
+  ),
+  /* Left-out readouts need no rule to end the attachment either. */
+  .caps-app-status-bar-rule:has(~ [data-left-out]):not(
+      :has(
+        ~ .caps-app-status-item:not([data-left-out], .caps-app-status-bar-end),
+        ~ .caps-status-bar-chip,
+        ~ .caps-window-secondary:not(:empty)
+      )
+    ) {
     display: none;
   }
-  .caps-app-status-bar > .caps-app-status-item + .caps-app-status-item::before {
+  .caps-app-status-bar
+    > .caps-app-status-item:not([data-left-out])
+    + .caps-app-status-item::before {
     content: "·";
     margin-inline-end: var(--spacing-xs);
     color: var(--stipe-fg-muted);

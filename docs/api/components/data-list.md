@@ -110,4 +110,4 @@ const DataListHeading: ForwardRefExoticComponent<
 >;
 ```
 
-A quiet small-caps section label that groups the rows below it.
+A quiet section label that groups the rows below it, count beside it.

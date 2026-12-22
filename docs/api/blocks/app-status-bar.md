@@ -416,8 +416,7 @@ One quiet status readout.
 function AppStatusText(__namedParameters): Element;
 ```
 
-A readout's words, shortened with an ellipsis when the bar is tight and left out
-when there is no room to read them.
+A readout's words, shortened with an ellipsis when the bar is tight.
 
 #### Parameters
 

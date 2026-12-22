@@ -182,7 +182,8 @@ export type DialogContentProps = DialogPopupProps &
   };
 
 /**
- * The default portal, backdrop and popup composition for a Dialog.
+ * The default portal, backdrop and popup composition for a Dialog, with space
+ * between its sections unless the caller renders its own element.
  * Keeps child state across closes. Like Base UI, only full modal mode has a backdrop.
  *
  * Inside a modal Dialog it mounts on open instead: the enclosing modal
@@ -215,6 +216,8 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
             cn(
               size === "default" &&
                 "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
+              // A caller's own element, such as a window, lays out its parts.
+              size === "default" && props.render === undefined && "grid gap-lg",
               resolveClassName(className, state),
             )
           }

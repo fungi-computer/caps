@@ -2,12 +2,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
+  padding-block-start: var(--spacing-md);
 }
 .caps-listing-detail-header {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--spacing-lg);
+}
+.caps-listing-detail-header[data-has-icon] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.caps-listing-detail-action {
+  justify-self: end;
+  min-width: 0;
 }
 .caps-listing-detail-title h1 {
   margin: 0;
@@ -71,6 +79,8 @@
 }
 .caps-listing-facts {
   display: flex;
+  font-size: var(--text-xs);
+  line-height: 1.5;
   flex-direction: column;
   margin: 0;
   border: 1px solid var(--color-base-300);
@@ -80,8 +90,10 @@
 .caps-listing-facts > div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  min-height: 2rem;
   gap: var(--spacing-md);
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-md);
 }
 .caps-listing-facts > div + div {
   border-top: 1px solid var(--color-base-300);
@@ -107,6 +119,9 @@
 }
 @container (max-width: 40rem) {
   .caps-listing-detail-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caps-listing-detail-header[data-has-icon] {
     grid-template-columns: auto minmax(0, 1fr);
   }
   .caps-listing-detail-action {

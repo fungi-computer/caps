@@ -12,6 +12,8 @@ import {
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
+  type RefObject,
+  useRef,
 } from "react";
 
 import { Button } from "../components/button.js";
@@ -26,6 +28,7 @@ import {
 import { Separator } from "../components/separator.js";
 import { Status } from "../components/status.js";
 import { cn } from "../lib/cn.js";
+import { useIsomorphicLayoutEffect } from "../lib/layout-effect.js";
 
 /** Props accepted by AppStatusBar. */
 export type AppStatusBarProps = HTMLAttributes<HTMLElement> & {
@@ -53,9 +56,12 @@ export function AppStatusBar({
   className,
   ...props
 }: AppStatusBarProps) {
+  const bar = useRef<HTMLElement>(null);
+  useLeftOutReadouts(bar);
   return (
     <footer
       {...props}
+      ref={bar}
       data-caps-bar
       className={cn("caps-app-status-bar", className)}
     >
@@ -120,20 +126,58 @@ export function AppStatusItem({
   return <span {...props} className={cn("caps-app-status-item", className)} />;
 }
 
-/**
- * A readout's words, shortened with an ellipsis when the bar is tight and left
- * out when there is no room to read them.
- */
+/** A readout's words, shortened with an ellipsis when the bar is tight. */
 export function AppStatusText({
-  children,
   className,
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span {...props} className={cn("caps-app-status-item-text", className)}>
-      <span>{children}</span>
-    </span>
+    <span {...props} className={cn("caps-app-status-item-text", className)} />
   );
+}
+
+/** A `0` in the bar's face is about 0.55em wide. */
+const readableEms = 6 * 0.55;
+
+/**
+ * Leave out each readout squeezed under about six characters, so it gives its
+ * room back. Every fit starts from all readouts present, so it cannot swing.
+ */
+function useLeftOutReadouts(bar: RefObject<HTMLElement | null>) {
+  useIsomorphicLayoutEffect(() => {
+    const element = bar.current;
+    if (!element || !("ResizeObserver" in globalThis)) return;
+    const fit = () => {
+      const texts = [
+        ...element.querySelectorAll<HTMLElement>(".caps-app-status-item-text"),
+      ];
+      for (const text of texts)
+        text.closest(".caps-app-status-item")?.removeAttribute("data-left-out");
+      const cramped = texts.filter(
+        (text) =>
+          text.scrollWidth > text.clientWidth &&
+          text.clientWidth <
+            readableEms * Number.parseFloat(getComputedStyle(text).fontSize),
+      );
+      for (const text of cramped)
+        text
+          .closest(".caps-app-status-item")
+          ?.setAttribute("data-left-out", "");
+    };
+    const resized = new ResizeObserver(fit);
+    resized.observe(element);
+    const changed = new MutationObserver(fit);
+    changed.observe(element, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    fit();
+    return () => {
+      resized.disconnect();
+      changed.disconnect();
+    };
+  }, [bar]);
 }
 
 /** One choice a status bar picker offers. */

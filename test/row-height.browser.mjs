@@ -12,6 +12,7 @@ import { WindowHeader, WindowActions } from "../dist/components/window.js";
 import { AppStatusBar } from "../dist/blocks/app-status-bar.js";
 import { LoadingState } from "../dist/blocks/loading-state.js";
 import { Stat } from "../dist/components/stat.js";
+import { Button } from "../dist/components/button.js";
 
 // Rows stay at 32px at every window width. Only a touch-first device
 // (`pointer: coarse`) grows them to 44px. Each App runs in its own frame, so
@@ -49,6 +50,20 @@ const windowMarkup = renderToStaticMarkup(
         "button",
         { type: "button", className: "btn caps-button caps-button-filled" },
         "Take",
+      ),
+      createElement(
+        Button,
+        { size: "sm", variant: "outline", "data-compact-control": "detach" },
+        "Detach",
+      ),
+      createElement(
+        Button,
+        { size: "sm", asChild: true },
+        createElement(
+          "a",
+          { href: "#workspace", "data-compact-control": "workspace" },
+          "Open workspace",
+        ),
       ),
       createElement(
         "button",
@@ -161,6 +176,16 @@ async function measure(frame) {
         return key.top >= bar.top && key.bottom <= bar.bottom;
       })(),
       bodyButton: height(".caps-window > div .caps-button"),
+      compactControls: [
+        ...globalThis.document.querySelectorAll("[data-compact-control]"),
+      ].map((element) => {
+        const box = element.getBoundingClientRect();
+        return {
+          name: element.dataset.compactControl,
+          width: box.width,
+          height: box.height,
+        };
+      }),
       compactKey: height("[data-compact-key]"),
       stat: (() => {
         const label = globalThis.document.querySelector(".caps-stat-plain dt");
@@ -255,6 +280,8 @@ try {
       "18px",
       "plain compact Stat uses the tool scale",
     );
+    for (const control of m.compactControls)
+      assert.equal(control.height, 32, `${control.name} desktop row`);
     assert.ok(m.width < 640, `frame is narrow (${m.width})`);
     assert.ok(m.header <= 32, `side-by-side header ${m.header}`);
     assert.ok(m.headerButton <= 32, `side-by-side button ${m.headerButton}`);
@@ -272,6 +299,8 @@ try {
   const mousePage = await mouse.newPage();
   await mousePage.setContent(frameDoc);
   const mouseRows = await measure(mousePage);
+  for (const control of mouseRows.compactControls)
+    assert.equal(control.height, 32, `${control.name} narrow mouse row`);
   assert.ok(mouseRows.header <= 32, `390 mouse header ${mouseRows.header}`);
   assert.ok(
     mouseRows.headerButton <= 32,
@@ -308,6 +337,12 @@ try {
     true,
   );
   const touchRows = await measure(touchPage);
+  if (shots) await touchPage.screenshot({ path: join(shots, "touch-390.png") });
+  for (const control of touchRows.compactControls)
+    assert.ok(
+      control.height >= 44 && control.width >= 44,
+      `${control.name} touch target: ${control.width}x${control.height}`,
+    );
   assert.ok(
     touchRows.headerButton >= 44,
     `touch button ${touchRows.headerButton}`,
@@ -326,7 +361,6 @@ try {
     touchRows.compactKey >= 44,
     `touch compact key ${touchRows.compactKey}`,
   );
-  if (shots) await touchPage.screenshot({ path: join(shots, "touch-390.png") });
   await touch.close();
   globalThis.console.log(
     "Row height: compact bars stay 32px; touch controls reach 44px; plain Stat aligns with surrounding copy.",

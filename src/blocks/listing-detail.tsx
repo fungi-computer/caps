@@ -38,7 +38,10 @@ export function ListingDetail({
   return (
     <article className="caps-listing-detail" aria-labelledby={`${id}-name`}>
       {back ? <div>{back}</div> : null}
-      <header className="caps-listing-detail-header">
+      <header
+        className="caps-listing-detail-header"
+        data-has-icon={icon ? true : undefined}
+      >
         {icon}
         <div className="caps-listing-detail-title">
           <h1 id={`${id}-name`} ref={heading} tabIndex={-1}>

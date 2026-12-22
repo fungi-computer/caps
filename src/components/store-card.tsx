@@ -12,6 +12,8 @@ export type StoreCardProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> &
     variant?: "listing" | "cartridge" | "server";
     /** Split wide feature cards into cover and copy columns. */
     layout?: "stack" | "split";
+    /** Keep short marketplace metadata and its action on one 32px footer line. */
+    density?: "regular" | "compact";
     cover?: ReactNode;
     icon?: ReactNode;
     seller?: ReactNode;
@@ -29,6 +31,7 @@ export function StoreCard({
   tagline,
   variant = "listing",
   layout = "stack",
+  density = "regular",
   cover,
   icon,
   seller,
@@ -61,6 +64,7 @@ export function StoreCard({
       className={cn("caps-store-card", className)}
       data-variant={variant}
       data-layout={layout}
+      data-density={density}
     >
       <div className="caps-store-body">
         {href ? (

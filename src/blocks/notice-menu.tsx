@@ -40,7 +40,6 @@ export function noticeAge(at: number, now: number): string {
 function summary(entry: NoticeEntry, now: number, showSource: boolean): string {
   const parts: string[] = [];
   if (entry.resolved) parts.push("Resolved");
-  else if (entry.cause !== undefined) parts.push(entry.cause);
   if (entry.inert) parts.push("App closed");
   if (showSource && entry.source) parts.unshift(entry.source.label);
   parts.push(
@@ -69,12 +68,16 @@ function NoticeRow({
   const detail = useId();
   const [first] = entry.actions;
   const live = !entry.resolved && !entry.inert;
+  // The reason has its own line, so neither it nor the title cuts the other.
+  // An open row shows it in full below instead.
+  const cause = entry.resolved || expanded ? undefined : entry.cause;
   return (
     <div
       role="listitem"
       className="caps-notice-item"
       data-resolved={entry.resolved}
       data-unread={entry.unread}
+      data-cause={cause === undefined ? undefined : ""}
     >
       <StatusTrayRow
         onClick={onToggle}
@@ -105,7 +108,16 @@ function NoticeRow({
             {entry.title}
           </button>
         }
-        secondary={summary(entry, now, showSource)}
+        secondary={
+          <>
+            {summary(entry, now, showSource)}
+            {cause === undefined ? null : (
+              <span className="caps-notice-row-cause" title={cause}>
+                {cause}
+              </span>
+            )}
+          </>
+        }
         actions={
           first && live && !expanded ? (
             <Button

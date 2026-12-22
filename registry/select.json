@@ -101,9 +101,6 @@
     },
     "@layer caps-touch-targets": {
       "@media (pointer: coarse)": {
-        ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
-          "--caps-touch-target": "32px"
-        },
         ".caps-select": {
           "minWidth": "var(--caps-touch-target)",
           "minHeight": "var(--caps-touch-target)"

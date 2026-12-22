@@ -1,26 +1,30 @@
-/* DataListHeading: a quiet small-caps label over a group of rows. */
+/* DataListHeading: a quiet label over a group of rows, on the rows' edge with
+   its count beside it. */
 .caps-data-list-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-sm);
   margin: 0;
-  /* The container owns the row edge; standalone sections can be flush. */
+  /* Compact rows and standalone lists start 4px in; a list of ruled rows
+     insets them further. A container may set its own edge. */
   padding: var(--spacing-xs)
-    var(--caps-data-list-heading-inset, var(--spacing-lg)) var(--spacing-2xs);
+    var(--caps-data-list-heading-inset, var(--spacing-xs)) var(--spacing-2xs);
   color: var(--stipe-fg-muted);
   font-size: var(--text-xs);
-  font-variant: small-caps;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
+  font-weight: 650;
+}
+.list:not(.list-sm) > .caps-data-list-heading,
+.caps-data-list-heading:has(+ .list:not(.list-sm)) {
+  padding-inline: var(--caps-data-list-heading-inset, var(--spacing-lg));
 }
 /* A compact list sets its rows flush, so its heading does too. */
 .list.list-sm > .caps-data-list-heading {
-  padding-inline: 0;
+  padding-inline: var(--caps-data-list-heading-inset, var(--spacing-xs));
 }
 .caps-data-list-heading-aside {
-  font-variant: normal;
-  letter-spacing: normal;
-  text-transform: none;
+  font-weight: 400;
+}
+/* A command in the heading keeps the far end. */
+.caps-data-list-heading-aside:has(button, a) {
+  margin-inline-start: auto;
 }

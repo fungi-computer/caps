@@ -78,6 +78,40 @@ it.each(
   }
 });
 
+it("spaces a dialog's sections, but not a caller's own element or a bare popup", () => {
+  render(
+    <>
+      <Dialog open modal={false}>
+        <DialogContent data-testid="dialog">
+          <DialogTitle>Delete cedar?</DialogTitle>
+        </DialogContent>
+      </Dialog>
+      <Dialog open modal={false}>
+        <DialogContent data-testid="window" render={<section />}>
+          <DialogTitle>System Settings</DialogTitle>
+        </DialogContent>
+      </Dialog>
+      <Dialog open modal={false}>
+        <DialogPortal>
+          <DialogPopup data-testid="popup">
+            <DialogTitle>Agents</DialogTitle>
+          </DialogPopup>
+        </DialogPortal>
+      </Dialog>
+    </>,
+  );
+  const spaced = (id: string) =>
+    requireValue(
+      document.querySelector(`[data-testid="${id}"]`),
+      id,
+    ).classList.contains("gap-lg");
+  expect(["dialog", "window", "popup"].map(spaced)).toEqual([
+    true,
+    false,
+    false,
+  ]);
+});
+
 it("leaves body dialogs ranked by portal recency", () => {
   render(
     <Dialog open>

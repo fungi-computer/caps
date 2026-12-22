@@ -28,7 +28,7 @@ describe("ActionRow", () => {
     expect(markup).toContain('aria-hidden="true"');
     expect(markup).toContain("btn-outline");
     expect(markup).toContain("btn-md");
-    expect(markup).toContain("min-h-10");
+    expect(markup).toContain("caps-action-row-compact");
     expect(markup).toContain("caps-action-row-trailing");
     expect(markup).toContain("caps-action-row-copy");
     expect(markup).toContain("caps-action-row");
