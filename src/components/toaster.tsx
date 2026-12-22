@@ -42,7 +42,8 @@ export function showNotice(
  */
 const edges = {
   top: "calc(var(--caps-app-header-height) + var(--spacing-sm) + env(safe-area-inset-top, 0px))",
-  bottom: 16,
+  // A bottom notice clears the standard 32px App status bar plus its gap.
+  bottom: 40,
 };
 
 /** The corner's gap to the screen edge, matching the desktop shell's own notices. */
@@ -147,6 +148,7 @@ function useHeaderClearance(): number | null {
 export function Toaster({
   className,
   corner = false,
+  toastOptions,
   ...props
 }: ToasterProps & {
   /**
@@ -178,6 +180,14 @@ export function Toaster({
         corner && !narrow ? cornerOffset : { ...edges, left: 16, right: 16 }
       }
       gap={8}
+      toastOptions={{
+        ...toastOptions,
+        classNames: {
+          actionButton: "btn caps-button btn-sm btn-outline",
+          cancelButton: "btn caps-button btn-sm btn-outline",
+          ...toastOptions?.classNames,
+        },
+      }}
       icons={{
         close: <X aria-hidden="true" size={12} />,
         success: <Status glyph="dot" tone="success" />,

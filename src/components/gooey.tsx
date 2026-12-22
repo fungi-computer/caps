@@ -4,8 +4,8 @@ import { forwardRef } from "react";
 /** @internal The eight-unit bead's material, positioned with an SVG transform. */
 export const GooeySurfaceDefinition = forwardRef<
   SVGRadialGradientElement,
-  { id: string; transform: string }
->(function GooeySurfaceDefinition({ id, transform }, ref) {
+  { id: string; transform: string; highlight?: number }
+>(function GooeySurfaceDefinition({ id, transform, highlight = 50 }, ref) {
   return (
     <radialGradient
       ref={ref}
@@ -18,7 +18,7 @@ export const GooeySurfaceDefinition = forwardRef<
     >
       <stop
         offset="0"
-        stopColor="color-mix(in oklab, var(--color-white) calc(var(--depth) * 50%), currentColor)"
+        stopColor={`color-mix(in oklab, var(--color-white) calc(var(--depth) * ${String(highlight)}%), currentColor)`}
       />
       <stop offset="1" stopColor="currentColor" />
     </radialGradient>

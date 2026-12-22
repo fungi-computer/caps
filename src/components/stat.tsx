@@ -9,11 +9,21 @@ export type StatProps = {
   description?: ReactNode;
   /** Reduce internal padding when a statistic sits inside a compact card. */
   density?: "regular" | "compact";
+  /** Plain statistics borrow their parent surface and align to its text edge. */
+  appearance?: "card" | "plain";
 } & Omit<HTMLAttributes<HTMLDListElement>, "children">;
 
 /** A compact statistic presentation for caller-provided values. */
 export const Stat = forwardRef<HTMLDListElement, StatProps>(function Stat(
-  { className, density = "regular", label, value, description, ...props },
+  {
+    className,
+    density = "regular",
+    appearance = "card",
+    label,
+    value,
+    description,
+    ...props
+  },
   ref,
 ) {
   return (
@@ -22,6 +32,7 @@ export const Stat = forwardRef<HTMLDListElement, StatProps>(function Stat(
       className={cn(
         "stats",
         density === "compact" && "caps-stat-compact",
+        appearance === "plain" && "caps-stat-plain",
         className,
       )}
       ref={ref}

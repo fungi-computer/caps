@@ -143,14 +143,46 @@
 
 /* A joined action fits inside the assembly, rather than standing above it:
      the same faint top highlight, never moving or scaling the shared seam. */
-.caps-button-filled.caps-input-group-control {
+.caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control {
   translate: none;
   scale: none;
+  outline-offset: -1px;
   box-shadow: inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18));
 }
 
-.caps-button-filled.caps-input-group-control:not(:disabled):not(
-    [aria-disabled="true"]
-  ):is(:active, .btn-active) {
+.caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control:not(
+    :disabled
+  ):not([aria-disabled="true"]):is(:active, .btn-active) {
   box-shadow: inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08));
+}
+
+/* Joined controls share one level; focus stays inside the assembly edge. */
+.caps-input-group-control:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 1px solid var(--caps-focus-ring);
+  outline-offset: -1px;
+}
+
+/* An available action has a stronger edge and ink than its disabled face. */
+.caps-button.btn-outline.caps-input-group-control {
+  --caps-button-border-color: color-mix(
+    in oklab,
+    var(--color-base-content) 40%,
+    transparent
+  );
+}
+.caps-button.btn-outline.caps-input-group-control:is(
+    :disabled,
+    [aria-disabled="true"]
+  ):not([aria-busy="true"]) {
+  --caps-button-border-color: color-mix(
+    in oklab,
+    var(--color-base-content) 22%,
+    transparent
+  );
+  color: var(
+    --caps-button-disabled-ink,
+    color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-200))
+  );
 }

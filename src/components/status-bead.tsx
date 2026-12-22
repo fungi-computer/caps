@@ -145,6 +145,7 @@ export function StatusBead({
         <GooeySurfaceDefinition
           ref={surface}
           id={`${id}-surface`}
+          highlight={20}
           transform={`matrix(1 0 0 ${String(initialSurface)} 0 0)`}
         />
         <radialGradient

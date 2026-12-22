@@ -26,6 +26,7 @@ Accessible grip presentation with caller-owned resize state and pointer gesture.
 | `aria-label`      | `string`                       | -                                                         |
 | `orientation`     | `"horizontal"` \| `"vertical"` | -                                                         |
 | `variant?`        | `"grip"` \| `"notch"`          | -                                                         |
+| `density?`        | `"regular"` \| `"compact"`     | Keep an 8px gutter in a compact split pane.               |
 | `value`           | `number`                       | -                                                         |
 | `min`             | `number`                       | -                                                         |
 | `max`             | `number`                       | -                                                         |

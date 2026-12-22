@@ -49,10 +49,11 @@ Props accepted by RadioGroupItem.
 
 #### Type Declaration
 
-| Name         | Type        | Description                                                          |
-| ------------ | ----------- | -------------------------------------------------------------------- |
-| `value`      | `string`    | -                                                                    |
-| `indicator?` | `ReactNode` | Replaces the bead while the native input continues to own selection. |
+| Name         | Type                       | Description                                                          |
+| ------------ | -------------------------- | -------------------------------------------------------------------- |
+| `value`      | `string`                   | -                                                                    |
+| `density?`   | `"regular"` \| `"compact"` | A 16px bead for compact rows; regular beads are 24px.                |
+| `indicator?` | `ReactNode`                | Replaces the bead while the native input continues to own selection. |
 
 ---
 

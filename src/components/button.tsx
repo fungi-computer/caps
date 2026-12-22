@@ -36,7 +36,7 @@ export type ButtonVariant =
 /** Supported ButtonSize values. */
 export type ButtonSize = "xs" | "sm" | "default" | "lg" | "icon" | "menubar";
 
-/** Outline and link controls keep a neutral disabled plate behind a hairline. */
+/** Faceless links need a disabled edge; outline controls already have a border. */
 const disabledPlate =
   "disabled:bg-base-200 disabled:text-base-content disabled:outline-1 disabled:outline-solid disabled:outline-base-content/25 aria-disabled:bg-base-200 aria-disabled:text-base-content aria-disabled:outline-1 aria-disabled:outline-solid aria-disabled:outline-base-content/25";
 
@@ -47,7 +47,8 @@ const buttonVariants = cva("btn caps-button disabled:pointer-events-none", {
       secondary: "btn-secondary caps-button-filled",
       accent: "btn-accent caps-button-filled",
       destructive: "btn-error caps-button-filled",
-      outline: `btn-outline ${disabledPlate}`,
+      outline:
+        "btn-outline disabled:bg-base-200 disabled:text-base-content aria-disabled:bg-base-200 aria-disabled:text-base-content",
       // A faceless ghost stays faceless when disabled: Caps dims its ink.
       ghost: "btn-ghost",
       "ghost-destructive": "btn-ghost caps-button-ghost-destructive",

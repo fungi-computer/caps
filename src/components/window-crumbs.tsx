@@ -27,6 +27,11 @@ export type WindowCommand = {
   icon?: "play" | "folder";
   /** Which Caps button a primary command wears; default `outline`. */
   variant?: "primary" | "outline" | "ghost";
+  /** State of the resource controlled by this command. */
+  statusTone?: Extract<
+    StatusTone,
+    "neutral" | "info" | "warning" | "success" | "error"
+  >;
   /** A menu item that removes or discards something. */
   tone?: "destructive";
   disabled?: boolean;
@@ -266,12 +271,16 @@ export function WindowCommands({
             size="xs"
             variant={command.variant ?? "outline"}
             title={command.hint}
+            data-lifecycle={command.statusTone !== undefined || undefined}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
             disabled={command.disabled}
             onClick={() => {
               onAction?.(command.id);
             }}
           >
+            {command.statusTone ? (
+              <Status size="compact" tone={command.statusTone} />
+            ) : null}
             {command.label}
           </Button>
         ),

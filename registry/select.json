@@ -29,6 +29,12 @@
   "css": {
     "@import \"@fungi.computer/stipe/styles.css\"": {},
     "@plugin \"@tailwindcss/typography\"": {},
+    "@utility caps-stat-plain": {
+      "border": "0",
+      "borderRadius": "0",
+      "background": "transparent",
+      "boxShadow": "none"
+    },
     "@layer utilities": {
       ".caps-composer-toolbar\n  > .caps-status-tray\n  .caps-status-tray-row\n  :is(.caps-keycap-button, .caps-status-tray-chip, .caps-select)": {
         "height": "var(--caps-status-tray-key-height)",
@@ -95,6 +101,9 @@
     },
     "@layer caps-touch-targets": {
       "@media (pointer: coarse)": {
+        ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+          "--caps-touch-target": "32px"
+        },
         ".caps-select": {
           "minWidth": "var(--caps-touch-target)",
           "minHeight": "var(--caps-touch-target)"

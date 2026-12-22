@@ -59,6 +59,12 @@
         "backgroundColor": "transparent !important"
       }
     },
+    "@utility caps-stat-plain": {
+      "border": "0",
+      "borderRadius": "0",
+      "background": "transparent",
+      "boxShadow": "none"
+    },
     "@property --caps-game-host-ink": {
       "syntax": "\"<color>\"",
       "inherits": "true",

@@ -278,6 +278,10 @@
     gap: var(--spacing-2xs);
     flex-shrink: 0;
   }
+  .caps-window-commands:has([data-lifecycle]) {
+    border-inline-start: 1px solid var(--stipe-hairline);
+    padding-inline-start: var(--spacing-sm);
+  }
   /* A phone keeps `‹ parent › current`; the rest of the trail is a tap away on Back. */
   @media (max-width: 640px) {
     /* State shrinks to its beads; the words stay for screen readers and a long press. */

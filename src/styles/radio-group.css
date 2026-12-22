@@ -2,3 +2,9 @@
 .caps-checkbox {
   width: 24px;
 }
+
+.caps-radio[data-density="compact"] {
+  --caps-touch-target: 32px;
+  width: 16px;
+  height: 16px;
+}

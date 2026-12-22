@@ -20,6 +20,7 @@ async function clearToasts() {
       if (!document.querySelector('[data-sonner-toast][data-removed="true"]'))
         toast.dismiss();
       if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(timerStepMs);
+      else await new Promise((resolve) => setTimeout(resolve, timerStepMs));
     });
   };
   if (vi.isFakeTimers()) {
@@ -32,10 +33,11 @@ async function clearToasts() {
     expect(document.querySelectorAll("[data-sonner-toast]")).toHaveLength(0);
     return;
   }
-  await vi.waitFor(async () => {
-    await dismiss();
-    expect(document.querySelectorAll("[data-sonner-toast]")).toHaveLength(0);
-  });
+  // Wait for the removal itself. Real timers run late on a busy runner, so a
+  // deadline here fails a healthy test; each pass yields to Sonner's own timers
+  // and the test's timeout still catches a toast that never leaves.
+  do await dismiss();
+  while (document.querySelector("[data-sonner-toast]"));
 }
 
 /** Drain the real renderer before unmount, then finish dismissals queued by effect cleanup. */

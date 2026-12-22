@@ -8,8 +8,8 @@
 }
 
 .caps-input:focus-visible {
-  outline: 2px solid var(--caps-focus-ring);
-  outline-offset: 2px;
+  outline: 1px solid var(--caps-focus-ring);
+  outline-offset: 1px;
 }
 
 .caps-input[aria-invalid]:not([aria-invalid="false"]) {
@@ -32,4 +32,25 @@
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
+}
+
+/* Mixed control groups own their joins, including disabled neighbours. Daisy's
+   scoped first/last rules do not reach all Caps control implementations. */
+.caps-input-group > .caps-input-group-control {
+  --join-ss: 0;
+  --join-se: 0;
+  --join-es: 0;
+  --join-ee: 0;
+}
+.caps-input-group > .caps-input-group-control:first-child {
+  --join-ss: var(--radius-field);
+  --join-es: var(--radius-field);
+}
+.caps-input-group > .caps-input-group-control:last-child {
+  --join-se: var(--radius-field);
+  --join-ee: var(--radius-field);
+}
+.caps-input-group > .caps-input-group-control:not(:first-child) {
+  margin-inline-start: calc(var(--border) * -1 * var(--join-h, 1));
+  margin-block-start: calc(var(--border) * -1 * var(--join-v, 0));
 }

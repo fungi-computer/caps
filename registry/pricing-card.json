@@ -28,6 +28,12 @@
   "css": {
     "@import \"@fungi.computer/stipe/styles.css\"": {},
     "@plugin \"@tailwindcss/typography\"": {},
+    "@utility caps-stat-plain": {
+      "border": "0",
+      "borderRadius": "0",
+      "background": "transparent",
+      "boxShadow": "none"
+    },
     "@layer utilities": {
       ".caps-card-grid > .caps-pricing-card": { "height": "100%" },
       ".caps-pricing-card-banded": {

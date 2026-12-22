@@ -106,6 +106,8 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
 /** Props accepted by RadioGroupItem. */
 export type RadioGroupItemProps = {
   value: string;
+  /** A 16px bead for compact rows; regular beads are 24px. */
+  density?: "regular" | "compact";
   /** Replaces the bead while the native input continues to own selection. */
   indicator?: ReactNode;
 } & Omit<
@@ -116,7 +118,15 @@ export type RadioGroupItemProps = {
 /** A selectable item in a RadioGroup. */
 export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
   function RadioGroupItem(
-    { className, indicator, onChange, onClick, value: itemValue, ...props },
+    {
+      className,
+      density = "regular",
+      indicator,
+      onChange,
+      onClick,
+      value: itemValue,
+      ...props
+    },
     ref,
   ) {
     const context = useContext(RadioGroupContext);
@@ -130,6 +140,7 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
     return (
       <span
         className="caps-radio"
+        data-density={density}
         data-checked={checked}
         data-custom-indicator={indicator !== undefined || undefined}
       >

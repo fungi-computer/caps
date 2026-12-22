@@ -7,12 +7,12 @@
   grid-template-columns: minmax(0, min(100%, 22rem));
   align-content: center;
   justify-content: center;
-  justify-items: stretch;
+  justify-items: center;
   flex: 1 1 auto;
   width: 100%;
   min-height: 100%;
   padding: var(--spacing-2xl) var(--spacing-lg);
-  text-align: start;
+  text-align: center;
 }
 .empty-state-list > * + * {
   margin-block-start: var(--spacing-xs);
@@ -54,7 +54,7 @@
 }
 .empty-state-action {
   display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  grid-template-columns: 1rem auto auto;
   align-items: center;
   gap: var(--spacing-sm);
   width: 100%;

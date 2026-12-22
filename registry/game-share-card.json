@@ -28,6 +28,12 @@
   "css": {
     "@import \"@fungi.computer/stipe/styles.css\"": {},
     "@plugin \"@tailwindcss/typography\"": {},
+    "@utility caps-stat-plain": {
+      "border": "0",
+      "borderRadius": "0",
+      "background": "transparent",
+      "boxShadow": "none"
+    },
     "@layer utilities": {
       ".caps-game-share": {
         "--caps-card-edge": "var(\n      --caps-card-interactive-edge,\n      color-mix(\n        in oklab,\n        var(--color-base-content) calc(13% + (1 - var(--depth)) * 87%),\n        transparent\n      )\n    )",

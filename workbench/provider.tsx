@@ -62,6 +62,7 @@ export const Provider: GlobalProvider = ({
       data-full-bleed={
         globalState.story.startsWith("desktop--") ||
         globalState.story.startsWith("shed--") ||
+        globalState.story.startsWith("shed-loading--") ||
         globalState.story.startsWith("marketplace--") ||
         undefined
       }

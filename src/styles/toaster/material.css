@@ -108,6 +108,7 @@
   [data-close-button] {
   width: 1.25rem;
   height: 1.25rem;
+  border-radius: var(--radius-field);
   color: var(--color-base-content);
   background: var(--stipe-surface-raised);
   border: var(--border) solid var(--stipe-hairline);
@@ -125,4 +126,18 @@
   outline: 2px solid var(--caps-focus-ring);
   outline-offset: 1px;
   box-shadow: none;
+}
+
+/* Actions use the same neutral keycap as an outline Caps Button. */
+.caps-toaster[data-sonner-toaster]
+  [data-sonner-toast][data-styled]
+  [data-button].caps-button {
+  height: 2rem;
+  padding-inline: var(--spacing-sm);
+  border: var(--border) solid var(--stipe-hairline);
+  border-radius: var(--radius-field);
+  background: var(--caps-key-face, var(--color-base-200));
+  color: var(--color-base-content);
+  font: inherit;
+  font-weight: 600;
 }

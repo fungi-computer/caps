@@ -94,6 +94,7 @@
           "flex": "none",
           "width": "1.25rem",
           "height": "1.25rem",
+          "borderRadius": "var(--radius-field)",
           "color": "var(--color-base-content)",
           "background": "var(--stipe-surface-raised)",
           "border": "var(--border) solid var(--stipe-hairline)",
@@ -118,6 +119,22 @@
         ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-styled]\n  [data-close-button]:focus-visible": {
           "outline": "2px solid var(--caps-focus-ring)",
           "outlineOffset": "1px",
+          "boxShadow": "none"
+        },
+        ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-styled]\n  [data-button].caps-button": {
+          "height": "2rem",
+          "paddingInline": "var(--spacing-sm)",
+          "border": "var(--border) solid var(--stipe-hairline)",
+          "borderRadius": "var(--radius-field)",
+          "background": "var(--caps-key-face, var(--color-base-200))",
+          "color": "var(--color-base-content)",
+          "font": "inherit",
+          "fontWeight": 600
+        },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
           "boxShadow": "none"
         },
         "@layer utilities": {
@@ -190,6 +207,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           "dialog.caps-surface": { "color": "inherit" },
           "dialog.caps-surface::backdrop": {
@@ -557,6 +580,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer caps-window": {
           ".caps-window": {
             "display": "flex",
@@ -707,6 +736,9 @@
               "minHeight": "44px",
               "maxHeight": "44px"
             },
+            ".caps-window-header[data-caps-bar] > .caps-window-title": {
+              "marginBottom": "calc(-1 * var(--border))"
+            },
             ".caps-window-views": { "--caps-touch-target": "44px" },
             ".caps-window-header[data-caps-bar] :is(.caps-button, [role=\"tab\"]),.caps-window-views :is([role=\"tab\"], [data-view-measure] > span)": {
               "--size": "44px",
@@ -771,6 +803,10 @@
             "alignItems": "center",
             "gap": "var(--spacing-2xs)",
             "flexShrink": 0
+          },
+          ".caps-window-commands:has([data-lifecycle])": {
+            "borderInlineStart": "1px solid var(--stipe-hairline)",
+            "paddingInlineStart": "var(--spacing-sm)"
           },
           "@media (max-width: 640px)": {
             ".caps-window-statuses": {
@@ -919,7 +955,7 @@
             "fontWeight": 600,
             "lineHeight": 1,
             "whiteSpace": "nowrap",
-            "color": "inherit",
+            "color": "var(--color-base-content)",
             "background": "transparent"
           },
           ".caps-window-view-count": {
@@ -1026,6 +1062,22 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-styled]\n  [data-button].caps-button": {
+          "height": "2rem",
+          "paddingInline": "var(--spacing-sm)",
+          "border": "var(--border) solid var(--stipe-hairline)",
+          "borderRadius": "var(--radius-field)",
+          "background": "var(--caps-key-face, var(--color-base-200))",
+          "color": "var(--color-base-content)",
+          "font": "inherit",
+          "fontWeight": 600
+        },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-button.btn-link:not(:disabled):not([aria-disabled=\"true\"])": {
             "color": "var(--caps-primary-text)"
@@ -1228,13 +1280,21 @@
             "outline": "2px solid var(--caps-focus-ring)",
             "outlineOffset": "-2px"
           },
-          ".caps-button-filled.caps-input-group-control": {
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control": {
             "translate": "none",
             "scale": "none",
+            "outlineOffset": "-1px",
             "boxShadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18))"
           },
-          ".caps-button-filled.caps-input-group-control:not(:disabled):not(\n    [aria-disabled=\"true\"]\n  ):is(:active, .btn-active)": {
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control:not(\n    :disabled\n  ):not([aria-disabled=\"true\"]):is(:active, .btn-active)": {
             "boxShadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08))"
+          },
+          ".caps-button.btn-outline.caps-input-group-control": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 40%,\n    transparent\n  )"
+          },
+          ".caps-button.btn-outline.caps-input-group-control:is(\n    :disabled,\n    [aria-disabled=\"true\"]\n  ):not([aria-busy=\"true\"])": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 22%,\n    transparent\n  )",
+            "color": "var(\n    --caps-button-disabled-ink,\n    color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-200))\n  )"
           }
         },
         "@layer caps-button-group": {
@@ -1299,6 +1359,9 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
+            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+              "--caps-touch-target": "32px"
+            },
             ".caps-button:not(.caps-icon-button)": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -1376,6 +1439,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-search-input": {
             "position": "relative",
@@ -1429,8 +1498,8 @@
             "opacity": 1
           },
           ".caps-input:focus-visible": {
-            "outline": "2px solid var(--caps-focus-ring)",
-            "outlineOffset": "2px"
+            "outline": "1px solid var(--caps-focus-ring)",
+            "outlineOffset": "1px"
           },
           ".caps-input[aria-invalid]:not([aria-invalid=\"false\"])": {
             "--caps-input-edge": "var(--color-error)",
@@ -1448,13 +1517,45 @@
               "outlineOffset": "2px"
             }
           },
-          ".caps-button-filled.caps-input-group-control": {
+          ".caps-input-group > .caps-input-group-control": {
+            "--join-ss": "0",
+            "--join-se": "0",
+            "--join-es": "0",
+            "--join-ee": "0"
+          },
+          ".caps-input-group > .caps-input-group-control:first-child": {
+            "--join-ss": "var(--radius-field)",
+            "--join-es": "var(--radius-field)"
+          },
+          ".caps-input-group > .caps-input-group-control:last-child": {
+            "--join-se": "var(--radius-field)",
+            "--join-ee": "var(--radius-field)"
+          },
+          ".caps-input-group > .caps-input-group-control:not(:first-child)": {
+            "marginInlineStart": "calc(var(--border) * -1 * var(--join-h, 1))",
+            "marginBlockStart": "calc(var(--border) * -1 * var(--join-v, 0))"
+          },
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control": {
             "translate": "none",
             "scale": "none",
+            "outlineOffset": "-1px",
             "boxShadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18))"
           },
-          ".caps-button-filled.caps-input-group-control:not(:disabled):not(\n    [aria-disabled=\"true\"]\n  ):is(:active, .btn-active)": {
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control:not(\n    :disabled\n  ):not([aria-disabled=\"true\"]):is(:active, .btn-active)": {
             "boxShadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08))"
+          },
+          ".caps-input-group-control:focus-visible": {
+            "position": "relative",
+            "zIndex": 1,
+            "outline": "1px solid var(--caps-focus-ring)",
+            "outlineOffset": "-1px"
+          },
+          ".caps-button.btn-outline.caps-input-group-control": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 40%,\n    transparent\n  )"
+          },
+          ".caps-button.btn-outline.caps-input-group-control:is(\n    :disabled,\n    [aria-disabled=\"true\"]\n  ):not([aria-busy=\"true\"])": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 22%,\n    transparent\n  )",
+            "color": "var(\n    --caps-button-disabled-ink,\n    color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-200))\n  )"
           }
         },
         "@media (prefers-reduced-motion: reduce)": {
@@ -1471,6 +1572,9 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
+            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+              "--caps-touch-target": "32px"
+            },
             ".caps-input": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -1568,6 +1672,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-collapse": {
             "display": "grid",
@@ -1660,6 +1770,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-activity-line-leading": {
             "width": "var(--stipe-icon-size-lg)",
@@ -1733,6 +1849,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-tool-call": {
             "display": "inline-flex",
@@ -1856,6 +1978,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-field,.caps-field-copy": {
             "display": "flex",
@@ -2233,6 +2361,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-dialog-popup-default": {
             "width": "min(\n    var(--container-lg),\n    calc(\n      100% - max(1rem, env(safe-area-inset-left)) -\n        max(1rem, env(safe-area-inset-right))\n    )\n  )",
@@ -2329,6 +2463,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer caps-app-bar": {
           ".caps-app-bar": {
             "position": "relative",
@@ -2700,6 +2840,12 @@
             "backgroundColor": "transparent !important"
           }
         },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@property --caps-game-host-ink": {
           "syntax": "\"<color>\"",
           "inherits": "true",
@@ -2788,6 +2934,12 @@
           ".caps-glide-host [data-glide-stand-in=\"\"]": {
             "backgroundColor": "transparent !important"
           }
+        },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
         },
         "@layer utilities": {
           ".caps-composer-toolbar\n  > .caps-status-tray\n  .caps-status-tray-row\n  :is(.caps-keycap-button, .caps-status-tray-chip, .caps-select)": {
@@ -2929,7 +3081,7 @@
             "alignItems": "center",
             "gap": "var(--spacing-sm)",
             "width": "100%",
-            "minHeight": "2.25rem",
+            "minHeight": "2rem",
             "padding": "var(--spacing-xs) var(--spacing-sm)",
             "border": "var(--border) solid transparent",
             "borderRadius": "var(--radius-field)",
@@ -2969,8 +3121,8 @@
             "opacity": 1
           },
           ".caps-input:focus-visible": {
-            "outline": "2px solid var(--caps-focus-ring)",
-            "outlineOffset": "2px"
+            "outline": "1px solid var(--caps-focus-ring)",
+            "outlineOffset": "1px"
           },
           ".caps-input[aria-invalid]:not([aria-invalid=\"false\"])": {
             "--caps-input-edge": "var(--color-error)",
@@ -2982,13 +3134,45 @@
             "opacity": 0.45,
             "cursor": "not-allowed"
           },
-          ".caps-button-filled.caps-input-group-control": {
+          ".caps-input-group > .caps-input-group-control": {
+            "--join-ss": "0",
+            "--join-se": "0",
+            "--join-es": "0",
+            "--join-ee": "0"
+          },
+          ".caps-input-group > .caps-input-group-control:first-child": {
+            "--join-ss": "var(--radius-field)",
+            "--join-es": "var(--radius-field)"
+          },
+          ".caps-input-group > .caps-input-group-control:last-child": {
+            "--join-se": "var(--radius-field)",
+            "--join-ee": "var(--radius-field)"
+          },
+          ".caps-input-group > .caps-input-group-control:not(:first-child)": {
+            "marginInlineStart": "calc(var(--border) * -1 * var(--join-h, 1))",
+            "marginBlockStart": "calc(var(--border) * -1 * var(--join-v, 0))"
+          },
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control": {
             "translate": "none",
             "scale": "none",
+            "outlineOffset": "-1px",
             "boxShadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18))"
           },
-          ".caps-button-filled.caps-input-group-control:not(:disabled):not(\n    [aria-disabled=\"true\"]\n  ):is(:active, .btn-active)": {
+          ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control:not(\n    :disabled\n  ):not([aria-disabled=\"true\"]):is(:active, .btn-active)": {
             "boxShadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08))"
+          },
+          ".caps-input-group-control:focus-visible": {
+            "position": "relative",
+            "zIndex": 1,
+            "outline": "1px solid var(--caps-focus-ring)",
+            "outlineOffset": "-1px"
+          },
+          ".caps-button.btn-outline.caps-input-group-control": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 40%,\n    transparent\n  )"
+          },
+          ".caps-button.btn-outline.caps-input-group-control:is(\n    :disabled,\n    [aria-disabled=\"true\"]\n  ):not([aria-busy=\"true\"])": {
+            "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 22%,\n    transparent\n  )",
+            "color": "var(\n    --caps-button-disabled-ink,\n    color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-200))\n  )"
           }
         },
         "@media (prefers-reduced-motion: reduce)": {
@@ -3005,6 +3189,9 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
+            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+              "--caps-touch-target": "32px"
+            },
             ".caps-input,.caps-select": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -3211,6 +3398,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-faq-chat": {
             "display": "flex",
@@ -3329,6 +3522,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-spec-ruler": {
             "--caps-spec-tick": "color-mix(\n      in oklab,\n      var(--color-base-content) 55%,\n      transparent\n    )",
@@ -3616,6 +3815,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-card-grid > .caps-pricing-card": { "height": "100%" },
           ".caps-pricing-card-banded": {
@@ -3739,6 +3944,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-permission-grid": {
             "display": "block",
@@ -3918,6 +4129,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-upload-row": {
             "borderRadius": "var(--radius-field)",
@@ -4006,6 +4223,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-plate": { "margin": "0", "color": "var(--card-ink)" },
           ".caps-plate-image": {
@@ -5478,6 +5701,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-game-share": {
             "--caps-card-edge": "var(\n      --caps-card-interactive-edge,\n      color-mix(\n        in oklab,\n        var(--color-base-content) calc(13% + (1 - var(--depth)) * 87%),\n        transparent\n      )\n    )",
@@ -5585,6 +5814,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-fuse": {
             "color": "var(--caps-fuse-color, inherit)",
@@ -5681,6 +5916,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-composer-toolbar\n  > .caps-status-tray\n  .caps-status-tray-row\n  :is(.caps-keycap-button, .caps-status-tray-chip, .caps-select)": {
             "height": "var(--caps-status-tray-key-height)",
@@ -5747,6 +5988,9 @@
         },
         "@layer caps-touch-targets": {
           "@media (pointer: coarse)": {
+            ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+              "--caps-touch-target": "32px"
+            },
             ".caps-select": {
               "minWidth": "var(--caps-touch-target)",
               "minHeight": "var(--caps-touch-target)"
@@ -5808,6 +6052,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ":is(.caps-form, .caps-form-section)[data-layout=\"columns\"]\n  :is(\n    .caps-field[data-orientation=\"vertical\"],\n    .caps-field[data-orientation=\"horizontal\"] > .caps-field-row\n  )\n  > .caps-checkbox": {
             "width": "24px",
@@ -5964,6 +6214,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-radio": {
             "display": "inline-grid",
@@ -5975,6 +6231,11 @@
             "color": "color-mix(\n    in oklab,\n    var(--color-base-content) 35%,\n    var(--color-base-100)\n  )",
             "borderRadius": "var(--radius-full)",
             "transition": "color var(--stipe-motion-normal) ease"
+          },
+          ".caps-radio[data-density=\"compact\"]": {
+            "--caps-touch-target": "32px",
+            "width": "16px",
+            "height": "16px"
           },
           ".caps-radio[data-custom-indicator]": {
             "width": "100%",
@@ -6087,6 +6348,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ":is(.caps-form, .caps-form-section)[data-layout=\"columns\"]\n  :is(\n    .caps-field[data-orientation=\"vertical\"],\n    .caps-field[data-orientation=\"horizontal\"] > .caps-field-row\n  )\n  > .caps-switch": {
             "width": "40px",
@@ -6219,6 +6486,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-card": {
             "--caps-card-edge": "color-mix(\n      in oklab,\n      var(--color-base-content) calc(13% + (1 - var(--depth)) * 87%),\n      transparent\n    )",
@@ -6544,6 +6817,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-badge.caps-badge-quiet": {
             "height": "auto",
@@ -6600,6 +6879,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-alert": {
             "borderRadius": "var(--radius-field)",
@@ -6700,6 +6985,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-composer-toolbar > .caps-status-tray": {
             "flex": 1,
@@ -6861,6 +7152,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer components": {
           ".caps-gooey-motion": {
             "--caps-gooey-duration": "var(--stipe-motion-spring-duration)",
@@ -7018,6 +7315,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-loader": {
             "display": "inline-flex",
@@ -7209,6 +7512,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-fieldset[data-layout=\"columns\"]:has(\n    .caps-icon-choice:not([data-swatch])\n  )": {
             "--caps-fieldset-legend-line": "3.25rem"
@@ -7396,6 +7705,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-fieldset[data-layout=\"columns\"]:has(\n    .caps-icon-choice:not([data-swatch])\n  )": {
             "--caps-fieldset-legend-line": "3.25rem"
@@ -7596,6 +7911,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-fieldset[data-layout=\"columns\"]:has(\n    .caps-icon-choice:not([data-swatch])\n  )": {
             "--caps-fieldset-legend-line": "3.25rem"
@@ -7788,6 +8109,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-generation-frame": {
             "position": "relative",
@@ -7881,6 +8208,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-send-action": {
             "--caps-keycap-width": "auto",
@@ -7959,6 +8292,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-code-input": {
             "position": "relative",
@@ -8145,6 +8484,12 @@
             "backgroundColor": "transparent !important"
           }
         },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@property --caps-game-host-ink": {
           "syntax": "\"<color>\"",
           "inherits": "true",
@@ -8240,6 +8585,12 @@
             "backgroundColor": "transparent !important"
           }
         },
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@property --caps-game-host-ink": {
           "syntax": "\"<color>\"",
           "inherits": "true",
@@ -8329,6 +8680,12 @@
       "css": {
         "@import \"@fungi.computer/stipe/styles.css\"": {},
         "@plugin \"@tailwindcss/typography\"": {},
+        "@utility caps-stat-plain": {
+          "border": "0",
+          "borderRadius": "0",
+          "background": "transparent",
+          "boxShadow": "none"
+        },
         "@layer utilities": {
           ".caps-store-card": {
             "containerType": "inline-size",

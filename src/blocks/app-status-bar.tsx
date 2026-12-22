@@ -120,13 +120,19 @@ export function AppStatusItem({
   return <span {...props} className={cn("caps-app-status-item", className)} />;
 }
 
-/** A readout's words, shortened with an ellipsis when the bar is tight. */
+/**
+ * A readout's words, shortened with an ellipsis when the bar is tight and left
+ * out when there is no room to read them.
+ */
 export function AppStatusText({
+  children,
   className,
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span {...props} className={cn("caps-app-status-item-text", className)} />
+    <span {...props} className={cn("caps-app-status-item-text", className)}>
+      <span>{children}</span>
+    </span>
   );
 }
 
@@ -185,6 +191,7 @@ export function StatusBarPicker({
       {...(open === undefined ? {} : { open })}
       {...(onOpenChange === undefined ? {} : { onOpenChange })}
       aria-label={noun}
+      className="caps-status-bar-picker-root"
       contentClassName="caps-status-bar-picker-list"
       emptyMessage={
         options.length === 0

@@ -10,6 +10,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { WindowHeader, WindowActions } from "../dist/components/window.js";
 import { AppStatusBar } from "../dist/blocks/app-status-bar.js";
+import { LoadingState } from "../dist/blocks/loading-state.js";
+import { Stat } from "../dist/components/stat.js";
 
 // Rows stay at 32px at every window width. Only a touch-first device
 // (`pointer: coarse`) grows them to 44px. Each App runs in its own frame, so
@@ -24,7 +26,15 @@ const windowMarkup = renderToStaticMarkup(
       title: "Backpack",
       density: "compact",
       handleProps: {},
-      primary: [{ id: "run", label: "Run", icon: "play" }],
+      primary: [
+        { id: "run", label: "Run", icon: "play" },
+        {
+          id: "queued",
+          label: "Queued",
+          disabled: true,
+          statusTone: "warning",
+        },
+      ],
       actions: createElement(WindowActions, {
         title: "Backpack",
         onClose: noop,
@@ -50,6 +60,31 @@ const windowMarkup = renderToStaticMarkup(
         },
         "Rotate",
       ),
+      createElement(LoadingState, {
+        framed: false,
+        size: "sm",
+        message: "Loading usage",
+        className: "px-xl py-xs",
+        "data-loading-inset": "usage",
+      }),
+      createElement(LoadingState, {
+        framed: false,
+        size: "sm",
+        message: "Loading file",
+        className: "p-md",
+        "data-loading-inset": "file",
+      }),
+      createElement(Stat, {
+        label: "Recorded awake today",
+        value: "2h 14m",
+        density: "compact",
+        appearance: "plain",
+      }),
+      createElement(
+        "p",
+        { "data-stat-note": "" },
+        "Billed per second while awake.",
+      ),
     ),
     createElement(
       AppStatusBar,
@@ -74,19 +109,105 @@ const tokens = ":root{--spacing-2xl:2rem}";
 const frameDoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>${tokens}</style><style>${css}</style><body style="margin:0">${windowMarkup}</body>`;
 
 async function measure(frame) {
-  return frame.evaluate(() => {
+  const measured = await frame.evaluate(() => {
     const height = (selector) =>
       globalThis.document.querySelector(selector).getBoundingClientRect()
         .height;
     return {
+      loading: [
+        ...globalThis.document.querySelectorAll("[data-loading-inset]"),
+      ].map((el) => {
+        const style = globalThis.getComputedStyle(el);
+        return {
+          name: el.dataset.loadingInset,
+          left: style.paddingLeft,
+          top: style.paddingTop,
+        };
+      }),
+      pendingOutline: (() => {
+        const style = globalThis.getComputedStyle(
+          globalThis.document.querySelector(
+            ".caps-window-header .caps-button:disabled",
+          ),
+        );
+        return {
+          width: style.outlineWidth,
+          style: style.outlineStyle,
+          offset: style.outlineOffset,
+        };
+      })(),
       width: globalThis.innerWidth,
       header: height(".caps-window-header"),
-      headerButton: height(".caps-window-header button"),
+      // The title is a drag handle and leaves room for the header border.
+      // Measure a real Caps control for the touch-target requirement.
+      headerButton: height(".caps-window-header .caps-button"),
+      handleFits: (() => {
+        const handle = globalThis.document
+          .querySelector(".caps-window-title")
+          .getBoundingClientRect();
+        const header = globalThis.document
+          .querySelector(".caps-window-header")
+          .getBoundingClientRect();
+        return handle.top >= header.top && handle.bottom <= header.bottom;
+      })(),
       statusBar: height(".caps-app-status-bar"),
+      statusKeyFits: (() => {
+        const bar = globalThis.document
+          .querySelector(".caps-app-status-bar")
+          .getBoundingClientRect();
+        const key = globalThis.document
+          .querySelector(".caps-app-status-bar .caps-keycap-button")
+          .getBoundingClientRect();
+        return key.top >= bar.top && key.bottom <= bar.bottom;
+      })(),
       bodyButton: height(".caps-window > div .caps-button"),
       compactKey: height("[data-compact-key]"),
+      stat: (() => {
+        const label = globalThis.document.querySelector(".caps-stat-plain dt");
+        const value = globalThis.document.querySelector(".caps-stat-plain dd");
+        const note = globalThis.document.querySelector("[data-stat-note]");
+        return {
+          label: label.getBoundingClientRect().left,
+          value: value.getBoundingClientRect().left,
+          note: note.getBoundingClientRect().left,
+          fontSize: globalThis.getComputedStyle(value).fontSize,
+        };
+      })(),
     };
   });
+  assert.deepEqual(
+    measured.loading,
+    [
+      { name: "usage", left: "24px", top: "4px" },
+      { name: "file", left: "12px", top: "12px" },
+    ],
+    "unframed LoadingState honours caller padding",
+  );
+  assert.equal(
+    measured.pendingOutline.style,
+    "none",
+    "a disabled header action has one border without an extra rim",
+  );
+  assert.ok(
+    measured.handleFits,
+    "the title handle fits inside the header border",
+  );
+  assert.equal(
+    measured.stat.label,
+    measured.stat.note,
+    "plain Stat label aligns with surrounding copy",
+  );
+  assert.equal(
+    measured.stat.value,
+    measured.stat.note,
+    "plain Stat value aligns with surrounding copy",
+  );
+  assert.equal(
+    measured.stat.fontSize,
+    "18px",
+    "plain compact Stat uses the tool scale",
+  );
+  return measured;
 }
 
 const browser = await launchIsolatedChromium(chromium, []);
@@ -119,6 +240,21 @@ try {
   for (const handle of await page.locator("iframe").elementHandles()) {
     const frame = await handle.contentFrame();
     const m = await measure(frame);
+    assert.equal(
+      m.stat.label,
+      m.stat.note,
+      "plain Stat label aligns with surrounding copy",
+    );
+    assert.equal(
+      m.stat.value,
+      m.stat.note,
+      "plain Stat value aligns with surrounding copy",
+    );
+    assert.equal(
+      m.stat.fontSize,
+      "18px",
+      "plain compact Stat uses the tool scale",
+    );
     assert.ok(m.width < 640, `frame is narrow (${m.width})`);
     assert.ok(m.header <= 32, `side-by-side header ${m.header}`);
     assert.ok(m.headerButton <= 32, `side-by-side button ${m.headerButton}`);
@@ -157,7 +293,7 @@ try {
   if (shots) await mousePage.screenshot({ path: join(shots, "mouse-390.png") });
   await mouse.close();
 
-  // Touch-first (`pointer: coarse`) grows rows to 44px.
+  // Touch-first controls reach 44px; the status bar keeps its 32px contract.
   const touch = await browser.newContext({
     viewport: { width: 390, height: 800 },
     hasTouch: true,
@@ -176,10 +312,12 @@ try {
     touchRows.headerButton >= 44,
     `touch button ${touchRows.headerButton}`,
   );
-  assert.ok(
-    touchRows.statusBar >= 44,
+  assert.equal(
+    touchRows.statusBar,
+    32,
     `touch status bar ${touchRows.statusBar}`,
   );
+  assert.ok(touchRows.statusKeyFits, "status controls fit inside the 32px bar");
   assert.ok(
     touchRows.bodyButton >= 44,
     `touch body button ${touchRows.bodyButton}`,
@@ -191,7 +329,7 @@ try {
   if (shots) await touchPage.screenshot({ path: join(shots, "touch-390.png") });
   await touch.close();
   globalThis.console.log(
-    "Row height: 32px side by side and at 390px with a mouse; 44px under pointer: coarse.",
+    "Row height: compact bars stay 32px; touch controls reach 44px; plain Stat aligns with surrounding copy.",
   );
 } finally {
   await browser.close();

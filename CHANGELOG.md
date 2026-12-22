@@ -1,5 +1,24 @@
 # @fungi.computer/caps
 
+## 0.27.3
+
+### Patch Changes
+
+- Changes since 0.27.2:
+
+  - fix(caps): give the status bar name the room there is
+  - fix(caps): give the window title handle a full 44px touch target
+  - fix(tourtois): keep reload on screen in a phone window's status bar
+  - fix(caps): preserve compact icon touch targets
+  - fix(caps): keep joined actions fully visible while pending
+  - fix(shed): finish compact control and recovery polish
+  - fix(caps): align plain compact statistics with surrounding copy
+  - fix(shed): preserve waiting reasons during terminal recovery
+  - fix(caps): align compact controls and lifecycle feedback
+
+- Updated dependencies
+  - @fungi.computer/stipe@0.1.5
+
 ## 0.27.2
 
 ### Patch Changes

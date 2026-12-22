@@ -39,7 +39,7 @@ export type StatusSize = "default" | "compact";
 export type StatusAppearance = "plain" | "chip";
 
 const toneClasses = {
-  neutral: "text-base-content",
+  neutral: "text-base-content/55",
   primary: "text-primary",
   secondary: "text-secondary",
   accent: "text-accent",

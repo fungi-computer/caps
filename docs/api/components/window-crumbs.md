@@ -80,6 +80,14 @@ optional variant?: "primary" | "outline" | "ghost";
 
 Which Caps button a primary command wears; default `outline`.
 
+##### statusTone?
+
+```ts
+optional statusTone?: Extract<StatusTone, "neutral" | "info" | "warning" | "success" | "error">;
+```
+
+State of the resource controlled by this command.
+
 ##### tone?
 
 ```ts

@@ -63,8 +63,25 @@
     white-space: nowrap;
   }
 
+  /* A readout with under six characters of room is left out, not shown as a
+     stub: its words wrap below the one visible line behind the empty mark. */
   .caps-app-status-item-text {
+    display: flex;
+    flex-wrap: wrap;
     min-width: 0;
+    height: 1lh;
+    overflow: hidden;
+  }
+
+  .caps-app-status-item-text::before {
+    content: "";
+    height: 100%;
+  }
+
+  .caps-app-status-item-text > span {
+    flex: 1 1 6ch;
+    min-width: 0;
+    max-width: max-content;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -75,6 +92,8 @@
 
   .caps-app-status-bar-end {
     flex: 0 1 auto;
+    /* Two readouts at the far end stay two readouts. */
+    gap: var(--spacing-md);
     min-width: 0;
     margin-inline-start: auto;
     overflow: hidden;
@@ -116,11 +135,18 @@
     outline-offset: -2px;
   }
 
-  /* The picker may shrink and truncate its label before the bar overflows. */
-  .caps-status-bar-picker {
-    flex: 0 1 auto;
+  /* The label takes the room there is. A long name is capped and truncates
+     before it can push the save state or an action such as Reload out. */
+  .caps-status-bar-picker-root {
+    /* Readouts (1000) give way first, then the name, and the far end last. */
+    flex: 0 100 auto;
     min-width: 0;
     max-width: 14rem;
+  }
+
+  .caps-status-bar-picker {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .caps-status-bar-picker > svg {
@@ -218,4 +244,21 @@
 .caps-app-status-bar .caps-keycap-led {
   position: static;
   flex: none;
+}
+
+@layer utilities {
+  .caps-app-status-bar-rule:not(
+    :has(
+      ~ .caps-app-status-item,
+      ~ .caps-status-bar-chip,
+      ~ .caps-window-secondary:not(:empty)
+    )
+  ) {
+    display: none;
+  }
+  .caps-app-status-bar > .caps-app-status-item + .caps-app-status-item::before {
+    content: "·";
+    margin-inline-end: var(--spacing-xs);
+    color: var(--stipe-fg-muted);
+  }
 }

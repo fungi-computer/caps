@@ -9,6 +9,8 @@ export type ResizeHandleProps = Omit<
   "aria-label": string;
   orientation: "horizontal" | "vertical";
   variant?: "grip" | "notch";
+  /** Keep an 8px gutter in a compact split pane. */
+  density?: "regular" | "compact";
   value: number;
   min: number;
   max: number;
@@ -23,6 +25,7 @@ export const ResizeHandle = forwardRef<HTMLDivElement, ResizeHandleProps>(
       className,
       orientation,
       variant = "grip",
+      density = "regular",
       value,
       min,
       max,
@@ -38,6 +41,7 @@ export const ResizeHandle = forwardRef<HTMLDivElement, ResizeHandleProps>(
         ref={ref}
         className={cn("caps-resize-handle", className)}
         data-resize-variant={variant}
+        data-density={density}
         role="separator"
         aria-orientation={orientation}
         aria-valuemin={Math.round(min)}

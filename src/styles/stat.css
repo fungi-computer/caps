@@ -4,3 +4,20 @@
     padding-inline: var(--spacing-sm);
   }
 }
+
+@utility caps-stat-plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  & > .stat {
+    padding: 0;
+  }
+  &.caps-stat-compact > .stat {
+    padding: 0;
+  }
+  &.caps-stat-compact .stat-value {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+}

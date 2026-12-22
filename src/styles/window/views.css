@@ -117,7 +117,7 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-    color: inherit;
+    color: var(--color-base-content);
     background: transparent;
   }
   .caps-window-view-count {
@@ -193,6 +193,11 @@
       height: 44px;
       min-height: 44px;
       max-height: 44px;
+    }
+    /* The header's border sits inside its 44px; the title handle reaches
+       over it so the whole row is its touch target. */
+    .caps-window-header[data-caps-bar] > .caps-window-title {
+      margin-bottom: calc(-1 * var(--border));
     }
     .caps-window-views {
       --caps-touch-target: 44px;

@@ -28,6 +28,12 @@
   "css": {
     "@import \"@fungi.computer/stipe/styles.css\"": {},
     "@plugin \"@tailwindcss/typography\"": {},
+    "@utility caps-stat-plain": {
+      "border": "0",
+      "borderRadius": "0",
+      "background": "transparent",
+      "boxShadow": "none"
+    },
     "@layer utilities": {
       ".caps-search-input": {
         "position": "relative",
@@ -81,8 +87,8 @@
         "opacity": 1
       },
       ".caps-input:focus-visible": {
-        "outline": "2px solid var(--caps-focus-ring)",
-        "outlineOffset": "2px"
+        "outline": "1px solid var(--caps-focus-ring)",
+        "outlineOffset": "1px"
       },
       ".caps-input[aria-invalid]:not([aria-invalid=\"false\"])": {
         "--caps-input-edge": "var(--color-error)",
@@ -100,13 +106,45 @@
           "outlineOffset": "2px"
         }
       },
-      ".caps-button-filled.caps-input-group-control": {
+      ".caps-input-group > .caps-input-group-control": {
+        "--join-ss": "0",
+        "--join-se": "0",
+        "--join-es": "0",
+        "--join-ee": "0"
+      },
+      ".caps-input-group > .caps-input-group-control:first-child": {
+        "--join-ss": "var(--radius-field)",
+        "--join-es": "var(--radius-field)"
+      },
+      ".caps-input-group > .caps-input-group-control:last-child": {
+        "--join-se": "var(--radius-field)",
+        "--join-ee": "var(--radius-field)"
+      },
+      ".caps-input-group > .caps-input-group-control:not(:first-child)": {
+        "marginInlineStart": "calc(var(--border) * -1 * var(--join-h, 1))",
+        "marginBlockStart": "calc(var(--border) * -1 * var(--join-v, 0))"
+      },
+      ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control": {
         "translate": "none",
         "scale": "none",
+        "outlineOffset": "-1px",
         "boxShadow": "inset 0 1px 0 oklch(100% 0 0 / calc(var(--depth) * 0.18))"
       },
-      ".caps-button-filled.caps-input-group-control:not(:disabled):not(\n    [aria-disabled=\"true\"]\n  ):is(:active, .btn-active)": {
+      ".caps-button:is(.caps-button-filled, .btn-outline).caps-input-group-control:not(\n    :disabled\n  ):not([aria-disabled=\"true\"]):is(:active, .btn-active)": {
         "boxShadow": "inset 0 1px 0 oklch(0% 0 0 / calc(var(--depth) * 0.08))"
+      },
+      ".caps-input-group-control:focus-visible": {
+        "position": "relative",
+        "zIndex": 1,
+        "outline": "1px solid var(--caps-focus-ring)",
+        "outlineOffset": "-1px"
+      },
+      ".caps-button.btn-outline.caps-input-group-control": {
+        "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 40%,\n    transparent\n  )"
+      },
+      ".caps-button.btn-outline.caps-input-group-control:is(\n    :disabled,\n    [aria-disabled=\"true\"]\n  ):not([aria-busy=\"true\"])": {
+        "--caps-button-border-color": "color-mix(\n    in oklab,\n    var(--color-base-content) 22%,\n    transparent\n  )",
+        "color": "var(\n    --caps-button-disabled-ink,\n    color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-200))\n  )"
       }
     },
     "@media (prefers-reduced-motion: reduce)": {
@@ -123,6 +161,9 @@
     },
     "@layer caps-touch-targets": {
       "@media (pointer: coarse)": {
+        ":is(\n      .caps-button.btn-sm:not(.caps-icon-button),\n      .caps-input.input-sm,\n      .caps-select.select-sm\n    )": {
+          "--caps-touch-target": "32px"
+        },
         ".caps-input": {
           "minWidth": "var(--caps-touch-target)",
           "minHeight": "var(--caps-touch-target)"

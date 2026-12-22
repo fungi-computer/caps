@@ -20,12 +20,13 @@ Props accepted by Stat.
 
 #### Type Declaration
 
-| Name           | Type                       | Description                                                          |
-| -------------- | -------------------------- | -------------------------------------------------------------------- |
-| `label`        | `ReactNode`                | -                                                                    |
-| `value`        | `ReactNode`                | -                                                                    |
-| `description?` | `ReactNode`                | -                                                                    |
-| `density?`     | `"regular"` \| `"compact"` | Reduce internal padding when a statistic sits inside a compact card. |
+| Name           | Type                       | Description                                                              |
+| -------------- | -------------------------- | ------------------------------------------------------------------------ |
+| `label`        | `ReactNode`                | -                                                                        |
+| `value`        | `ReactNode`                | -                                                                        |
+| `description?` | `ReactNode`                | -                                                                        |
+| `density?`     | `"regular"` \| `"compact"` | Reduce internal padding when a statistic sits inside a compact card.     |
+| `appearance?`  | `"card"` \| `"plain"`      | Plain statistics borrow their parent surface and align to its text edge. |
 
 ## Variables
 

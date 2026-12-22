@@ -67,3 +67,10 @@
     0 -5px 0 color-mix(in oklab, var(--color-base-content) 45%, transparent),
     0 5px 0 color-mix(in oklab, var(--color-base-content) 45%, transparent);
 }
+
+.caps-resize-handle[data-density="compact"][aria-orientation="horizontal"] {
+  height: 8px;
+}
+.caps-resize-handle[data-density="compact"][aria-orientation="vertical"] {
+  width: 8px;
+}
