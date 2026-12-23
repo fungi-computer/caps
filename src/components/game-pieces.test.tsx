@@ -86,6 +86,23 @@ describe("KeycapButton", () => {
 });
 
 describe("KeycapButton as a disclosure", () => {
+  it.each([false, true])("preserves native aria-expanded=%s", (expanded) => {
+    const view = render(<KeycapButton label="Open" aria-expanded={expanded} />);
+    const button = requireValue(view.queryBySelector("button"), "button");
+    expect(button.getAttribute("aria-expanded")).toBe(String(expanded));
+    expect(
+      button.querySelector(".caps-keycap-led")?.getAttribute("data-lit"),
+    ).toBe(String(expanded));
+  });
+
+  it("keeps the explicit disclosure prop authoritative", () => {
+    const view = render(
+      <KeycapButton label="Open" expanded={false} aria-expanded />,
+    );
+    const button = requireValue(view.queryBySelector("button"), "button");
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("reports expanded instead of pressed and lights its lamp", () => {
     const view = render(<KeycapButton label="Build" shortcut="B" expanded />);
     const button = requireValue(view.queryBySelector("button"), "button");

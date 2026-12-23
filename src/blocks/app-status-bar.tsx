@@ -1,8 +1,10 @@
 import {
   Activity,
+  Bot,
   Check,
   ChevronsUpDown,
   Folder,
+  Monitor,
   Plug,
   ShieldCheck,
 } from "lucide-react";
@@ -45,7 +47,8 @@ export type AppStatusBarProps = HTMLAttributes<HTMLElement> & {
 
 /**
  * One App window's status bar: its attachment first, then the App's own
- * readouts, with an optional far-end readout. One bar per window, at most 32px.
+ * readouts, with an optional far-end readout. One bar per window: 32px with a
+ * mouse, with full-height targets for touch.
  * Secondary commands and status spill here before header views lose labels.
  */
 export function AppStatusBar({
@@ -227,6 +230,13 @@ export function StatusBarPicker({
   open,
   onOpenChange,
 }: StatusBarPickerProps) {
+  const mark =
+    icon ??
+    (noun === "Computer" ? (
+      <Monitor aria-hidden="true" />
+    ) : noun === "Agent" ? (
+      <Bot aria-hidden="true" />
+    ) : null);
   const label =
     options.find((option) => option.id === value)?.label ??
     (value === null ? (placeholder ?? `No ${noun}`) : noun);
@@ -249,7 +259,7 @@ export function StatusBarPicker({
       placeholder={`Search ${pluralNoun}…`}
       renderItem={(option) => (
         <span className="caps-status-bar-picker-option">
-          {icon}
+          {mark}
           {option.label}
         </span>
       )}
@@ -262,7 +272,7 @@ export function StatusBarPicker({
           title={`${noun}: ${label}`}
           disabled={disabled}
         >
-          {icon}
+          {mark}
           <span className="caps-status-bar-picker-label">{label}</span>
           <ChevronsUpDown aria-hidden="true" />
         </Button>

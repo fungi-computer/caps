@@ -250,3 +250,51 @@ it("uses the existing searchable picker for an Agent without a Computer", async 
   });
   expect(used).toHaveBeenCalledExactlyOnceWith(null, "computer-39");
 });
+
+it("gives App-declared Computer and Agent pickers a mark beside their named choice", () => {
+  const view = render(
+    <AppStatusBar>
+      {[
+        {
+          id: "computer",
+          text: "Computer",
+          plural: "Computers",
+          name: "Workbench",
+        },
+        { id: "agent", text: "Agent", plural: "Agents", name: "Gardener" },
+      ].map(({ id, text, plural, name }) => (
+        <AppStatusControl
+          key={id}
+          container={null}
+          item={{
+            kind: "picker",
+            id,
+            text,
+            plural,
+            value: id,
+            placeholder: `Choose ${text}`,
+            options: [{ id, text: name }],
+          }}
+          onUse={() => undefined}
+        />
+      ))}
+    </AppStatusBar>,
+  );
+  for (const [noun, name] of [
+    ["Computer", "Workbench"],
+    ["Agent", "Gardener"],
+  ] as const) {
+    const trigger = requireValue(
+      view.container.querySelector<HTMLButtonElement>(
+        `button[aria-label="${noun}: ${name}"]`,
+      ),
+      "named picker",
+    );
+    expect(trigger.title).toBe(`${noun}: ${name}`);
+    expect(trigger.firstElementChild?.tagName.toLowerCase()).toBe("svg");
+    expect(trigger.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
+    expect(
+      trigger.querySelector(".caps-status-bar-picker-label")?.textContent,
+    ).toBe(name);
+  }
+});

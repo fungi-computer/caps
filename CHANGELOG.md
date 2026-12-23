@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.27.7
+
+### Patch Changes
+
+- Changes since 0.27.6:
+
+  - fix(caps): draw footer picker focus inside the control
+  - fix(caps): keep footer pickers readable in narrow windows
+  - fix(caps): preserve disclosure accessibility state
+
 ## 0.27.6
 
 ### Patch Changes

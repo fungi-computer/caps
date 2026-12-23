@@ -10,7 +10,8 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--spacing-xs);
+    container: app-status-bar / inline-size;
     min-width: 0;
     min-height: var(--spacing-2xl);
     padding-inline: var(--spacing-xs) var(--spacing-md);
@@ -36,8 +37,8 @@
     margin-block: var(--spacing-xs);
   }
 
-  /* On a phone an iconed key shows its icon; its name stays for readers. */
-  @media (max-width: 640px) {
+  /* Follow the window width, including a narrow window on a wide desktop. */
+  @container app-status-bar (max-width: 640px) {
     .caps-app-status-bar
       .caps-keycap-button:has(.caps-keycap-button-icon)
       .caps-keycap-button-label {
@@ -128,13 +129,21 @@
   .caps-status-bar-picker-root {
     /* Readouts (1000) give way first, then the name, and the far end last. */
     flex: 0 100 auto;
-    min-width: 0;
+    /* Keep six legend characters beside the mark and disclosure arrows. */
+    min-width: calc(3.3em + 2.5rem + var(--border) * 2);
     max-width: 14rem;
   }
 
   .caps-status-bar-picker {
+    gap: var(--spacing-xs);
+    padding-inline: var(--spacing-xs);
     min-width: 0;
     max-width: 100%;
+  }
+
+  .caps-app-status-bar .caps-status-bar-picker:focus-visible {
+    outline: 2px solid var(--caps-focus-ring);
+    outline-offset: -2px;
   }
 
   .caps-status-bar-picker > svg {
@@ -177,8 +186,8 @@
     height: 0.875rem;
   }
 
-  /* On a phone an iconed chip shows its icon; its name stays for readers. */
-  @media (max-width: 640px) {
+  /* Compact chips keep their full label for assistive technology. */
+  @container app-status-bar (max-width: 640px) {
     .caps-status-bar-chip:has(.caps-status-bar-chip-icon)
       .caps-status-bar-chip-label {
       position: absolute;

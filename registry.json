@@ -7013,6 +7013,13 @@
             "alignItems": "center"
           }
         },
+        "@layer caps-window": {
+          "@media (pointer: coarse)": {
+            ".caps-app-status-bar .caps-status-bar-picker": {
+              "minHeight": "var(--caps-touch-target)"
+            }
+          }
+        },
         "@layer components": {
           ".caps-status": {
             "display": "inline-flex",

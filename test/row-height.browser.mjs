@@ -322,7 +322,7 @@ try {
   if (shots) await mousePage.screenshot({ path: join(shots, "mouse-390.png") });
   await mouse.close();
 
-  // Touch-first controls reach 44px; the status bar keeps its 32px contract.
+  // Touch-first bars and their controls reach 44px.
   const touch = await browser.newContext({
     viewport: { width: 390, height: 800 },
     hasTouch: true,
@@ -349,10 +349,13 @@ try {
   );
   assert.equal(
     touchRows.statusBar,
-    32,
+    44,
     `touch status bar ${touchRows.statusBar}`,
   );
-  assert.ok(touchRows.statusKeyFits, "status controls fit inside the 32px bar");
+  assert.ok(
+    touchRows.statusKeyFits,
+    "status controls fit inside the touch bar",
+  );
   assert.ok(
     touchRows.bodyButton >= 44,
     `touch body button ${touchRows.bodyButton}`,

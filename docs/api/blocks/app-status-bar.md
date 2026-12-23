@@ -375,8 +375,9 @@ function AppStatusBar(__namedParameters): Element;
 ```
 
 One App window's status bar: its attachment first, then the App's own readouts,
-with an optional far-end readout. One bar per window, at most 32px. Secondary
-commands and status spill here before header views lose labels.
+with an optional far-end readout. One bar per window: 32px with a mouse, with
+full-height targets for touch. Secondary commands and status spill here before
+header views lose labels.
 
 #### Parameters
 

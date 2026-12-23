@@ -116,7 +116,8 @@ export const KeycapButton = forwardRef<HTMLButtonElement, KeycapButtonProps>(
     },
     ref,
   ) {
-    const lamp = pressed ?? expanded;
+    const disclosure = expanded ?? props["aria-expanded"];
+    const lamp = pressed ?? disclosure;
     return (
       <button
         {...props}
@@ -126,7 +127,7 @@ export const KeycapButton = forwardRef<HTMLButtonElement, KeycapButtonProps>(
         data-tone={tone}
         data-density={density === "compact" ? density : undefined}
         aria-pressed={pressed}
-        aria-expanded={expanded}
+        aria-expanded={disclosure}
         aria-keyshortcuts={props["aria-keyshortcuts"] ?? shortcut}
       >
         {lamp === undefined ? null : (

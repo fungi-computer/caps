@@ -187,6 +187,16 @@
   }
   /* Fine pointers keep compact bars; fingers retain their full target size. */
   @media (pointer: coarse) {
+    .caps-app-status-bar[data-caps-bar] {
+      --caps-touch-target: 44px;
+      --caps-app-status-bar-key-height: 44px;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
+    }
+    .caps-app-status-bar .caps-status-bar-picker {
+      min-height: var(--caps-touch-target);
+    }
     .caps-window-header[data-caps-bar],
     .caps-window-header[data-caps-bar][data-density="compact"] {
       --caps-touch-target: 44px;
