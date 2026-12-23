@@ -22,8 +22,8 @@ export function subscribeAppHeaders(listener: () => void): () => void {
 
 /**
  * A ref for the App's own top header row. While the element is mounted and
- * touches the top of the viewport, toasts open below it; it keeps clear of a
- * header that wraps, grows on touch or scrolls away. The element also carries
+ * joins the overlay host's top chrome, toasts open below it and the adjoining
+ * registered rows; clearance follows wrapping, touch sizing and scrolling. The element also carries
  * `data-caps-app-header`, so a proof can find it.
  */
 export function useAppHeaderRef(): (element: HTMLElement | null) => void {

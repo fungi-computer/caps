@@ -50,10 +50,10 @@ Call back whenever a header is registered or released.
 function useAppHeaderRef(): (element) => void;
 ```
 
-A ref for the App's own top header row. While the element is mounted and touches
-the top of the viewport, toasts open below it; it keeps clear of a header that
-wraps, grows on touch or scrolls away. The element also carries
-`data-caps-app-header`, so a proof can find it.
+A ref for the App's own top header row. While the element is mounted and joins
+the overlay host's top chrome, toasts open below it and the adjoining registered
+rows; clearance follows wrapping, touch sizing and scrolling. The element also
+carries `data-caps-app-header`, so a proof can find it.
 
 #### Returns
 

@@ -143,6 +143,11 @@
           "path": "../src/components/window-view-control.tsx",
           "type": "registry:ui",
           "target": "@ui/window-view-control.tsx"
+        },
+        {
+          "path": "../src/components/app-header.ts",
+          "type": "registry:ui",
+          "target": "@ui/app-header.ts"
         }
       ],
       "css": {

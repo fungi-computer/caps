@@ -4,8 +4,8 @@ import { cn } from "../lib/cn.js";
 import { Loader } from "./loader.js";
 import { Status } from "./status.js";
 import {
-  useEffect,
   useState,
+  useLayoutEffect,
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
@@ -74,23 +74,27 @@ function useNarrowScreen(): boolean {
 }
 
 /**
- * How far below the viewport top a header may start and still count as the
- * App's top header. An App often pads its own root (Trellis's editor pads its
+ * The small gap allowed before the host's first header and between adjoining
+ * chrome rows. An App often pads its own root (Trellis's editor pads its
  * bar by about 4px), so touching the top exactly would miss it; 8px is under
  * the toast gap, so a header further down is a different row.
  */
 const headerTopReach = 8;
 
 /**
- * The bottom edge of the registered App headers that touch the top of the
- * viewport (the lowest of them), or null when none does, when the
- * `--caps-app-header-height` default applies. Headers elsewhere on the page do
- * not count. It follows the headers' size, the window size and scrolling,
+ * The bottom edge of contiguous registered headers at the overlay host's top.
+ * The host may sit below a banner; its measured origin and the registered
+ * chrome rows own the clearance together. Disconnected content headers do not
+ * count. It follows the host and headers' size, the window size and scrolling,
  * once per frame, and changes state only when the value changes.
  */
-function useHeaderClearance(): number | null {
+function useHeaderClearance(root: HTMLElement | null): number | null {
   const [clearance, setClearance] = useState<number | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (root === null) return;
+    const host = root;
+    let observed = new Set<HTMLElement>();
+    let frame = 0;
     // Every browser has ResizeObserver; a non-browser renderer may not, and
     // then the header is still measured on mount, resize and scroll.
     const resize = observerHost.ResizeObserver
@@ -98,8 +102,6 @@ function useHeaderClearance(): number | null {
           schedule();
         })
       : undefined;
-    let observed = new Set<HTMLElement>();
-    let frame = 0;
     function schedule() {
       if (frame !== 0) return;
       frame = requestAnimationFrame(() => {
@@ -114,21 +116,29 @@ function useHeaderClearance(): number | null {
       for (const header of headers)
         if (!observed.has(header)) resize?.observe(header);
       observed = new Set(headers);
-      let bottom: number | null = null;
-      for (const header of headers) {
-        const box = header.getBoundingClientRect();
-        if (box.top <= headerTopReach && box.bottom > 0)
-          bottom = Math.max(bottom ?? 0, Math.ceil(box.bottom));
+      const origin = Math.max(0, host.getBoundingClientRect().top);
+      const boxes = Array.from(headers, (header) =>
+        header.getBoundingClientRect(),
+      )
+        .filter((box) => box.width > 0 && box.height > 0 && box.bottom > origin)
+        .sort((a, b) => a.top - b.top);
+      let bottom = origin;
+      let found = false;
+      for (const box of boxes) {
+        if (box.top > bottom + headerTopReach) break;
+        bottom = Math.max(bottom, Math.ceil(box.bottom));
+        found = true;
       }
-      setClearance(bottom);
+      setClearance(found ? bottom : null);
     }
-    const unsubscribe = subscribeAppHeaders(schedule);
+    const unsubscribe = subscribeAppHeaders(measure);
     window.addEventListener("resize", schedule);
     window.addEventListener("scroll", schedule, {
       capture: true,
       passive: true,
     });
-    schedule();
+    resize?.observe(host);
+    measure();
     return () => {
       cancelAnimationFrame(frame);
       resize?.disconnect();
@@ -136,7 +146,7 @@ function useHeaderClearance(): number | null {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule, { capture: true });
     };
-  }, []);
+  }, [root]);
   return clearance;
 }
 
@@ -161,7 +171,7 @@ export function Toaster({
 }) {
   const root = useOverlayRoot("toast");
   const narrow = useNarrowScreen();
-  const clearance = useHeaderClearance();
+  const clearance = useHeaderClearance(root);
   if (!root) return null;
   const style: CSSProperties = { ...props.style };
   if (clearance !== null)

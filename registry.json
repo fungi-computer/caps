@@ -131,6 +131,12 @@
           "font": "inherit",
           "fontWeight": 600
         },
+        ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-y-position=\"top\"][data-mounted=\"false\"]": {
+          "--y": "translateY(0)"
+        },
+        ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-y-position=\"top\"][data-removed=\"true\"][data-swipe-out=\"false\"]": {
+          "--y": "translateY(var(--offset))"
+        },
         "@utility caps-stat-plain": {
           "border": "0",
           "borderRadius": "0",
@@ -575,6 +581,11 @@
           "path": "../src/components/window-view-control.tsx",
           "type": "registry:ui",
           "target": "@ui/window-view-control.tsx"
+        },
+        {
+          "path": "../src/components/app-header.ts",
+          "type": "registry:ui",
+          "target": "@ui/app-header.ts"
         }
       ],
       "css": {

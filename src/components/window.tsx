@@ -1,3 +1,4 @@
+import { useAppHeaderRef } from "./app-header.js";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   forwardRef,
+  useCallback,
   useLayoutEffect,
   useRef,
   useState,
@@ -190,7 +192,15 @@ export function WindowHeader({
   className,
   ...props
 }: WindowHeaderProps) {
-  const header = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement | null>(null);
+  const appHeader = useAppHeaderRef();
+  const headerRef = useCallback(
+    (element: HTMLElement | null) => {
+      header.current = element;
+      appHeader(element);
+    },
+    [appHeader],
+  );
   const secondary = useRef<HTMLDivElement>(null);
   const trail = crumbs !== undefined && crumbs.length > 0;
   const [spill, setSpill] = useState(false);
@@ -284,7 +294,7 @@ export function WindowHeader({
   return (
     <header
       {...props}
-      ref={header}
+      ref={headerRef}
       data-caps-bar
       className={cn("caps-window-header", className)}
       data-density={density}

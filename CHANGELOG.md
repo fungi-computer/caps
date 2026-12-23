@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.27.6
+
+### Patch Changes
+
+- Changes since 0.27.5:
+
+  - fix(caps): initialize toast state before observing headers
+  - fix: keep App errors clear of controls and explain bad replies
+
 ## 0.27.5
 
 ### Patch Changes
