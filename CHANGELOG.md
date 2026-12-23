@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.27.5
+
+### Patch Changes
+
+- Changes since 0.27.4:
+
+  - fix(grove): align conversations and composer controls
+  - fix(caps): keep select focus outlines above nearby controls
+  - fix(caps): let attachment pickers shrink inside the status bar
+
 ## 0.27.4
 
 ### Patch Changes

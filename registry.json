@@ -2987,6 +2987,7 @@
             "width": "min(100%, var(--caps-field-control-width, 100%))",
             "minWidth": "0"
           },
+          ".caps-select-shell:focus-within": { "zIndex": 1 },
           ".caps-select-shell .caps-select,.caps-select-shell .caps-select:open": {
             "backgroundImage": "none"
           },
@@ -5940,6 +5941,7 @@
             "width": "min(100%, var(--caps-field-control-width, 100%))",
             "minWidth": "0"
           },
+          ".caps-select-shell:focus-within": { "zIndex": 1 },
           ".caps-select-shell .caps-select,.caps-select-shell .caps-select:open": {
             "backgroundImage": "none"
           },
