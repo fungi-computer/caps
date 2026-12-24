@@ -98,7 +98,7 @@ test("notice toast names its cause once and has one live region", async ({
   );
 });
 
-test("notification bell opens a dialog of one-line rows", async ({ page }) => {
+test("notification bell opens a dialog of compact rows", async ({ page }) => {
   await page.goto("/?story=blocks--notices--bell-unread&mode=preview");
   const bell = page.getByRole("button", { name: "Notifications, 3 unread" });
   await expect(bell).toHaveAttribute("aria-haspopup", "dialog");
@@ -110,10 +110,15 @@ test("notification bell opens a dialog of one-line rows", async ({ page }) => {
   const heights = await dialog
     .locator(".caps-status-tray-item")
     .evaluateAll((rows) =>
-      rows.map((row) => row.getBoundingClientRect().height),
+      rows.map((row) => ({
+        height: row.getBoundingClientRect().height,
+        // A row with a reason has a second line for it, so it is 40px.
+        limit: row.closest("[data-cause]") ? 40 : 32,
+      })),
     );
   expect(heights.length).toBe(3);
-  for (const height of heights) expect(height).toBeLessThanOrEqual(32);
+  for (const { height, limit } of heights)
+    expect(height).toBeLessThanOrEqual(limit);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(bell).toBeFocused();

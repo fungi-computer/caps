@@ -6,8 +6,9 @@ import {
   portsOf,
 } from "../../../tooling/proof-runner/isolated-chromium.mjs";
 import { createServer } from "vite";
+import { startProofServer } from "../../../tooling/proof-runner/proof-server.mjs";
 
-const server = await createServer({
+const server = await startProofServer(createServer, {
   configFile: false,
   root: fileURLToPath(new URL("..", import.meta.url)),
   server: { host: "127.0.0.1", port: 0 },

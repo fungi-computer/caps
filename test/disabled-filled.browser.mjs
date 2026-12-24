@@ -9,10 +9,11 @@ import {
   portsOf,
 } from "../../../tooling/proof-runner/isolated-chromium.mjs";
 import { createServer } from "vite";
+import { startProofServer } from "../../../tooling/proof-runner/proof-server.mjs";
 
 const shots = process.env.CAPS_DISABLED_SHOTS;
 if (shots) await mkdir(shots, { recursive: true });
-const server = await createServer({
+const server = await startProofServer(createServer, {
   configFile: false,
   root: fileURLToPath(new URL("..", import.meta.url)),
   server: { host: "127.0.0.1", port: 0 },

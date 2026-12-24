@@ -138,7 +138,12 @@ try {
         `${theme}/${id}: keyboard focus is visible`,
       );
       assert.equal(sample.style, "solid");
-      assert.ok(sample.width >= 2);
+      // A field already has an edge, so its ring is a quiet 1px (1ec6144a19).
+      assert.equal(
+        sample.width,
+        id === "focus-input" ? 1 : 2,
+        `${theme}/${id}: ring width`,
+      );
       assert.equal(
         sample.color,
         sample.token,
