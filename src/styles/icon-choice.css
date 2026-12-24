@@ -51,7 +51,7 @@
   opacity: 0;
 }
 .caps-icon-choice-input:checked + .caps-icon-choice-mark,
-.caps-icon-choice-input:indeterminate + .caps-icon-choice-mark,
+.caps-icon-choice-input[type="checkbox"]:indeterminate + .caps-icon-choice-mark,
 .caps-icon-lamp[data-on="true"] > .caps-icon-choice-mark {
   border-color: var(--caps-control-selected-line, var(--color-base-content));
   background: var(--caps-control-selected-face, var(--color-base-200));
@@ -59,7 +59,7 @@
 }
 .caps-icon-lamp[data-on="true"] > .caps-icon-choice-mark .caps-icon-choice-art,
 .caps-icon-choice-input:checked + .caps-icon-choice-mark .caps-icon-choice-art,
-.caps-icon-choice-input:indeterminate
+.caps-icon-choice-input[type="checkbox"]:indeterminate
   + .caps-icon-choice-mark
   .caps-icon-choice-art {
   filter: none;
@@ -86,7 +86,7 @@
   padding: 0;
   list-style: none;
 }
-.caps-icon-choice-input:indeterminate
+.caps-icon-choice-input[type="checkbox"]:indeterminate
   + .caps-icon-choice-mark
   .caps-icon-choice-lamp {
   width: 7px;
@@ -94,7 +94,11 @@
   border-radius: 0;
   opacity: 1;
 }
-.caps-icon-choice-input:hover:not(:checked, :indeterminate, :disabled)
+.caps-icon-choice-input:hover:not(
+    :checked,
+    [type="checkbox"]:indeterminate,
+    :disabled
+  )
   + .caps-icon-choice-mark
   .caps-icon-choice-art {
   opacity: 0.8;
@@ -134,7 +138,7 @@
   height: 1.5rem;
 }
 .caps-icon-choice[data-appearance="compact"]
-  .caps-icon-choice-input:not(:checked, :indeterminate)
+  .caps-icon-choice-input:not(:checked, [type="checkbox"]:indeterminate)
   + .caps-icon-choice-mark
   svg {
   filter: grayscale(1);

@@ -5,8 +5,9 @@ import {
   themedEase,
   themedSpring,
 } from "../lib/motion-spring.js";
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId, useRef } from "react";
 
+import { useIsomorphicLayoutEffect } from "../lib/layout-effect.js";
 import {
   GooeyFilterDefinition,
   STATUS_GOOEY_FILTER,
@@ -49,7 +50,7 @@ export function StatusBead({
   const feel = useMotion(visual);
   const { reduced } = feel;
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (
       !body.current ||
       !drop.current ||
@@ -97,7 +98,7 @@ export function StatusBead({
     };
   }, [glyph, reduced]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!activity.current || !visual.current || reduced || motion === "none")
       return;
     const loop =

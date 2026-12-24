@@ -88,7 +88,7 @@ export const CommandMenu = forwardRef<HTMLUListElement, CommandMenuProps>(
         ref={attach}
         aria-activedescendant={activeId ? optionId(activeId) : undefined}
         className={[
-          "menu max-h-56 overflow-y-auto rounded-none bg-base-100 shadow-lg",
+          "group/command-menu menu max-h-56 overflow-y-auto rounded-none bg-base-100 shadow-lg focus-visible:outline-none",
           className,
         ]
           .filter(Boolean)
@@ -125,7 +125,8 @@ export const CommandMenu = forwardRef<HTMLUListElement, CommandMenuProps>(
               className={[
                 "flex w-full items-center gap-sm px-md py-xs text-left text-xs",
                 activeId === item.id
-                  ? "bg-base-300 text-base-content"
+                  ? // The lit row carries the focus ring, not the whole list.
+                    "bg-base-300 text-base-content ring-inset ring-[var(--caps-focus-ring)] group-focus-visible/command-menu:ring-2"
                   : "text-base-content",
                 item.disabled
                   ? "cursor-not-allowed bg-[var(--stipe-surface)] text-base-content outline outline-1 outline-dashed outline-base-300"

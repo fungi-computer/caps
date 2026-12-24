@@ -93,12 +93,12 @@
         "background": "currentcolor",
         "opacity": 0
       },
-      ".caps-icon-choice-input:checked + .caps-icon-choice-mark,.caps-icon-choice-input:indeterminate + .caps-icon-choice-mark,.caps-icon-lamp[data-on=\"true\"] > .caps-icon-choice-mark": {
+      ".caps-icon-choice-input:checked + .caps-icon-choice-mark,.caps-icon-choice-input[type=\"checkbox\"]:indeterminate + .caps-icon-choice-mark,.caps-icon-lamp[data-on=\"true\"] > .caps-icon-choice-mark": {
         "borderColor": "var(--caps-control-selected-line, var(--color-base-content))",
         "background": "var(--caps-control-selected-face, var(--color-base-200))",
         "color": "var(--caps-control-ink, var(--color-base-content))"
       },
-      ".caps-icon-lamp[data-on=\"true\"] > .caps-icon-choice-mark .caps-icon-choice-art,.caps-icon-choice-input:checked + .caps-icon-choice-mark .caps-icon-choice-art,.caps-icon-choice-input:indeterminate\n  + .caps-icon-choice-mark\n  .caps-icon-choice-art": {
+      ".caps-icon-lamp[data-on=\"true\"] > .caps-icon-choice-mark .caps-icon-choice-art,.caps-icon-choice-input:checked + .caps-icon-choice-mark .caps-icon-choice-art,.caps-icon-choice-input[type=\"checkbox\"]:indeterminate\n  + .caps-icon-choice-mark\n  .caps-icon-choice-art": {
         "filter": "none",
         "opacity": 1
       },
@@ -118,13 +118,13 @@
         "padding": "0",
         "listStyle": "none"
       },
-      ".caps-icon-choice-input:indeterminate\n  + .caps-icon-choice-mark\n  .caps-icon-choice-lamp": {
+      ".caps-icon-choice-input[type=\"checkbox\"]:indeterminate\n  + .caps-icon-choice-mark\n  .caps-icon-choice-lamp": {
         "width": "7px",
         "height": "2px",
         "borderRadius": "0",
         "opacity": 1
       },
-      ".caps-icon-choice-input:hover:not(:checked, :indeterminate, :disabled)\n  + .caps-icon-choice-mark\n  .caps-icon-choice-art": {
+      ".caps-icon-choice-input:hover:not(\n    :checked,\n    [type=\"checkbox\"]:indeterminate,\n    :disabled\n  )\n  + .caps-icon-choice-mark\n  .caps-icon-choice-art": {
         "opacity": 0.8
       },
       ".caps-icon-choice[data-appearance=\"compact\"]": {
@@ -161,7 +161,7 @@
         "width": "1.5rem",
         "height": "1.5rem"
       },
-      ".caps-icon-choice[data-appearance=\"compact\"]\n  .caps-icon-choice-input:not(:checked, :indeterminate)\n  + .caps-icon-choice-mark\n  svg": {
+      ".caps-icon-choice[data-appearance=\"compact\"]\n  .caps-icon-choice-input:not(:checked, [type=\"checkbox\"]:indeterminate)\n  + .caps-icon-choice-mark\n  svg": {
         "filter": "grayscale(1)",
         "opacity": 0.55
       },

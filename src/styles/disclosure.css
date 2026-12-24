@@ -107,3 +107,10 @@
 .caps-disclosure-row > .caps-disclosure-panel {
   padding-block: var(--spacing-xs) var(--spacing-sm);
 }
+
+@media (pointer: coarse) {
+  .caps-disclosure-group > .caps-disclosure-trigger,
+  .caps-disclosure-row > .caps-disclosure-trigger {
+    min-height: var(--caps-touch-target, 44px);
+  }
+}

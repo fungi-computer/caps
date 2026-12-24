@@ -1,5 +1,20 @@
 # @fungi.computer/caps
 
+## 0.27.9
+
+### Patch Changes
+
+- Changes since 0.27.8:
+
+  - fix(caps): render a status dot on a server without React's warning
+  - fix(caps): render a Button on a server without React's warning
+  - fix(caps): mark the active command row instead of framing the list
+  - fix(ui): keep run details clear and align email codes
+  - fix(apps): tighten empty views and controls
+
+- Updated dependencies
+  - @fungi.computer/whistle@0.7.0
+
 ## 0.27.8
 
 ### Patch Changes

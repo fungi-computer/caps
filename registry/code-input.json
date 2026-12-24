@@ -51,8 +51,7 @@
         "position": "relative",
         "display": "inline-grid",
         "justifySelf": "start",
-        "--caps-code-slot": "calc(var(--size-field, 0.25rem) * 10)",
-        "width": "min(\n    100%,\n    calc(\n      var(--caps-code-length) * var(--caps-code-slot) +\n        (var(--caps-code-length) - 1) * var(--spacing-xs)\n    )\n  )"
+        "width": "100%"
       },
       ".caps-code-field": {
         "position": "absolute",
@@ -116,6 +115,9 @@
       "syntax": "\"<color>\"",
       "inherits": "true",
       "initialValue": "black"
+    },
+    "@layer caps-touch-targets": {
+      "@media (pointer: coarse)": { ".caps-code-slot": { "minWidth": "0" } }
     }
   }
 }

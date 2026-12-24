@@ -3,7 +3,6 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
-  useLayoutEffect,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -20,6 +19,7 @@ import {
   useReducedMotion,
   type Motion,
 } from "../lib/motion.js";
+import { useIsomorphicLayoutEffect } from "../lib/layout-effect.js";
 import { Loader } from "./loader.js";
 
 /** Supported Button visual variants. */
@@ -185,7 +185,7 @@ function useWidthTween(
   const look = useRef<string | null>(null);
   const tween = useRef<Animation | null>(null);
   // After every commit: the rendered text is only known once it is in the DOM.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const element = node.current;
     if (!element) return;
     const now = JSON.stringify([loading, result ?? null, element.textContent]);
@@ -340,7 +340,7 @@ function ResultFaces({
   }, [onResultEnd]);
 
   // Before paint, so the label never flashes ahead of the beat.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const before = previous.current;
     previous.current = result;
     if (result === before) return;
@@ -368,7 +368,7 @@ function ResultFaces({
   }, [result, reduced]);
 
   const shown = useRef(showing);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const element = faces.current;
     if (!element || shown.current === showing) return;
     shown.current = showing;

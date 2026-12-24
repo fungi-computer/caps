@@ -12,6 +12,10 @@
       min-width: var(--caps-touch-target);
       min-height: var(--caps-touch-target);
     }
+    /* Code slots paint one native input; they are not separate touch targets. */
+    .caps-code-slot {
+      min-width: 0;
+    }
     .caps-navigation-rail-content > a {
       align-content: center;
     }
