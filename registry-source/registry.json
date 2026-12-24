@@ -484,9 +484,10 @@
         "@fungi.computer/stipe",
         "class-variance-authority",
         "cn",
+        "lucide-react",
         "react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": ["@shiit/icon-button"],
       "files": [
         {
           "path": "../src/components/dialog.tsx",

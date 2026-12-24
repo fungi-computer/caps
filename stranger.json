@@ -577,6 +577,7 @@
     "package/src/styles/toaster/material.css",
     "package/src/styles/tokens.css",
     "package/src/styles/tool-call-chip.css",
+    "package/src/styles/touch-fields.css",
     "package/src/styles/touch-targets.css",
     "package/src/styles/trading-card.css",
     "package/src/styles/undo-action.css",

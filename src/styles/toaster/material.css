@@ -128,6 +128,22 @@
   box-shadow: none;
 }
 
+/* A finger reaches it from anywhere in the toast's own corner. */
+@media (pointer: coarse) {
+  .caps-toaster[data-sonner-toaster]
+    [data-sonner-toast][data-styled]
+    [data-close-button] {
+    position: relative;
+  }
+  .caps-toaster[data-sonner-toaster]
+    [data-sonner-toast][data-styled]
+    [data-close-button]::after {
+    content: "";
+    position: absolute;
+    inset: calc((100% - var(--caps-touch-target)) / 2);
+  }
+}
+
 /* Actions use the same neutral keycap as an outline Caps Button. */
 .caps-toaster[data-sonner-toaster]
   [data-sonner-toast][data-styled]

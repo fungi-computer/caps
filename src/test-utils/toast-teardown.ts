@@ -21,6 +21,10 @@ async function clearToasts(hook: { readonly abandoned: boolean }) {
     // A read can report its failure while an earlier toast is disappearing.
     // Flush each dismissal into React and include notices delivered meanwhile.
     await act(async () => {
+      // A dismissal by id lands on the next animation frame. A test that fakes
+      // only its timers has a real frame clock, which spending fake time never
+      // waits for.
+      let frame: Promise<unknown> | undefined;
       // Sonner's close button already queued removal. Dismissing it again
       // queues another removal after the first has removed its DOM node.
       if (!document.querySelector('[data-sonner-toast][data-removed="true"]'))
@@ -28,9 +32,16 @@ async function clearToasts(hook: { readonly abandoned: boolean }) {
           if (!dismissed.has(entry)) {
             dismissed.add(entry);
             toast.dismiss(entry.id);
+            // Sonner's store publishes on one frame and its Toaster marks the
+            // toast on the next. Asked for after it, ours run after each.
+            frame = new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            );
           }
       if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(timerStepMs);
       else await new Promise((resolve) => setTimeout(resolve, timerStepMs));
+      // A faked frame clock has fired it by now.
+      await frame;
     });
   };
   if (vi.isFakeTimers()) {

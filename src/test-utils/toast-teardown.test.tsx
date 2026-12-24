@@ -193,3 +193,33 @@ it.each([
     vi.useRealTimers();
   }
 });
+
+it("waits for a real frame when only the timers are fake", async () => {
+  const soon = globalThis.setTimeout;
+  // A dismissal by id lands on the next frame. The frame clock is real here,
+  // so spending fake time never brings it: a quick machine got through the
+  // whole fake budget before the first frame came.
+  const late = vi
+    .spyOn(globalThis, "requestAnimationFrame")
+    .mockImplementation((run) =>
+      Number(
+        soon(() => {
+          run(0);
+        }, 100),
+      ),
+    );
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const unmount = mount();
+  try {
+    await act(async () => {
+      toast.error("Held", forever);
+      await vi.advanceTimersByTimeAsync(50);
+    });
+    expect(toasts()).toHaveLength(1);
+    await unmountWithToasts(unmount);
+    expect(toasts()).toHaveLength(0);
+  } finally {
+    late.mockRestore();
+    vi.useRealTimers();
+  }
+});

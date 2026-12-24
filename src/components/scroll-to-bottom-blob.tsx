@@ -261,7 +261,7 @@ export const ScrollToBottomBlob = memo(function ScrollToBottomBlob({
         <button
           ref={button}
           aria-label="Jump to bottom"
-          className="pointer-events-auto absolute inset-0 z-1 grid place-items-center rounded-full caps-focus-color"
+          className="pointer-events-auto absolute inset-0 z-1 grid place-items-center rounded-full caps-focus-color pointer-coarse:after:absolute pointer-coarse:after:inset-[calc((100%-var(--caps-touch-target))/2)] pointer-coarse:after:content-['']"
           data-testid="jump-to-bottom"
           onClick={activate}
           title="Jump to bottom"

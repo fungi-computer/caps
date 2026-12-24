@@ -10,6 +10,7 @@ import {
   DialogClose,
   DialogContent,
   DialogDescription,
+  DialogHeader,
   DialogPopup,
   DialogPortal,
   DialogTitle,
@@ -538,4 +539,31 @@ it("host Escape suppresses the consumer close callback", async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
   expect(onOpenChange).not.toHaveBeenCalled();
+});
+
+it("shows a named Close in the header only when one is asked for", () => {
+  const onOpenChange = vi.fn();
+  const dialog = (closeLabel?: string) => (
+    <Dialog open onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader {...(closeLabel === undefined ? {} : { closeLabel })}>
+          <DialogTitle>Collections</DialogTitle>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  );
+  render(dialog());
+  expect(document.querySelector(".caps-dialog-popup button")).toBeNull();
+  cleanup();
+  render(dialog("Close collections"));
+  const close = requireValue(
+    document.querySelector<HTMLButtonElement>(
+      '[aria-label="Close collections"]',
+    ),
+    "Close",
+  );
+  act(() => {
+    close.click();
+  });
+  expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
 });

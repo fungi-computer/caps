@@ -94,6 +94,22 @@ Props accepted by DialogContent.
 | ---------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `forceBackdrop?` | `boolean` | Base UI omits the backdrop of a Dialog that sits inside another Dialog's tree, as a Dialog rendered inside an always-open navigation rail does. Keep it, so the page behind still dims. |
 
+---
+
+### DialogHeaderProps
+
+```ts
+type DialogHeaderProps = HTMLAttributes<HTMLDivElement> & object;
+```
+
+Props accepted by DialogHeader.
+
+#### Type Declaration
+
+| Name          | Type     | Description                                                                                                                                |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `closeLabel?` | `string` | Show a Close button beside the title, under this name. Give it to every Dialog without another visible way out: a phone has no Escape key. |
+
 ## Variables
 
 ### DialogTrigger
@@ -255,13 +271,13 @@ A footer layout for caller-provided Dialog actions.
 function DialogHeader(__namedParameters): Element;
 ```
 
-A header layout for caller-provided Dialog content.
+A header layout for caller-provided Dialog content, with an optional Close.
 
 #### Parameters
 
-| Parameter           | Type                                 |
-| ------------------- | ------------------------------------ |
-| `__namedParameters` | `HTMLAttributes`\<`HTMLDivElement`\> |
+| Parameter           | Type                                      |
+| ------------------- | ----------------------------------------- |
+| `__namedParameters` | [`DialogHeaderProps`](#dialogheaderprops) |
 
 #### Returns
 

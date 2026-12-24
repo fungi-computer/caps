@@ -506,6 +506,34 @@ describe("AppBar", () => {
       document.getElementById(firstId ?? "")?.getAttribute("aria-label"),
     ).toBe("Speed dial");
   });
+  it("leaves the search alone on a touch screen, so no keyboard covers the Apps", async () => {
+    vi.stubGlobal("matchMedia", (media: string) => ({
+      media,
+      matches: media === "(pointer: coarse)",
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    try {
+      const { container } = render(
+        <AppBar
+          windows={[]}
+          launchers={[{ id: "grove", label: "Grove", onSelect: vi.fn() }]}
+          launcher={{ label: "Apps" }}
+        />,
+      );
+      act(() => {
+        button(container, "Apps").click();
+      });
+      await act(async () => {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+      const search = document.querySelector('input[aria-label="Search Apps"]');
+      expect(search).not.toBeNull();
+      expect(document.activeElement).not.toBe(search);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("filters the App list by typing, opens the top match on Enter, and clears on close", async () => {
     const grove = vi.fn();
     const hello = vi.fn();

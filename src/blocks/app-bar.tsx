@@ -23,6 +23,8 @@ import {
   type ReactNode,
 } from "react";
 
+const globalWindow: Partial<Pick<Window, "matchMedia">> = globalThis;
+
 type AppBarStyle = CSSProperties & {
   "--caps-app-bar-notch-left": string;
 };
@@ -206,6 +208,9 @@ export function AppBar({
       setQuery("");
       return;
     }
+    // On a touch screen focus raises the keyboard over the very Apps the
+    // person opened the panel to tap.
+    if (globalWindow.matchMedia?.("(pointer: coarse)").matches) return;
     // The panel is not displayed on the first frame, and a dialog that was
     // open a moment ago (Ctrl K then O) keeps everything else inert while it
     // closes, so keep trying until the search takes focus.

@@ -121,6 +121,16 @@
           "outlineOffset": "1px",
           "boxShadow": "none"
         },
+        "@media (pointer: coarse)": {
+          ".caps-toaster[data-sonner-toaster]\n    [data-sonner-toast][data-styled]\n    [data-close-button]": {
+            "position": "relative"
+          },
+          ".caps-toaster[data-sonner-toaster]\n    [data-sonner-toast][data-styled]\n    [data-close-button]::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "calc((100% - var(--caps-touch-target)) / 2)"
+          }
+        },
         ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-styled]\n  [data-button].caps-button": {
           "height": "2rem",
           "paddingInline": "var(--spacing-sm)",
@@ -2343,9 +2353,10 @@
         "@fungi.computer/stipe",
         "class-variance-authority",
         "cn",
+        "lucide-react",
         "react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": ["@shiit/icon-button"],
       "files": [
         {
           "path": "../src/components/dialog.tsx",

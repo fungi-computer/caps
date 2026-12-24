@@ -8,7 +8,9 @@ import {
   useState,
 } from "react";
 
+import { X } from "lucide-react";
 import { cn, resolveClassName } from "../lib/cn.js";
+import { IconButton } from "./icon-button.js";
 import { OverlayPopoverScope, useOverlayRoot } from "./overlay-root.js";
 
 /** Details supplied to a Dialog open-change callback. */
@@ -237,12 +239,39 @@ export function DialogFooter({
     <div {...props} className={cn("flex justify-end gap-sm", className)} />
   );
 }
-/** A header layout for caller-provided Dialog content. */
+/** Props accepted by DialogHeader. */
+export type DialogHeaderProps = HTMLAttributes<HTMLDivElement> & {
+  /**
+   * Show a Close button beside the title, under this name. Give it to every
+   * Dialog without another visible way out: a phone has no Escape key.
+   */
+  closeLabel?: string;
+};
+/** A header layout for caller-provided Dialog content, with an optional Close. */
 export function DialogHeader({
   className,
+  closeLabel,
   ...props
-}: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("flex flex-col gap-sm", className)} />;
+}: DialogHeaderProps) {
+  const copy = (
+    <div {...props} className={cn("flex flex-col gap-sm", className)} />
+  );
+  if (closeLabel === undefined) return copy;
+  return (
+    <div className="flex items-start justify-between gap-sm">
+      {copy}
+      <BaseDialog.Close
+        render={
+          <IconButton
+            aria-label={closeLabel}
+            icon={<X />}
+            iconSize="sm"
+            size="sm"
+          />
+        }
+      />
+    </div>
+  );
 }
 /** The accessible title for a Dialog. */
 export const DialogTitle = forwardRef<

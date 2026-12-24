@@ -35,6 +35,14 @@
   font-size: var(--caps-disclosure-font-size, 0.6875rem);
 }
 
+/* Rows stand against each other, so on touch each takes the whole target as
+   its own height: hit areas that overlap would open the row next to it. */
+@media (pointer: coarse) {
+  .caps-disclosure > .caps-disclosure-trigger {
+    min-height: var(--caps-touch-target);
+  }
+}
+
 .caps-disclosure-trigger:hover {
   background-color: color-mix(
     in oklab,

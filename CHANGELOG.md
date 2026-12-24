@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.27.8
+
+### Patch Changes
+
+- Changes since 0.27.7:
+
+  - fix(caps): give rows and jump to bottom a full touch target
+  - fix(caps): publish the touch field rule with the package
+  - fix(caps): keep touch fields at 16px and give dialogs a named close
+  - fix(maosaico): keep the divider under floating windows
+
 ## 0.27.7
 
 ### Patch Changes

@@ -1,0 +1,32 @@
+/* iPhone Safari zooms the whole page into any text field set smaller than
+   16px, and leaves it zoomed. On a touch-first device every place that takes
+   text is therefore at least that size, in every App, whatever size the App
+   gave it for a mouse. An App that sets text inside a shadow root (a code
+   editor, a file tree) passes `--caps-touch-field-size` to it.
+   Important, because an App's own utility classes and rules outrank a layer;
+   placed in a layer of its own, because an important layered rule outranks
+   them all in turn. */
+:root {
+  --caps-touch-field-size: max(1rem, 16px);
+}
+@layer caps-touch-targets {
+  @media (pointer: coarse) {
+    input:not(
+      :is(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"],
+        [type="color"],
+        [type="button"],
+        [type="submit"],
+        [type="reset"]
+      )
+    ),
+    textarea,
+    select,
+    [contenteditable]:not([contenteditable="false"]) {
+      font-size: var(--caps-touch-field-size) !important;
+    }
+  }
+}

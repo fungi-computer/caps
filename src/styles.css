@@ -240,6 +240,7 @@
 /* Compact visual sizes retain a thumb-sized target on phones and touch screens. */
 
 @import "./styles/touch-targets.css";
+@import "./styles/touch-fields.css";
 
 /* Low priority, so a caller's own positioning of an icon button still wins. */
 

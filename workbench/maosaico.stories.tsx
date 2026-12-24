@@ -267,7 +267,7 @@ function Workspace({
           <div
             className="maosaico-divider"
             ref={(element) => {
-              if (element) Object.assign(element.style, layout.stackingStyle);
+              if (element) Object.assign(element.style, divider.stackingStyle);
             }}
             role="separator"
             aria-label="Main pane width"

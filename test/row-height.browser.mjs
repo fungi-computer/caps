@@ -123,6 +123,40 @@ const css = await readFile(
 const tokens = ":root{--spacing-2xl:2rem}";
 const frameDoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>${tokens}</style><style>${css}</style><body style="margin:0">${windowMarkup}</body>`;
 
+// iPhone Safari zooms the page into any text field below 16px. The App styles
+// here are the two that used to win over a component's own size: a utility
+// class and an unlayered App rule.
+const fields = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style><style>.palette input{font:14px sans-serif}</style><body>
+<input class="input caps-input" data-field="caps input">
+<input class="input caps-input input-sm text-sm" data-field="small caps input">
+<div class="palette"><input data-field="raw input"></div>
+<textarea class="textarea text-sm" data-field="textarea with a utility"></textarea>
+<select class="select caps-select" data-field="select"><option>One</option></select>
+<div contenteditable="true" style="font-size:12px" data-field="editable"></div>
+<label style="font-size:12px" data-label>Label</label>
+</body>`;
+const fieldSizes = (frame) =>
+  frame.evaluate(() =>
+    [...globalThis.document.querySelectorAll("[data-field]")].map((field) => ({
+      name: field.dataset.field,
+      size: parseFloat(globalThis.getComputedStyle(field).fontSize),
+    })),
+  );
+async function assertTouchFields(frame) {
+  await frame.setContent(fields);
+  const sizes = await fieldSizes(frame);
+  assert.equal(sizes.length, 6);
+  for (const { name, size } of sizes)
+    assert.ok(size >= 16, `${name} zooms an iPhone at ${size}px`);
+  assert.equal(
+    await frame
+      .locator("[data-label]")
+      .evaluate((label) => globalThis.getComputedStyle(label).fontSize),
+    "12px",
+    "only places that take text grow",
+  );
+}
+
 async function measure(frame) {
   const measured = await frame.evaluate(() => {
     const height = (selector) =>
@@ -320,6 +354,12 @@ try {
     `390 mouse compact key ${mouseRows.compactKey}`,
   );
   if (shots) await mousePage.screenshot({ path: join(shots, "mouse-390.png") });
+  await mousePage.setContent(fields);
+  assert.equal(
+    (await fieldSizes(mousePage)).find(({ name }) => name === "raw input").size,
+    14,
+    "a mouse keeps the App's own field size",
+  );
   await mouse.close();
 
   // Touch-first bars and their controls reach 44px.
@@ -364,9 +404,10 @@ try {
     touchRows.compactKey >= 44,
     `touch compact key ${touchRows.compactKey}`,
   );
+  await assertTouchFields(touchPage);
   await touch.close();
   globalThis.console.log(
-    "Row height: compact bars stay 32px; touch controls reach 44px; plain Stat aligns with surrounding copy.",
+    "Row height: compact bars stay 32px; touch controls reach 44px; touch text fields are at least 16px; plain Stat aligns with surrounding copy.",
   );
 } finally {
   await browser.close();
