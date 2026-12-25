@@ -140,20 +140,49 @@ it("still glides when the label text changes", () => {
   expect(glides).toEqual([{ from: "32px", to: "56px" }]);
 });
 
-it("still glides when loading begins and ends", () => {
+it("covers its label with the loader, so loading changes no width", () => {
   const view = mount();
   view.show(<Button>Save</Button>);
   view.show(<Button loading>Save</Button>);
-  expect(glides).toEqual([{ from: "32px", to: "52px" }]);
-  // The first glide lands before the next change.
-  act(() => {
-    running[0]?.onfinish?.();
-  });
+  const button = view.host.querySelector("button");
+  expect(button?.hasAttribute("data-loading-cover")).toBe(true);
+  expect(button?.querySelectorAll(".caps-loader")).toHaveLength(1);
+  // The label stays in the layout and stays the button's name.
+  expect(button?.textContent).toBe("Save");
   view.show(<Button>Save</Button>);
-  expect(glides).toEqual([
-    { from: "32px", to: "52px" },
-    { from: "52px", to: "32px" },
-  ]);
+  expect(button?.hasAttribute("data-loading-cover")).toBe(false);
+});
+
+it("reserves its loading words before it loads, without putting them in the page", () => {
+  const view = mount();
+  view.show(<Button loadingLabel="Saving…">Save</Button>);
+  const button = view.host.querySelector("button");
+  expect(button?.textContent).toBe("Save");
+  const reserve = button?.querySelector(".caps-button-reserve");
+  expect(reserve?.getAttribute("data-words")).toBe("Saving…");
+  expect(reserve?.getAttribute("aria-hidden")).toBe("true");
+  view.show(
+    <Button loading loadingLabel="Saving…">
+      Save
+    </Button>,
+  );
+  expect(button?.disabled).toBe(true);
+  expect(button?.hasAttribute("data-loading-cover")).toBe(false);
+  expect(button?.querySelector('[data-face="loading"]')?.textContent).toBe(
+    "Saving…",
+  );
+  expect(
+    button?.querySelector('[data-face="label"]')?.getAttribute("aria-hidden"),
+  ).toBe("true");
+});
+
+it("reserves the words of its result, too", () => {
+  const view = mount();
+  view.show(<Button resultLabel="Saved">Save</Button>);
+  expect(
+    view.host.querySelector(".caps-button-reserve")?.getAttribute("data-words"),
+  ).toBe("Saved");
+  expect(view.host.textContent).toBe("Save");
 });
 
 it("still glides into the result beat", () => {

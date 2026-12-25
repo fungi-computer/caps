@@ -24,6 +24,42 @@ host's `toast` overlay layer, so a window that supplies its own layer (an
 `OverlayRoot` whose `toast` root is the window) holds its App's toasts inside
 it, and the desktop's layer holds the desktop's.
 
+---
+
+### NoticeToasterFrame
+
+```ts
+type NoticeToasterFrame = object;
+```
+
+What a toaster that places itself is given.
+
+#### Properties
+
+##### id
+
+```ts
+id: string;
+```
+
+##### className
+
+```ts
+className: string;
+```
+
+##### visibleToasts
+
+```ts
+visibleToasts: number;
+```
+
+##### expand
+
+```ts
+expand: boolean;
+```
+
 ## Functions
 
 ### NoticeDot()
@@ -61,14 +97,15 @@ a toast removed from `live` closes without calling it.
 
 #### Parameters
 
-| Parameter                      | Type                                                                                                                                                                                                                 |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `__namedParameters`            | \{ `live`: readonly [`NoticeLive`](notice.md#noticelive)[]; `onAction`: (`id`, `actionId`) => `void`; `onDismiss`: (`id`) => `void`; `placement?`: [`NoticePlacement`](#noticeplacement); `className?`: `string`; \} |
-| `__namedParameters.live`       | readonly [`NoticeLive`](notice.md#noticelive)[]                                                                                                                                                                      |
-| `__namedParameters.onAction`   | (`id`, `actionId`) => `void`                                                                                                                                                                                         |
-| `__namedParameters.onDismiss`  | (`id`) => `void`                                                                                                                                                                                                     |
-| `__namedParameters.placement?` | [`NoticePlacement`](#noticeplacement)                                                                                                                                                                                |
-| `__namedParameters.className?` | `string`                                                                                                                                                                                                             |
+| Parameter                      | Type                                                                                                                                                                                                                                                                                             | Description                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `__namedParameters`            | \{ `live`: readonly [`NoticeLive`](notice.md#noticelive)[]; `onAction`: (`id`, `actionId`) => `void`; `onDismiss`: (`id`) => `void`; `placement?`: [`NoticePlacement`](#noticeplacement); `toaster?`: `ComponentType`\<[`NoticeToasterFrame`](#noticetoasterframe)\>; `className?`: `string`; \} | -                                                                                   |
+| `__namedParameters.live`       | readonly [`NoticeLive`](notice.md#noticelive)[]                                                                                                                                                                                                                                                  | -                                                                                   |
+| `__namedParameters.onAction`   | (`id`, `actionId`) => `void`                                                                                                                                                                                                                                                                     | -                                                                                   |
+| `__namedParameters.onDismiss`  | (`id`) => `void`                                                                                                                                                                                                                                                                                 | -                                                                                   |
+| `__namedParameters.placement?` | [`NoticePlacement`](#noticeplacement)                                                                                                                                                                                                                                                            | -                                                                                   |
+| `__namedParameters.toaster?`   | `ComponentType`\<[`NoticeToasterFrame`](#noticetoasterframe)\>                                                                                                                                                                                                                                   | Draws the toasts in place of `placement`: `StandingToaster`, for notices that stay. |
+| `__namedParameters.className?` | `string`                                                                                                                                                                                                                                                                                         | -                                                                                   |
 
 #### Returns
 

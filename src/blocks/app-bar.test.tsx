@@ -275,6 +275,49 @@ describe("AppBar", () => {
     ).toBeTruthy();
   });
 
+  it("finds a launcher by its name or by another word for it", () => {
+    const { container } = render(
+      <AppBar
+        windows={[]}
+        launchers={[
+          { id: "grove", label: "Grove", onSelect: vi.fn() },
+          {
+            id: "terrarium",
+            label: "Terrarium",
+            keywords: ["settings"],
+            onSelect: vi.fn(),
+          },
+        ]}
+        launcher={{ label: "Apps" }}
+      />,
+    );
+    act(() => {
+      button(container, "Apps").click();
+    });
+    const search =
+      document.body.querySelector<HTMLInputElement>("input[type=search]");
+    const shown = () =>
+      ["Grove", "Terrarium"].filter(
+        (label) =>
+          document.body.querySelector(`[aria-label="${label}"]`) !== null,
+      );
+    for (const [typed, found] of [
+      ["Settings", ["Terrarium"]],
+      ["terra", ["Terrarium"]],
+      ["gro", ["Grove"]],
+      ["", ["Grove", "Terrarium"]],
+    ] as const) {
+      act(() => {
+        Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          "value",
+        )?.set?.call(search, typed);
+        search?.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      expect(shown()).toEqual(found);
+    }
+  });
+
   it("groups Apps and recent Sessions in the keyboard reachable dial", () => {
     const selectSession = vi.fn();
     const { container } = render(

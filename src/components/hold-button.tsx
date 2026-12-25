@@ -152,10 +152,8 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(
           disabled={disabled}
           loading={loading}
           result={result}
-          // Only the label repeats on the result face; the hold fill owns one ref.
-          resultLabel={
-            resultLabel ?? (result === undefined ? undefined : children)
-          }
+          // Never the children: they hold the fill, which owns one ref.
+          resultLabel={resultLabel ?? (result === undefined ? undefined : null)}
           aria-describedby={hint}
           className={cn("caps-hold-button", className)}
           onBlur={(event) => {

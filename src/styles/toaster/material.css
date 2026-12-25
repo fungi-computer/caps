@@ -158,6 +158,22 @@
   font-weight: 600;
 }
 
+/* With an action, the sentence takes the row and the action sits under it, at
+   the end: beside it, the sentence was squeezed into a narrow column. */
+.caps-toaster [data-sonner-toast][data-styled="true"]:has([data-button]) {
+  flex-wrap: wrap;
+}
+.caps-toaster
+  [data-sonner-toast][data-styled="true"]:has([data-button])
+  [data-content] {
+  /* Leaves room for the icon and the close button, and for nothing else. */
+  flex: 1 1 calc(100% - 4rem);
+}
+.caps-toaster [data-sonner-toast][data-styled="true"] [data-button] {
+  /* After the close button, which is ordered last on the first line. */
+  order: 100;
+}
+
 /* Top notices fade in place: sliding from above crosses the registered chrome.
    Sonner keeps ownership of stacking and gestures. */
 .caps-toaster[data-sonner-toaster]

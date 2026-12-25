@@ -94,6 +94,7 @@ export function ConfirmAction({
           {...(size === undefined ? {} : { size })}
           loading={busy}
           result={result}
+          resultLabel={label}
           holdHint={confirmLabel}
           onConfirm={() => void confirm()}
         >

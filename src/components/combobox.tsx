@@ -406,8 +406,10 @@ export function Combobox<T>(props: ComboboxProps<T>) {
     selectedKeys,
     setOpen,
   } = controller;
+  // A host closes its other popups while this one opens, so only a list that
+  // is already open is one of the others.
   useOverlayDismiss(() => {
-    if (trigger) setOpen(false);
+    if (trigger && open) setOpen(false);
   });
   const overlay = useOverlayRoot("popover");
   const portalContainer = container === undefined ? overlay : container;

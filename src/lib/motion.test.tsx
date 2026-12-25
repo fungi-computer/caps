@@ -1,7 +1,7 @@
 import { act, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
-import { readMotion, useMotion } from "./motion.js";
+import { readMotion, useMotion, useReducedMotion } from "./motion.js";
 
 // SAFETY: React's test environment flag enables act outside a test renderer.
 (
@@ -138,6 +138,58 @@ test("a theme change on an ancestor still re-reads the tokens", async () => {
   });
   expect(reads).toHaveBeenCalled();
   unmount();
+});
+
+test("follows the preference in a browser with only the older listener pair", () => {
+  const listeners = new Set<() => void>();
+  let reduced = false;
+  vi.stubGlobal("matchMedia", () => ({
+    get matches() {
+      return reduced;
+    },
+    addListener: (listener: () => void) => {
+      listeners.add(listener);
+    },
+    removeListener: (listener: () => void) => {
+      listeners.delete(listener);
+    },
+  }));
+  try {
+    const { probe, unmount } = mountProbe();
+    expect(probe.dataset.reduced).toBe("false");
+    act(() => {
+      reduced = true;
+      for (const listener of listeners) listener();
+    });
+    expect(probe.dataset.reduced).toBe("true");
+    unmount();
+    expect(listeners.size).toBe(0);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test("reads the preference once where a host can't announce changes", () => {
+  function Preference() {
+    return <p>{useReducedMotion() ? "still" : "moving"}</p>;
+  }
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  try {
+    const { probe, unmount } = mountProbe();
+    expect(probe.dataset.reduced).toBe("true");
+    unmount();
+    const host = document.createElement("div");
+    const root = createRoot(host);
+    act(() => {
+      root.render(<Preference />);
+    });
+    expect(host.textContent).toBe("still");
+    act(() => {
+      root.unmount();
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 test("switching the reduced-motion preference updates live motion", () => {

@@ -109,6 +109,26 @@ describe("FailureLine", () => {
     expect(view.container.textContent).not.toContain("Failed");
   });
 
+  it("puts the action that fixes the cause first, ahead of Retry", () => {
+    const onClick = vi.fn();
+    const view = render(
+      <FailureLine
+        action={{ label: "Open Billing", onClick }}
+        message="Out of credit"
+        onDismiss={() => undefined}
+        onRetry={() => undefined}
+      />,
+    );
+    const buttons = [...view.container.querySelectorAll("button")];
+    expect(buttons.map((b) => b.textContent)).toEqual([
+      "Open Billing",
+      "Retry",
+      "Dismiss",
+    ]);
+    buttons[0]?.click();
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
   it("says Failed {n} times once, honours labels and density", () => {
     const view = render(
       <FailureLine

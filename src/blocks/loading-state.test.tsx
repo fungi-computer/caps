@@ -59,9 +59,17 @@ describe("LoadingState", () => {
       />,
     );
     expect(view.container.querySelector("button")).toBeNull();
+    // Their space is held before they appear, and their words are not text.
+    const reserved = () =>
+      [...view.container.querySelectorAll(".caps-loading-state-reserve")].map(
+        (node) => node.getAttribute("data-words"),
+      );
+    expect(reserved()).toEqual(["Still working…", "Retry"]);
+    expect(view.container.textContent).toBe("Connecting…");
     act(() => {
       vi.advanceTimersByTime(600);
     });
+    expect(reserved()).toEqual([]);
     expect(view.container.textContent).toContain("Still working…");
     const retry = view.container.querySelector("button");
     expect(retry?.textContent).toBe("Retry");
@@ -89,6 +97,9 @@ describe("LoadingState", () => {
       vi.advanceTimersByTime(60_000);
     });
     expect(view.container.textContent).not.toContain("Still working");
+    expect(
+      view.container.querySelector(".caps-loading-state-reserve"),
+    ).toBeNull();
   });
 
   it("stays silent through the delay, then fades in and holds the minimum", () => {

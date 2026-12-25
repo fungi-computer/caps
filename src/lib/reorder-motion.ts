@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
 
 import { canAnimate, motionEasing, readMotion, type Motion } from "./motion.js";
 
@@ -27,9 +27,14 @@ function rowIn(container: HTMLElement, element: HTMLElement): Row {
 }
 
 /** Rows that arrive fade in over the theme's travel, a sibling at a time. */
-function enter(rows: readonly HTMLElement[], motion: Motion, after: number) {
+function enter(
+  rows: readonly HTMLElement[],
+  motion: Motion,
+  after: number,
+  fly: (element: HTMLElement, animation: Animation, arriving: boolean) => void,
+) {
   rows.forEach((element, index) => {
-    element.animate(
+    const animation = element.animate(
       motion.reduced
         ? [{ opacity: 0 }, { opacity: 1 }]
         : [
@@ -46,8 +51,55 @@ function enter(rows: readonly HTMLElement[], motion: Motion, after: number) {
         fill: "backwards",
       },
     );
+    fly(element, animation, true);
   });
 }
+
+/**
+ * The rows that change sides with others. The largest set that keeps its order
+ * may glide: rows that never swap never overlap on the way. The rest cross.
+ */
+function crossingRows(
+  before: readonly string[],
+  after: readonly string[],
+): ReadonlySet<string> {
+  const was = new Map(before.map((key, index) => [key, index]));
+  const kept = after.flatMap((key) => {
+    const index = was.get(key);
+    return index === undefined ? [] : [{ key, index }];
+  });
+  // Longest increasing run of old positions; lists here are a screenful.
+  const runs: { length: number; previous: number }[] = [];
+  let last = -1;
+  kept.forEach((row, i) => {
+    let run = { length: 1, previous: -1 };
+    for (let j = 0; j < i; j++) {
+      const length = (runs[j]?.length ?? 0) + 1;
+      if ((kept[j]?.index ?? Infinity) < row.index && length > run.length)
+        run = { length, previous: j };
+    }
+    runs.push(run);
+    if (run.length > (runs[last]?.length ?? 0)) last = i;
+  });
+  const crossing = new Set(kept.map(({ key }) => key));
+  for (let i = last; i >= 0; i = runs[i]?.previous ?? -1) {
+    const row = kept[i];
+    if (row) crossing.delete(row.key);
+  }
+  return crossing;
+}
+
+/** How a list moves where its rows cannot simply glide past each other. */
+export type ListMotionOptions = Readonly<{
+  /**
+   * `glide` sends every moved row to its place, over its neighbours if need
+   * be. `fade` never lets text cross text: a row that changes sides fades in
+   * at its new place once the others have made room.
+   */
+  crossing?: "glide" | "fade";
+  /** `still` leaves the list's own height alone, as a virtual list sets it. */
+  height?: "ease" | "still";
+}>;
 
 /**
  * A row that leaves is gone from the DOM already; a quiet copy of its last
@@ -128,12 +180,21 @@ function resize(
  * ranks, gliding to their places (FLIP on the Web Animations API) as the list
  * eases to its new height. Everything reads the theme's motion tokens;
  * reduced motion keeps only short fades and nothing travels. Children opt in
- * with `data-reorder-key`, and the first render is still.
+ * with `data-reorder-key`, and the first render is still. A change during a
+ * move carries on from where each row is seen. The returned function ends every
+ * move at once, for a pointer about to aim at a row.
  */
 export function useListMotion(
   container: RefObject<HTMLElement | null>,
   order: readonly string[],
-): void {
+  { crossing = "glide", height: heightMotion = "ease" }: ListMotionOptions = {},
+): () => void {
+  const flights = useRef(
+    new Map<
+      HTMLElement,
+      Readonly<{ animation: Animation; arriving: boolean }>
+    >(),
+  );
   const previous = useRef<{
     order: string;
     keys: ReadonlySet<string>;
@@ -163,6 +224,37 @@ export function useListMotion(
       ? root.getBoundingClientRect().height
       : height.current;
     height.current = heightAfter;
+    const fly = (
+      element: HTMLElement,
+      animation: Animation,
+      arriving: boolean,
+    ) => {
+      const flight = { animation, arriving };
+      flights.current.set(element, flight);
+      const land = () => {
+        if (flights.current.get(element) === flight)
+          flights.current.delete(element);
+      };
+      animation.addEventListener("finish", land);
+      animation.addEventListener("cancel", land);
+    };
+    // A second change picks each row up where it is seen, not where it was
+    // heading: how far each still had to go, and which had yet to appear.
+    const remaining = new Map<HTMLElement, { top: number; left: number }>();
+    const appearing = new Set<HTMLElement>();
+    if (changed)
+      for (const [element, { animation, arriving }] of flights.current) {
+        const seen = element.getBoundingClientRect();
+        animation.cancel();
+        flights.current.delete(element);
+        const rest = element.getBoundingClientRect();
+        if (arriving) appearing.add(element);
+        else
+          remaining.set(element, {
+            top: seen.top - rest.top,
+            left: seen.left - rest.left,
+          });
+      }
     const next = new Map<string, Row>();
     for (const element of root.querySelectorAll<HTMLElement>(
       `:scope [${reorderKeyAttribute}]`,
@@ -170,11 +262,14 @@ export function useListMotion(
       const key = element.getAttribute(reorderKeyAttribute);
       if (key === null) continue;
       const was = before?.rows.get(key);
-      // Unchanged rows already have their target positions. Measuring them
-      // during our own animation would replace that target with a halfway pose.
+      // Measuring a row during our own animation would replace its target with
+      // a halfway pose. A row at rest is measured again: a virtual list may
+      // have corrected its place since.
       next.set(
         key,
-        !changed && was?.element === element ? was : rowIn(root, element),
+        was?.element === element && flights.current.has(element)
+          ? was
+          : rowIn(root, element),
       );
     }
     const keys = new Set(order);
@@ -182,6 +277,13 @@ export function useListMotion(
     // Virtual lists mount and unmount rows while scrolling. Refresh their
     // baseline every commit, but animate only a change to the logical list.
     if (before === null || !changed || !canAnimate(root)) return;
+    // Nothing in common: another list took this one's place, so it is still.
+    if (before.keys.size > 0 && !order.some((key) => before.keys.has(key)))
+      return;
+    const crossed =
+      crossing === "fade"
+        ? crossingRows([...before.keys], order)
+        : new Set<string>();
     const motion = readMotion(root);
     const leaving = [...before.rows].filter(
       ([key, row]) => !keys.has(key) && !row.element.isConnected,
@@ -201,35 +303,52 @@ export function useListMotion(
         if (!before.keys.has(key)) arriving.push(row.element);
         continue;
       }
-      const dx = was.left - row.left;
-      const dy = was.top - row.top;
+      if (crossed.has(key) || appearing.has(row.element)) {
+        arriving.push(row.element);
+        continue;
+      }
+      const left = remaining.get(was.element);
+      const dx = was.left - row.left + (left?.left ?? 0);
+      const dy = was.top - row.top + (left?.top ?? 0);
       if (dx === 0 && dy === 0) continue;
       moved.push(row.element);
       if (motion.reduced || motion.slow <= 0) continue;
-      row.element.animate(
+      const glide = row.element.animate(
         [
           { transform: `translate(${String(dx)}px, ${String(dy)}px)` },
           { transform: "none" },
         ],
         settle,
       );
+      fly(row.element, glide, false);
     }
     if (motion.reduced) {
       // Nothing travels: rows that changed place settle in with a short fade
-      // instead of a fading copy crossing them.
-      for (const element of moved)
+      // instead of a fading copy crossing them. With `fade` only the rows that
+      // changed sides do; the others merely made room.
+      for (const element of crossing === "fade" ? [] : moved)
         element.animate([{ opacity: 0.3 }, { opacity: 1 }], {
           duration: motion.fast,
           easing: motion.ease,
         });
     } else for (const [, row] of leaving) leave(root, row, motion);
-    // New rows fade in once the rows around them have made room.
+    // New rows fade in once the rows around them have made room: in good part,
+    // or wholly where text must never cross text.
     enter(
       arriving,
       motion,
-      moved.length > 0 && !motion.reduced ? motion.fast : 0,
+      moved.length === 0 || motion.reduced
+        ? 0
+        : crossing === "fade"
+          ? motion.slow + (leaving.length > 0 ? motion.fast : 0)
+          : motion.fast,
+      fly,
     );
-    if (!motion.reduced && Math.abs(heightBefore - heightAfter) > 0.5) {
+    if (
+      heightMotion === "ease" &&
+      !motion.reduced &&
+      Math.abs(heightBefore - heightAfter) > 0.5
+    ) {
       const animation = resize(root, heightBefore, heightAfter, settle);
       resizing.current = animation;
       animation.addEventListener("finish", () => {
@@ -237,4 +356,7 @@ export function useListMotion(
       });
     }
   });
+  return useCallback(() => {
+    for (const { animation } of flights.current.values()) animation.finish();
+  }, []);
 }

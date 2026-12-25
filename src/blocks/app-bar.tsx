@@ -33,10 +33,14 @@ type AppBarStyle = CSSProperties & {
 export type AppBarItem = {
   id: string;
   label: string;
+  /** Other words that find it, such as what it is for. */
+  keywords?: readonly string[];
   icon?: ReactNode;
   active?: boolean;
   /** Request focusing a running window or opening an available App. */
   onSelect: () => void;
+  /** Caller-owned context actions for an available App. */
+  actions?: ReactNode;
   /** Request closing; the caller owns disposal and removal. */
   onClose?: () => void;
 };
@@ -151,6 +155,9 @@ function AppBarItemView({
           ) : null}
         </span>
       </button>
+      {available && expanded && item.actions ? (
+        <div className="caps-app-bar-actions">{item.actions}</div>
+      ) : null}
       {item.onClose ? (
         <button
           type="button"
@@ -199,7 +206,9 @@ export function AppBar({
   const searchable = !alwaysExpanded;
   const needle = query.trim().toLowerCase();
   const matches = (item: AppBarItem) =>
-    needle === "" || item.label.toLowerCase().includes(needle);
+    [item.label, ...(item.keywords ?? [])].some((word) =>
+      word.toLowerCase().includes(needle),
+    );
   const shownLaunchers = launchers.filter(matches);
   const shownSessions = sessions.filter(matches);
   useEffect(() => {

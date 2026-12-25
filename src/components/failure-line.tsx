@@ -11,6 +11,13 @@ export type FailureLineProps = Omit<
 > & {
   /** One plain line naming the real cause; never a raw code. */
   message: ReactNode;
+  /** What fixes the cause when Retry alone cannot; it leads, and Retry follows. */
+  action?: Readonly<{
+    /** What the button says. */
+    label: string;
+    /** Called when the action is chosen. */
+    onClick: () => void;
+  }>;
   /** Called when Retry is chosen; without it no Retry button shows. */
   onRetry?: () => void;
   /** Called when Dismiss is chosen; without it no Dismiss button shows. */
@@ -38,6 +45,7 @@ export type FailureLineProps = Omit<
 export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
   function FailureLine(
     {
+      action,
       className,
       count,
       density = "row",
@@ -72,13 +80,22 @@ export const FailureLine = forwardRef<HTMLDivElement, FailureLineProps>(
             </span>
           ) : null}
         </span>
-        {onRetry || onDismiss ? (
+        {action || onRetry || onDismiss ? (
           <span className="caps-failure-line-actions">
+            {action ? (
+              <Button
+                size={density === "row" ? "xs" : "sm"}
+                variant="outline"
+                onClick={action.onClick}
+              >
+                {action.label}
+              </Button>
+            ) : null}
             {onRetry ? (
               <Button
                 aria-label={retryAriaLabel}
                 size={density === "row" ? "xs" : "sm"}
-                variant="outline"
+                variant={action ? "ghost" : "outline"}
                 onClick={onRetry}
               >
                 {retryLabel}

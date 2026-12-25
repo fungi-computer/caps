@@ -8,6 +8,19 @@
 
 # lib/reorder-motion
 
+## Type Aliases
+
+### ListMotionOptions
+
+```ts
+type ListMotionOptions = Readonly<{
+  crossing?: "glide" | "fade";
+  height?: "ease" | "still";
+}>;
+```
+
+How a list moves where its rows cannot simply glide past each other.
+
 ## Variables
 
 ### reorderKeyAttribute
@@ -23,7 +36,7 @@ The attribute that names one keyed child of a list with list motion.
 ### useListMotion()
 
 ```ts
-function useListMotion(container, order): void;
+function useListMotion(container, order, __namedParameters?): () => void;
 ```
 
 Motion for a keyed list. Rows that arrive fade in over the theme's travel
@@ -32,15 +45,18 @@ A row that leaves fades where it stood first; then the rest close ranks, gliding
 to their places (FLIP on the Web Animations API) as the list eases to its new
 height. Everything reads the theme's motion tokens; reduced motion keeps only
 short fades and nothing travels. Children opt in with `data-reorder-key`, and
-the first render is still.
+the first render is still. A change during a move carries on from where each row
+is seen. The returned function ends every move at once, for a pointer about to
+aim at a row.
 
 #### Parameters
 
-| Parameter   | Type                                   |
-| ----------- | -------------------------------------- |
-| `container` | `RefObject`\<`HTMLElement` \| `null`\> |
-| `order`     | readonly `string`[]                    |
+| Parameter           | Type                                      |
+| ------------------- | ----------------------------------------- |
+| `container`         | `RefObject`\<`HTMLElement` \| `null`\>    |
+| `order`             | readonly `string`[]                       |
+| `__namedParameters` | [`ListMotionOptions`](#listmotionoptions) |
 
 #### Returns
 
-`void`
+() => `void`

@@ -165,11 +165,13 @@ export function useMotion(ref: RefObject<Element | null>): Motion {
       });
     }
     const browser: Partial<Pick<Window, "matchMedia">> = view;
-    const media = browser.matchMedia?.(preference);
-    media?.addEventListener("change", update);
+    const stopListening = listenForChange(
+      browser.matchMedia?.(preference),
+      update,
+    );
     return () => {
       observer.disconnect();
-      media?.removeEventListener("change", update);
+      stopListening();
     };
   }, [ref]);
   return motion;
@@ -217,6 +219,31 @@ export function canAnimate(element: Element): boolean {
   return "animate" in element;
 }
 
+/** What a browser may offer to announce a change: Safari before 14 has only the
+ * second pair, and some hosts have neither. */
+type ChangeSource = {
+  addEventListener?: (type: "change", listener: () => void) => void;
+  removeEventListener?: (type: "change", listener: () => void) => void;
+  addListener?: (listener: () => void) => void;
+  removeListener?: (listener: () => void) => void;
+};
+
+function listenForChange(
+  source: ChangeSource | undefined,
+  update: () => void,
+): () => void {
+  if (source?.addEventListener) {
+    source.addEventListener("change", update);
+    return () => {
+      source.removeEventListener?.("change", update);
+    };
+  }
+  source?.addListener?.(update);
+  return () => {
+    source?.removeListener?.(update);
+  };
+}
+
 const globalWindow: Partial<Pick<Window, "matchMedia">> = globalThis;
 
 function prefersReducedMotion(): boolean {
@@ -224,11 +251,7 @@ function prefersReducedMotion(): boolean {
 }
 
 function subscribeReducedMotion(update: () => void) {
-  const media = globalWindow.matchMedia?.(preference);
-  media?.addEventListener("change", update);
-  return () => {
-    media?.removeEventListener("change", update);
-  };
+  return listenForChange(globalWindow.matchMedia?.(preference), update);
 }
 
 /** Server renders assume reduced motion, so hydration never starts mid-move. */

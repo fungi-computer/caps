@@ -170,6 +170,13 @@
 .caps-loading-state-retry {
   flex: none;
 }
+/* What may appear later is sized now, but is neither painted nor page text. */
+.caps-loading-state-reserve {
+  visibility: hidden;
+}
+.caps-loading-state-reserve::before {
+  content: attr(data-words);
+}
 .caps-loading-state-detail {
   color: var(--stipe-fg-muted);
   font-size: var(--text-sm);

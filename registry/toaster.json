@@ -141,6 +141,15 @@
       "font": "inherit",
       "fontWeight": 600
     },
+    ".caps-toaster [data-sonner-toast][data-styled=\"true\"]:has([data-button])": {
+      "flexWrap": "wrap"
+    },
+    ".caps-toaster\n  [data-sonner-toast][data-styled=\"true\"]:has([data-button])\n  [data-content]": {
+      "flex": "1 1 calc(100% - 4rem)"
+    },
+    ".caps-toaster [data-sonner-toast][data-styled=\"true\"] [data-button]": {
+      "order": 100
+    },
     ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-y-position=\"top\"][data-mounted=\"false\"]": {
       "--y": "translateY(0)"
     },

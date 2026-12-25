@@ -106,9 +106,8 @@
         "opacity": 0.55
       },
       ".caps-permission-grid-name,.caps-permission-grid-scope": {
-        "overflow": "hidden",
-        "textOverflow": "ellipsis",
-        "whiteSpace": "nowrap"
+        "overflowWrap": "anywhere",
+        "lineHeight": 1.15
       },
       ".caps-permission-grid-scope": {
         "color": "var(--stipe-fg-muted)",
@@ -145,7 +144,7 @@
         },
         ".caps-permission-grid tbody tr[data-state]": {
           "display": "grid",
-          "gridTemplateColumns": "1rem minmax(0, 1fr) 5rem auto auto",
+          "gridTemplateColumns": "1rem minmax(0, 1fr) 5rem 4.75rem 3rem",
           "columnGap": "var(--spacing-xs)",
           "alignItems": "center",
           "minHeight": "2rem",

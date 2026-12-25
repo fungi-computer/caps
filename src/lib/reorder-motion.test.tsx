@@ -2,7 +2,11 @@ import { act, useRef, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { reorderKeyAttribute, useListMotion } from "./reorder-motion.js";
+import {
+  reorderKeyAttribute,
+  useListMotion,
+  type ListMotionOptions,
+} from "./reorder-motion.js";
 
 // SAFETY: React reads this flag to enable act() outside a test renderer.
 (
@@ -15,13 +19,15 @@ function List({
   order,
   motion,
   mounted = order,
+  options,
 }: {
   order: readonly string[];
   motion: string;
   mounted?: readonly string[];
+  options?: ListMotionOptions | undefined;
 }) {
   const container = useRef<HTMLUListElement>(null);
-  useListMotion(container, order);
+  settle = useListMotion(container, order, options);
   // SAFETY: React accepts custom properties in inline style objects.
   const style = { "--stipe-motion-slow": motion } as CSSProperties;
   return (
@@ -40,6 +46,7 @@ type AnimateCall = {
   from: Keyframe | undefined;
   delay: number | undefined;
 };
+let settle: () => void = () => undefined;
 let animationOffset = 0;
 let calls: AnimateCall[] = [];
 let finishes: (() => void)[] = [];
@@ -64,21 +71,33 @@ beforeEach(() => {
       );
     },
   );
-  Element.prototype.animate = function (this: Element, frames, options) {
+  const animate = function (
+    this: Element,
+    frames: Keyframe[],
+    options: KeyframeAnimationOptions,
+  ) {
     const key = this.getAttribute(reorderKeyAttribute);
     calls.push({
       // A leaving row is a keyless copy of its last look.
       row: key ?? `leaving ${this.textContent}`,
-      from: Array.isArray(frames) ? frames[0] : undefined,
-      delay: options instanceof Object ? options.delay : undefined,
+      from: frames[0],
+      delay: options.delay,
     });
-    const animation = new EventTarget();
+    const target = new EventTarget();
+    const end = (kind: "finish" | "cancel") => () => {
+      target.dispatchEvent(new Event(kind));
+    };
+    const animation = Object.assign(target, {
+      finish: end("finish"),
+      cancel: end("cancel"),
+    });
     finishes.push(() => {
       animation.dispatchEvent(new Event("finish"));
     });
-    // SAFETY: the hook only listens for the end of a leaving row.
-    return animation as Animation;
+    return animation;
   };
+  // jsdom has no animations; the hook only ends one and listens for its end.
+  Reflect.set(Element.prototype, "animate", animate);
 });
 
 afterEach(() => {
@@ -86,7 +105,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function renderList(motion: string) {
+function renderList(motion: string, options?: ListMotionOptions) {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -94,7 +113,14 @@ function renderList(motion: string) {
     host,
     render: (order: readonly string[], mounted = order) => {
       act(() => {
-        root.render(<List order={order} mounted={mounted} motion={motion} />);
+        root.render(
+          <List
+            order={order}
+            mounted={mounted}
+            motion={motion}
+            options={options}
+          />,
+        );
       });
     },
     unmount: () => {
@@ -213,6 +239,57 @@ test("an unchanged commit during motion keeps the target layout baseline", () =>
   expect(calls.map(({ row, from }) => ({ row, from }))).toEqual([
     { row: "a", from: { transform: "translate(0px, 40px)" } },
     { row: "b", from: { transform: "translate(0px, -40px)" } },
+  ]);
+  list.unmount();
+});
+
+test("with fade, only the row that changes sides fades in, after the others made room", () => {
+  const list = renderList("280ms", { crossing: "fade", height: "still" });
+  list.render(["a", "b", "c", "d"]);
+  list.render(["c", "a", "b", "d"]);
+  expect(calls).toEqual([
+    { row: "a", from: { transform: "translate(0px, -40px)" }, delay: 0 },
+    { row: "b", from: { transform: "translate(0px, -40px)" }, delay: 0 },
+    {
+      row: "c",
+      from: { opacity: 0, transform: "translateY(4px)" },
+      delay: 280,
+    },
+  ]);
+  list.unmount();
+});
+
+test("a list with nothing in common with the last one is still", () => {
+  const list = renderList("280ms");
+  list.render(["loading"]);
+  list.render(["a", "b"]);
+  expect(calls).toEqual([]);
+  list.unmount();
+});
+
+test("a row at rest is measured again, so a corrected place is not a move", () => {
+  const list = renderList("280ms");
+  list.render(["a", "b"]);
+  animationOffset = 8;
+  list.render(["a", "b"]);
+  list.render(["a", "b", "c"]);
+  expect(calls.map(({ row }) => row)).not.toContain("a");
+  list.unmount();
+});
+
+test("settling ends every move at once", () => {
+  const list = renderList("280ms", { height: "still" });
+  list.render(["a", "b"]);
+  list.render(["b", "a"]);
+  settle();
+  // A landed row is measured afresh; one in flight would keep its old target.
+  animationOffset = 20;
+  list.render(["b", "a"]);
+  calls = [];
+  list.render(["a", "b"]);
+  expect(calls.map(({ from }) => from)).toEqual([
+    { transform: "translate(0px, 40px)" },
+    { transform: "translate(0px, -40px)" },
   ]);
   list.unmount();
 });

@@ -30,6 +30,8 @@ export type AppGridItem = Readonly<{
   id: string;
   label: string;
   icon: ReactNode;
+  /** Caller-owned context actions, outside the launch button. */
+  actions?: ReactNode;
   /** Caller-owned state line below the App name. */
   status?: ReactNode;
   disabled?: boolean;
@@ -63,7 +65,7 @@ export const AppGrid = forwardRef<HTMLUListElement, AppGridProps>(
         ref={ref}
       >
         {items.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="relative">
             <button
               aria-label={item.label}
               className={cn("caps-app-grid-item", item.muted && "opacity-55")}
@@ -76,6 +78,9 @@ export const AppGrid = forwardRef<HTMLUListElement, AppGridProps>(
               </span>
               <span className="caps-app-grid-label">{item.label}</span>
             </button>
+            {item.actions ? (
+              <div className="absolute right-0 top-0">{item.actions}</div>
+            ) : null}
             {item.status ? (
               <div className="flex justify-center">{item.status}</div>
             ) : null}

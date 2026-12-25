@@ -1,5 +1,5 @@
 /*
- * First-run kit: SetupNotice (alert variants) and FailureLine. The panel
+ * First-run kit: SetupNotice (alert variants), FailureLine and OpenFromTeam. The panel
  * variant is an ordinary list EmptyState and needs no rules here.
  */
 @layer utilities {
@@ -57,6 +57,30 @@
     .caps-setup-notice-actions {
       justify-content: flex-start;
     }
+  }
+
+  .caps-open-from-team {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--spacing-sm);
+    min-height: 100dvh;
+    padding: var(--spacing-md);
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    text-align: center;
+  }
+  .caps-open-from-team-icon > svg {
+    width: 4rem;
+    height: 4rem;
+  }
+  .caps-open-from-team > h1 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  .caps-open-from-team > p {
+    margin-block-end: var(--spacing-sm);
+    color: var(--stipe-fg-muted);
   }
 
   .caps-failure-line {

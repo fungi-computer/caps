@@ -27,6 +27,7 @@
 | [blocks/notice-menu](blocks/notice-menu.md)                                         | -           |
 | [blocks/notice-toaster](blocks/notice-toaster.md)                                   | -           |
 | [blocks/notice](blocks/notice.md)                                                   | -           |
+| [blocks/open-from-team](blocks/open-from-team.md)                                   | -           |
 | [blocks/permission-grid](blocks/permission-grid.md)                                 | -           |
 | [blocks/pricing-card](blocks/pricing-card.md)                                       | -           |
 | [blocks/release-tag](blocks/release-tag.md)                                         | -           |
@@ -107,6 +108,7 @@
 | [components/separator](components/separator.md)                                     | -           |
 | [components/skeleton](components/skeleton.md)                                       | -           |
 | [components/slider](components/slider.md)                                           | -           |
+| [components/standing-toaster](components/standing-toaster.md)                       | -           |
 | [components/stat](components/stat.md)                                               | -           |
 | [components/status-bead](components/status-bead.md)                                 | -           |
 | [components/status-mark](components/status-mark.md)                                 | -           |

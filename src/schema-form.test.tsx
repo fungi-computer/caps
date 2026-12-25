@@ -816,3 +816,35 @@ it("recognizes replacement file defaults after saving without comparing file JSO
   await submit(container);
   expect(save.mock.calls.at(-1)?.[0].files[0]).toBe(replacement);
 });
+
+it("says a Zod limit in plain words, and keeps the words a schema wrote", async () => {
+  const save = vi.fn(() => undefined);
+  const { container } = render(
+    <SchemaForm
+      schema={z.object({
+        name: z.string().min(1),
+        tagline: z.string().max(5),
+        seats: z.number().min(2),
+        code: z.string().min(3, "Codes have three letters."),
+      })}
+      defaultValues={{
+        name: "",
+        tagline: "far too long",
+        seats: 1,
+        code: "",
+      }}
+      onSubmit={save}
+      allowClean
+    />,
+  );
+  await submit(container);
+  for (const words of [
+    "Fill this in.",
+    "Use at most 5 characters.",
+    "Enter 2 or more.",
+    "Codes have three letters.",
+  ])
+    expect(container.textContent).toContain(words);
+  expect(container.textContent).not.toContain("expected");
+  expect(save).not.toHaveBeenCalled();
+});

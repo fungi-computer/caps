@@ -13,8 +13,8 @@ alone switches it between light and dark.
 
 - Accessible building blocks, ready to use: buttons, fields, dialogs, menus,
   comboboxes, a chat composer, an app bar and window frames.
-- One `data-theme` attribute restyles everything, with ten maintained palettes
-  such as `latte`, `mocha` and `field-guide`.
+- One `data-theme` attribute restyles everything. Themes such as `latte`,
+  `mocha` and `field-guide` come with it.
 - Pay only for what you use: every component has its own import path, with no
   barrel file and no hidden provider.
 - Forms from a schema: `SchemaForm` validates, parses and labels the whole form
@@ -71,44 +71,9 @@ Use [`SchemaForm`](#schema-forms) for a schema-backed form, or
 [`Field` and `FormFooter`](#forms) when you own the layout. Your app supplies
 validation and the save operation.
 
-### Let an Agent fill the same form
-
-`formCommand` from `@fungi.computer/caps/form-command` binds one mounted
-TanStack form to an ordinary Whistle command. Register it with Agar's
-`registerCatalog` and dispose that registration when the form unmounts:
-
-```ts
-const release = registerCatalog(app.commands, [
-  formCommand({
-    id: "profile",
-    title: "Save profile",
-    category: "Profile",
-    projections: { agent: {} },
-    form,
-    fields: z.object({ name: z.string() }),
-  }),
-]);
-```
-
-The command's identity and projections must match its App Release declaration.
-`fields` explicitly selects exposed paths and their input validators; omit
-secret fields. Schemas containing defaults are rejected before registration,
-including nested defaults and JSON Schema metadata defaults. Initial values
-belong in the rendered form, never the exposed field contract.
-`ui.form({ operation: "list" })` returns live field contracts without reading
-values. Set uses `form.setFieldValue`, and submit awaits `form.handleSubmit`,
-including asynchronous validation. Partial field batches are validated before
-any field changes. The normal submit handler must throw or retain a refusal in
-TanStack's error map; resolving without an error means that handler finished,
-not that background work completed.
-
-A direct `Whistle.contribute` must carry host-owned source authority; omission
-refuses Agent set and submit. The shared Whistle execution door also guards
-Agar-registered forms. An Agent has no human approval authority. Apps holding
-any human-class or unclassified host handle refuse Agent dispatch. A person can
-still edit and submit the form normally. Such Apps need operation-bound,
-host-rendered confirmation before Agent dispatch can be enabled; this helper
-supplies no confirmation bypass.
+`formCommand` from `@fungi.computer/caps/form-command` lets an Agent fill and
+submit the same form inside a Fungi App. See
+[Agent form commands](#agent-form-commands).
 
 ### Add a dialog or menu
 
@@ -117,16 +82,8 @@ a popup's portal inside the theme you want it to inherit.
 
 ### Browse the components
 
-From the Fungi monorepo, run `pnpm workbench:serve` after setup. The Ladle
-workbench has interactive examples. The [API reference](docs/api/README.md)
-lists each component's props and import path.
-
-<!-- Capture: 2026-11-17, source 6442a3a1ba (integration at capture time).
-Real Ladle workbench stories, local fixture data, captured with Playwright at
-1280px wide, light and dark:
-hero = desktop--system-settings--keys-full (Tourtois, "Desktop / System Settings");
-grid = desktop--system-settings--channels-on-oyster, desktop--computers--hub
-and desktop--workspace. -->
+The [API reference](docs/api/README.md) lists each component's props and import
+path. It ships inside the package.
 
 ## Reference
 
@@ -136,8 +93,8 @@ Caps is a React component library: accessible primitives such as buttons,
 fields, dialogs, menus and comboboxes, plus presentation blocks such as a chat
 composer, an app bar, window frames, status trays, game HUD pieces and editorial
 print furniture. It is built on daisyUI and themed by
-[Stipe](../stipe/README.md), so every component picks up its look from the
-active `data-theme` instead of from component props.
+[Stipe](https://docs.fungi.computer/stipe/), so every component picks up its
+look from the active `data-theme` instead of from component props.
 
 Caps renders and handles interaction. It does not fetch, navigate, check out,
 pick a model or know your data model. Your app owns state, effects, copy, routes
@@ -271,11 +228,9 @@ dialogs. Agar Browser's `mountApp` (`@fungi.computer/agar-browser/react`) does
 this. Dialogs and menus rank by portal order; tooltips and toasts use their
 Stipe layers.
 
-A portaled menu opened from a dialog inside Tourtois is not covered by this
-body-mode policy: its isolated popover layer ranks below the dialog layer. No
-current consumer uses that combination. Such a consumer needs a Caps
-portal-into-dialog composition, with its collision boundary kept separate from
-its portal container.
+Limit: in Fungi's desktop, a menu opened from inside a dialog appears under the
+dialog. In your own shell it depends on how you order the `popover` and `dialog`
+containers.
 
 A shell can also supply `subscribeDismiss` to `OverlayRoot`. When the host
 reports blur or child-surface focus, menus, Combobox popups, App dials and
@@ -285,10 +240,10 @@ dismissal behavior.
 
 ### Themes and CSS
 
-Stipe ships a curated theme list, including Daisy `light` and `dark`. Choose a
-palette or finish with `data-theme`; hosts can add their own presets. `latte`,
-`mocha`, `field-guide`, `field-guide-night`, `embed`, `embed-dark`, `phosphor`,
-`codec`, `pirate-radio` and `pirate-radio-night` are Stipe's maintained presets.
+Stipe ships the themes, including Daisy `light` and `dark`. Choose one with
+`data-theme`; hosts can add their own. They include `latte`, `mocha`, `readout`,
+`field-guide`, `field-guide-night`, `embed`, `embed-dark`, `phosphor`, `codec`
+and `pirate-radio`. Stipe's `STIPE_THEMES` is the full list.
 
 ```html
 <html data-theme="mocha">
@@ -369,8 +324,8 @@ Tailwind overrides, so `cn("text-xs px-xs py-sm", "px-md")` gives
 
 ### Forms
 
-Every product form is built from the Caps form layer; Apps never hand-roll
-labels, help text, errors, spacing or action rows. All parts live in
+The form parts give you labels, help text, errors, spacing and action rows, so
+you do not build them by hand. All parts live in
 `@fungi.computer/caps/components/field` (plus `RadioGroupCard` in
 `components/radio-group`). Validation stays with the caller (TanStack Form or
 local state); Caps only presents it.
@@ -401,8 +356,10 @@ Rules:
   inputs, selects and the buttons beside them line up.
 - Show a field's error inline once the person has left it or submitted; show
   server and network failures in `FormFooter error`.
-- While submitting, set `Form busy` and the primary `Button loading`; never swap
-  its label for "Please wait…".
+- While submitting, set `Form busy` and the primary `Button loading`; the loader
+  covers the label and the button keeps its size. To say what it is doing, also
+  pass `loadingLabel="Saving…"`, always and not only while loading. Never swap
+  the children: that moves everything beside the button.
 
 ```tsx
 <Form aria-label="Computer settings" busy={saving} onSubmit={submit}>
@@ -432,9 +389,9 @@ Rules:
 
 ### TanStack Form bindings
 
-The opt-in [`@fungi.computer/caps/form`](docs/api/form.md) subpath uses
-`@tanstack/react-form` (1.33.2 in this workspace) and Effect 4 as optional
-peers. Install both when using this subpath. The presentational components keep
+The opt-in [`@fungi.computer/caps/form`](docs/api/form.md) subpath needs
+`@tanstack/react-form` 1.33 or newer and `effect` 4. Install both to use it:
+`npm install @tanstack/react-form effect`. The presentational components keep
 their existing API.
 
 `FormField` accepts TanStack's field options (`form`, typed nested `name`,
@@ -668,6 +625,40 @@ controlled or uncontrolled, and single or multiple constraints, so you need no
 private aliases. The [selection contract notes](docs/selection-contract.md) have
 worked examples.
 
+### Agent form commands
+
+`formCommand` from `@fungi.computer/caps/form-command` binds one mounted
+TanStack form to an ordinary Whistle command. Register it with Agar's
+`registerCatalog` and dispose that registration when the form unmounts:
+
+```ts
+const release = registerCatalog(app.commands, [
+  formCommand({
+    id: "profile",
+    title: "Save profile",
+    category: "Profile",
+    projections: { agent: {} },
+    form,
+    fields: z.object({ name: z.string() }),
+  }),
+]);
+```
+
+The command's identity and projections must match its App Release declaration.
+`fields` explicitly selects exposed paths and their input validators; omit
+secret fields. Schemas containing defaults are rejected before registration,
+including nested defaults and JSON Schema metadata defaults. Initial values
+belong in the rendered form, never the exposed field contract.
+`ui.form({ operation: "list" })` returns live field contracts without reading
+values. Set uses `form.setFieldValue`, and submit awaits `form.handleSubmit`,
+including asynchronous validation. Partial field batches are validated before
+any field changes. The normal submit handler must throw or retain a refusal in
+TanStack's error map; resolving without an error means that handler finished,
+not that background work completed.
+
+An Agent cannot use these commands in an App that holds a permission needing a
+person's confirmation. A person can still fill in the form.
+
 ### Windows
 
 `WindowHeader` accepts `views`, the selected `view`, and `onView`. The host
@@ -681,9 +672,7 @@ Header and footer stay at most 32px, including on touch devices; bar controls
 have a 24px face and touch target. `AppToolbar` (`caps/blocks/app-toolbar`)
 supplies one unframed 32px search/filter row directly above a collection.
 In-form exclusive choices may use segmented tabs; App page navigation uses
-header views. Apps can import `test-utils/measure-chrome.mjs` in repository
-browser proofs to assert bar heights and mark their first content row with
-`data-chrome-content`.
+header views.
 
 `WindowFrame`, `WindowHeader`, `WindowActions` and `WindowBody` draw a rounded
 application window. Caps owns presentation, not a window manager. Your app
@@ -983,6 +972,9 @@ your App owns the words.
 - `Keycap touch="hide"` drops a keyboard legend on touch-first devices;
   `KeycapButton` hides its `shortcut` legend that way.
 
+- `OpenFromTeam` (`blocks/open-from-team`) is the whole page of an App that
+  needs a Team, opened without one: its `icon`, a `title` that names what it
+  can't show, and the way to Fungi or, on somebody's own Oyster, to its desktop.
 - `SetupNotice` (`blocks/setup-notice`) names a missing setup with its one fix:
   `need` (title), `cause` (one sentence), required `fix`, optional `secondary`
   and `available` (what still works), and `variant` `panel` (an EmptyState
@@ -1343,4 +1335,4 @@ proves that a consumer can own the copied source without a Caps runtime import.
 Caps depends on the real `@fungi.computer/stipe` package. Copied styles or an
 alias are not a substitute.
 
-Caps is MIT licensed, as declared in its `package.json`.
+Caps is MIT licensed. See [LICENSE](LICENSE).

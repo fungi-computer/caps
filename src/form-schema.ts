@@ -631,12 +631,73 @@ export function describeSchema(
 export type FormSchema<V extends FormValues = FormValues, Out = unknown> =
   Schema.Codec<Out, V> | z.ZodType<Out, V>;
 
+/** A limit in words for people; `inclusive` is false when it is itself refused. */
+function limitWords(
+  { origin, inclusive = true }: { origin: string; inclusive?: boolean },
+  side: "least" | "most",
+  limit: number | bigint,
+): string | undefined {
+  const amount = String(limit);
+  switch (origin) {
+    case "string":
+      if (side === "least" && amount === "1") return "Fill this in.";
+      return `Use at ${side} ${amount} character${amount === "1" ? "" : "s"}.`;
+    case "number":
+    case "int":
+    case "bigint":
+      if (!inclusive)
+        return `Enter ${side === "least" ? "more" : "less"} than ${amount}.`;
+      return `Enter ${amount} or ${side === "least" ? "more" : "less"}.`;
+    case "array":
+    case "set":
+      return `Choose at ${side} ${amount}.`;
+    default:
+      return undefined;
+  }
+}
+
+/** Zod's own messages in plain words. A message the schema wrote itself wins. */
+const plainWords: z.core.$ZodErrorMap = (issue) => {
+  switch (issue.code) {
+    case "too_small":
+      return limitWords(issue, "least", issue.minimum);
+    case "too_big":
+      return limitWords(issue, "most", issue.maximum);
+    case "invalid_type":
+      return issue.expected === "number" || issue.expected === "int"
+        ? "Enter a number."
+        : undefined;
+    default:
+      return undefined;
+  }
+};
+
+/** Zod as a Standard Schema that says what is wrong in plain words. */
+function zodValidator<V extends FormValues, Out>(
+  schema: z.ZodType<Out, V>,
+): StandardSchemaV1<V, Out> {
+  return {
+    "~standard": {
+      version: 1,
+      vendor: "zod",
+      validate: (value) => {
+        const parsed = schema.safeParse(value, { error: plainWords });
+        return parsed.success
+          ? { value: parsed.data }
+          : { issues: parsed.error.issues };
+      },
+    },
+  };
+}
+
 /** The schema as a Standard Schema validator for TanStack Form. */
 export function standardSchema<V extends FormValues, Out>(
   schema: FormSchema<V, Out>,
 ): StandardSchemaV1<V, Out> {
   const validator =
-    schema instanceof z.ZodType ? schema : Schema.toStandardSchemaV1(schema);
+    schema instanceof z.ZodType
+      ? zodValidator(schema)
+      : Schema.toStandardSchemaV1(schema);
   return {
     "~standard": {
       ...validator["~standard"],

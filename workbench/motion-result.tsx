@@ -52,8 +52,9 @@ export const ResultBeat: Story = () => {
           onClick={install.run}
           result={install.result}
           resultLabel="Installed"
+          loadingLabel="Installing…"
         >
-          {install.pending ? "Installing" : "Install"}
+          Install
         </Button>
         <Button
           data-beat-demo="save"

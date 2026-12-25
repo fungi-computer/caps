@@ -141,6 +141,15 @@
           "font": "inherit",
           "fontWeight": 600
         },
+        ".caps-toaster [data-sonner-toast][data-styled=\"true\"]:has([data-button])": {
+          "flexWrap": "wrap"
+        },
+        ".caps-toaster\n  [data-sonner-toast][data-styled=\"true\"]:has([data-button])\n  [data-content]": {
+          "flex": "1 1 calc(100% - 4rem)"
+        },
+        ".caps-toaster [data-sonner-toast][data-styled=\"true\"] [data-button]": {
+          "order": 100
+        },
         ".caps-toaster[data-sonner-toaster]\n  [data-sonner-toast][data-y-position=\"top\"][data-mounted=\"false\"]": {
           "--y": "translateY(0)"
         },
@@ -1133,8 +1142,39 @@
             "gap": "inherit",
             "whiteSpace": "nowrap"
           },
-          ".caps-button-faces[data-showing=\"result\"] > [data-face=\"label\"],.caps-button-faces[data-showing=\"label\"] > [data-face=\"result\"]": {
+          ".caps-button-faces:not([data-showing=\"label\"]) > [data-face=\"label\"],.caps-button-faces[data-showing=\"label\"] > [data-face=\"result\"]": {
             "opacity": 0
+          },
+          ".caps-button-reserve": {
+            "height": "0",
+            "overflow": "hidden",
+            "visibility": "hidden"
+          },
+          ".caps-button-reserve::before": {
+            "content": "\"\"",
+            "flex": "none",
+            "width": "1.1em"
+          },
+          ".caps-button-reserve[data-mark=\"loader\"]::before": {
+            "width": "1.25rem",
+            "marginInlineEnd": "calc(var(--spacing-xs) * -0.5)"
+          },
+          ".caps-button-reserve::after": { "content": "attr(data-words)" },
+          ":where(.caps-button[data-loading-cover])": {
+            "position": "relative"
+          },
+          ".caps-button[data-loading-cover]": {
+            "--caps-button-outline-position": "relative",
+            "WebkitTextFillColor": "transparent",
+            "textShadow": "none"
+          },
+          ".caps-button[data-loading-cover] > :not(.caps-loader)": {
+            "opacity": 0
+          },
+          ".caps-button[data-loading-cover] > .caps-loader": {
+            "position": "absolute",
+            "inset": "0",
+            "margin": "auto"
           },
           ".caps-button-check": {
             "width": "1.1em",
@@ -1160,7 +1200,7 @@
           ".caps-button[aria-busy=\"true\"]:is(:disabled, [aria-disabled=\"true\"])": {
             "cursor": "progress"
           },
-          ".caps-button > .caps-loader": {
+          ".caps-button > .caps-loader,.caps-button-face > .caps-loader": {
             "width": "1.25rem",
             "height": "1.25rem",
             "marginInlineEnd": "calc(var(--spacing-xs) * -0.5)"
@@ -2585,6 +2625,17 @@
             "position": "relative",
             "display": "flex",
             "flex": "0 0 auto"
+          },
+          ".caps-app-bar-actions": {
+            "display": "grid",
+            "alignSelf": "center",
+            "placeItems": "center"
+          },
+          "@media (pointer: coarse)": {
+            ".caps-app-bar-actions": {
+              "minWidth": "var(--caps-touch-target)",
+              "minHeight": "var(--caps-touch-target)"
+            }
           },
           ".caps-app-bar-button,.caps-app-bar-launcher-button,.caps-app-bar-primary,.caps-app-bar-close": {
             "display": "inline-flex",
@@ -4049,9 +4100,8 @@
             "opacity": 0.55
           },
           ".caps-permission-grid-name,.caps-permission-grid-scope": {
-            "overflow": "hidden",
-            "textOverflow": "ellipsis",
-            "whiteSpace": "nowrap"
+            "overflowWrap": "anywhere",
+            "lineHeight": 1.15
           },
           ".caps-permission-grid-scope": {
             "color": "var(--stipe-fg-muted)",
@@ -4088,7 +4138,7 @@
             },
             ".caps-permission-grid tbody tr[data-state]": {
               "display": "grid",
-              "gridTemplateColumns": "1rem minmax(0, 1fr) 5rem auto auto",
+              "gridTemplateColumns": "1rem minmax(0, 1fr) 5rem 4.75rem 3rem",
               "columnGap": "var(--spacing-xs)",
               "alignItems": "center",
               "minHeight": "2rem",
@@ -7369,7 +7419,15 @@
             "width": "7rem"
           },
           ".caps-loading-state[data-icon] > .caps-loader": { "width": "auto" },
-          ".caps-button > .caps-loader": {
+          ".caps-button[data-loading-cover] > :not(.caps-loader)": {
+            "opacity": 0
+          },
+          ".caps-button[data-loading-cover] > .caps-loader": {
+            "position": "absolute",
+            "inset": "0",
+            "margin": "auto"
+          },
+          ".caps-button > .caps-loader,.caps-button-face > .caps-loader": {
             "width": "1.25rem",
             "height": "1.25rem",
             "marginInlineEnd": "calc(var(--spacing-xs) * -0.5)"

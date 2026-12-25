@@ -194,6 +194,41 @@ it.each([
   }
 });
 
+// Sonner queues the removal again when it redraws a toast that is leaving.
+it("outlasts a removal queued late, on the real clock", async () => {
+  const unmount = mount();
+  act(() => {
+    toast("Leaving", { ...forever, id: "leaving" });
+  });
+  await step();
+  const soon = globalThis.setTimeout;
+  const pending = new Set<unknown>();
+  const timers = vi
+    .spyOn(globalThis, "setTimeout")
+    .mockImplementation((run, ms) => {
+      const timer = soon(() => {
+        pending.delete(timer);
+        run();
+      }, ms);
+      if (ms === 200) pending.add(timer);
+      return timer;
+    });
+  try {
+    act(() => {
+      toast.dismiss("leaving");
+    });
+    await step();
+    await step();
+    act(() => {
+      toast("Leaving, redrawn", { ...forever, id: "leaving" });
+    });
+    await unmountWithToasts(unmount);
+    expect(pending.size).toBe(0);
+  } finally {
+    timers.mockRestore();
+  }
+});
+
 it("waits for a real frame when only the timers are fake", async () => {
   const soon = globalThis.setTimeout;
   // A dismissal by id lands on the next frame. The frame clock is real here,

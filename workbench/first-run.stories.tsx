@@ -11,6 +11,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { EmptyState } from "../src/blocks/empty-state.js";
+import { OpenFromTeam } from "../src/blocks/open-from-team.js";
 import { SetupNotice } from "../src/blocks/setup-notice.js";
 import { FailureLine } from "../src/components/failure-line.js";
 import { Markdown } from "../src/components/markdown.js";
@@ -554,6 +555,14 @@ export const InboxCardRows = () => (
       }
     />
   </SectionCard>
+);
+
+export const OutsideATeam = () => (
+  <OpenFromTeam
+    address={{ hostname: "fungi.dev", pathname: "/bonsai" }}
+    icon={<BookOpen />}
+    title="Bonsai can't show repositories here"
+  />
 );
 
 export default {

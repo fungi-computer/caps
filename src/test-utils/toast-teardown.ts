@@ -3,6 +3,8 @@ import { expect, vi } from "vitest";
 import { act } from "react";
 
 const timerStepMs = 50;
+/** How long after its dismissal Sonner removes a toast (TIME_BEFORE_UNMOUNT). */
+const removalMs = 200;
 
 /**
  * Dismiss every toast and wait for Sonner to finish removing it. Sonner
@@ -92,13 +94,14 @@ export async function unmountWithToasts(
       await act(async () => {
         // Partial mocks can leave native RAF attached to an earlier fake clock.
         // Drive the owned timer queue directly; real clocks await a real frame.
-        if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(timerStepMs);
-        else
-          await new Promise<void>((resolve) =>
-            requestAnimationFrame(() => {
-              resolve();
-            }),
-          );
+        // Sonner queues a removal again each time it redraws a leaving toast,
+        // so one can outlast the toast. Unmounted, it queues no more, and
+        // timers of one length fire in turn: ours is the last.
+        if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(removalMs);
+        else {
+          await new Promise(requestAnimationFrame);
+          await new Promise((resolve) => setTimeout(resolve, removalMs));
+        }
       });
       signal?.removeEventListener("abort", abandon);
       restore?.();

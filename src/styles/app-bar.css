@@ -121,6 +121,17 @@
   display: flex;
   flex: 0 0 auto;
 }
+.caps-app-bar-actions {
+  display: grid;
+  align-self: center;
+  place-items: center;
+}
+@media (pointer: coarse) {
+  .caps-app-bar-actions {
+    min-width: var(--caps-touch-target);
+    min-height: var(--caps-touch-target);
+  }
+}
 .caps-app-bar-button,
 .caps-app-bar-launcher-button,
 .caps-app-bar-primary,

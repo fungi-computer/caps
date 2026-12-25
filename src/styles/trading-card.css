@@ -23,7 +23,6 @@
     isolation: isolate;
   }
   .caps-trading-card-face {
-    min-height: 0;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -63,9 +62,10 @@
   }
   .caps-trading-card-window {
     display: grid;
-    /* Art takes the height left by the name, move and footer. */
+    /* Art takes the height left over and keeps its own when there is none:
+       the card then grows past 63:88 instead of crushing it. */
     flex: 1;
-    min-height: 0;
+    min-height: min-content;
     place-items: center;
     overflow: hidden;
     background: var(--stipe-card-panel);

@@ -1,5 +1,46 @@
 # @fungi.computer/caps
 
+## 0.28.0
+
+### Minor Changes
+
+- Changes since 0.27.9:
+
+  - fix(caps): keep a footer picker open when it closes the others
+  - fix(grove): call the phone's way back Chats
+  - fix(grove): show conversations on the phone's way back
+  - fix(oyster): say in plain words what an App update adds
+  - fix(hub): keep the invite notice off every App window
+  - fix(caps): keep a menu open while an older one fades out
+  - fix(caps): keep a staying notice off a window's side panel
+  - fix(tourtois): keep what an App opens in front of a floating window
+  - fix(prints): lead an out-of-credit card with billing
+  - fix(caps): keep a staying notice on screen when no place is clear
+  - fix(caps): keep a staying notice off every title bar, message box and footer
+  - fix(caps): keep the trading card art on narrow screens
+  - fix(caps): put a toast's action under its sentence
+  - fix(caps): keep every notice that stays off a window's composer
+  - fix(caps): send an App opened on somebody's own Oyster to its desktop
+  - fix(readmes): drop internal notes and narrow two claims
+  - fix(caps): show the app's icon and a way to Fungi outside a Team
+  - fix(readmes): commands that work and claims that are true
+  - fix(caps): read reduced motion where media queries have no event listener
+  - fix(caps): keep a loader inside its outlined button
+  - fix(caps): say what a form field needs in plain words
+  - fix(caps): keep buttons and loading screens the same size while they work
+  - feat(apps): fork an app from the desktop and the bazaar
+  - fix(grove): keep the inbox still unless a conversation changes
+  - feat(tourtois): show the settings app once among the apps
+  - fix(caps): show every permission's whole name
+  - feat(apps): add installed fork actions to tourtois and bazaar
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/stipe@0.1.6
+  - @fungi.computer/whistle@0.7.1
+
 ## 0.27.9
 
 ### Patch Changes

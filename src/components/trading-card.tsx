@@ -45,7 +45,8 @@ export type TradingCardProps = Omit<
  * A 63:88 trading card: a bright rim, a name bar with a stage and stat, an art
  * window, one move row that can hold a real form, a flavor line and a footer of
  * facts with a set number and rarity mark. The move body is caller-owned, so a
- * form inside it keeps its own labels, focus and errors.
+ * form inside it keeps its own labels, focus and errors. A card too narrow for
+ * its content grows taller than 63:88 rather than crushing the art.
  */
 export const TradingCard = forwardRef<HTMLElement, TradingCardProps>(
   function TradingCard(

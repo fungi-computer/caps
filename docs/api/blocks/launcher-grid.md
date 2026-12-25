@@ -33,6 +33,7 @@ type AppGridItem = Readonly<{
   id: string;
   label: string;
   icon: ReactNode;
+  actions?: ReactNode;
   status?: ReactNode;
   disabled?: boolean;
   muted?: boolean;

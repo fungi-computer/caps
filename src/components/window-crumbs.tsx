@@ -35,6 +35,8 @@ export type WindowCommand = {
   /** A menu item that removes or discards something. */
   tone?: "destructive";
   disabled?: boolean;
+  /** Whether what this command opens inside the content is open. */
+  expanded?: boolean;
   /** Plain-language reason for an unavailable command. */
   hint?: string;
 };
@@ -257,6 +259,7 @@ export function WindowCommands({
             key={command.id}
             icon={command.icon === "play" ? <Play /> : <FolderTree />}
             aria-label={command.label}
+            aria-expanded={command.expanded}
             title={command.hint ?? command.label}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
             variant={command.variant ?? "ghost"}
@@ -271,6 +274,7 @@ export function WindowCommands({
             size="xs"
             variant={command.variant ?? "outline"}
             title={command.hint}
+            aria-expanded={command.expanded}
             data-lifecycle={command.statusTone !== undefined || undefined}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
             disabled={command.disabled}

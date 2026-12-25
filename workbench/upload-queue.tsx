@@ -147,7 +147,6 @@ export const UploadQueue: Story = () => {
       <div className="status-study-controls">
         <Button
           size="sm"
-          disabled={playing}
           onClick={() => {
             setItems(
               initialItems().map((row, index) =>
@@ -158,8 +157,10 @@ export const UploadQueue: Story = () => {
             );
             setPlaying(true);
           }}
+          loading={playing}
+          loadingLabel="Uploading…"
         >
-          {playing ? "Uploading…" : "Simulate upload"}
+          Simulate upload
         </Button>
         <Button
           size="sm"

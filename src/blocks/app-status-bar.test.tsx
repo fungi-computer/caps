@@ -7,6 +7,7 @@ import {
   StatusBarChip,
   StatusBarGrip,
 } from "./app-status-bar.js";
+import { OverlayRoot } from "../components/overlay-root.js";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +16,22 @@ import {
 } from "../components/dropdown-menu.js";
 
 afterEach(cleanup);
+
+/** A desktop's layers: any part may ask every open popup to close. */
+function sharedDismissal() {
+  const listeners = new Set<() => void>();
+  return {
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    dismiss: () => {
+      for (const listener of listeners) listener();
+    },
+  };
+}
 
 const chip = (container: HTMLElement, name: string) =>
   requireValue(
@@ -249,6 +266,75 @@ it("uses the existing searchable picker for an Agent without a Computer", async 
     requireValue(choices[39], "last Computer").click();
   });
   expect(used).toHaveBeenCalledExactlyOnceWith(null, "computer-39");
+});
+
+it("opens a footer picker or menu that closes every other popup, and keeps it open", async () => {
+  const { subscribe, dismiss } = sharedDismissal();
+  const body = document.body;
+  const picker = (id: string, text: string, option: string) => (
+    <AppStatusControl
+      item={{
+        kind: "picker",
+        id,
+        text,
+        plural: `${text}s`,
+        value: null,
+        placeholder: `Choose ${text}`,
+        options: [{ id: option, text: option }],
+      }}
+      container={body}
+      onMenuOpen={dismiss}
+      onUse={vi.fn()}
+    />
+  );
+  const view = render(
+    <OverlayRoot
+      containers={{ popover: body, dialog: body, toast: body, tooltip: body }}
+      subscribeDismiss={subscribe}
+    >
+      <AppStatusBar>
+        {picker("home", "Computer", "Workbench")}
+        {picker("agent", "Agent", "Gardener")}
+        <AppStatusControl
+          item={{
+            kind: "menu",
+            id: "more",
+            text: "More",
+            options: [{ id: "rename", text: "Rename" }],
+          }}
+          container={body}
+          onMenuOpen={dismiss}
+          onUse={vi.fn()}
+        />
+      </AppStatusBar>
+    </OverlayRoot>,
+  );
+  const press = async (name: string) => {
+    await act(async () => {
+      chip(view.container, name).click();
+      await Promise.resolve();
+    });
+  };
+  const shown = () =>
+    [...body.querySelectorAll('[role="option"], [role="menuitem"]')].map(
+      (choice) => choice.textContent,
+    );
+  await press("Choose Computer");
+  await vi.waitFor(() => {
+    expect(shown()).toEqual(["Workbench"]);
+  });
+  await press("Choose Agent");
+  await vi.waitFor(() => {
+    expect(shown()).toEqual(["Gardener"]);
+  });
+  await press("More");
+  await vi.waitFor(() => {
+    expect(shown()).toEqual(["Rename"]);
+  });
+  await press("Choose Computer");
+  await vi.waitFor(() => {
+    expect(shown()).toEqual(["Workbench"]);
+  });
 });
 
 it("gives App-declared Computer and Agent pickers a mark beside their named choice", () => {

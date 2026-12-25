@@ -32,6 +32,14 @@ id: string;
 label: string;
 ```
 
+##### keywords?
+
+```ts
+optional keywords?: readonly string[];
+```
+
+Other words that find it, such as what it is for.
+
 ##### icon?
 
 ```ts
@@ -55,6 +63,14 @@ Request focusing a running window or opening an available App.
 ###### Returns
 
 `void`
+
+##### actions?
+
+```ts
+optional actions?: ReactNode;
+```
+
+Caller-owned context actions for an available App.
 
 ##### onClose?
 

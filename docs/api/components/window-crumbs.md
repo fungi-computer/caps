@@ -102,6 +102,14 @@ A menu item that removes or discards something.
 optional disabled?: boolean;
 ```
 
+##### expanded?
+
+```ts
+optional expanded?: boolean;
+```
+
+Whether what this command opens inside the content is open.
+
 ##### hint?
 
 ```ts

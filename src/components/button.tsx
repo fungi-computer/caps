@@ -72,7 +72,14 @@ export type ButtonResult = "done" | "failed";
 /** Props accepted by Button. */
 export type ButtonProps = {
   asChild?: boolean;
+  /** Refuses clicks and shows a loader over the label; the button keeps its size. */
   loading?: boolean;
+  /**
+   * What the button says while `loading`, such as "Saving…", beside its loader.
+   * Pass it always, not only while loading: the button is as wide as its
+   * widest words from the start, so starting to load moves nothing.
+   */
+  loadingLabel?: string | undefined;
   /**
    * The outcome of the last action. Becoming `done` plays a short beat: a
    * check (and `resultLabel`) springs in, holds, then settles back to the
@@ -81,7 +88,7 @@ export type ButtonProps = {
    */
   result?: ButtonResult | undefined;
   /** What the done beat says, such as "Installed". The button keeps the wider of its two labels, so nothing shifts. */
-  resultLabel?: ReactNode;
+  resultLabel?: string | null | undefined;
   /**
    * Called when the done beat has held long enough to read, just before it
    * would settle back to the label. Replace the button here to hand off to
@@ -101,6 +108,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       disabled,
       loading = false,
+      loadingLabel,
       result,
       resultLabel,
       onResultEnd,
@@ -137,27 +145,29 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
         aria-busy={loading ? true : props["aria-busy"]}
         className={classes}
+        data-loading-cover={
+          (loading && loadingLabel === undefined) || undefined
+        }
         disabled={disabled === true || loading}
         ref={node}
         type={props.type ?? "button"}
       >
-        {result === undefined && resultLabel === undefined ? (
-          <>
-            {loading ? (
-              <Loader decorative size="sm" tone="current" variant="wander" />
-            ) : null}
-            {children}
-          </>
+        {loading && loadingLabel === undefined ? <ButtonLoader /> : null}
+        {result === undefined &&
+        resultLabel === undefined &&
+        loadingLabel === undefined ? (
+          children
         ) : (
-          <ResultFaces
+          <ButtonFaces
             label={resultLabel}
             loading={loading}
+            loadingLabel={loadingLabel}
             onResultEnd={onResultEnd}
             result={result}
             settled={mountedResult}
           >
             {children}
-          </ResultFaces>
+          </ButtonFaces>
         )}
       </button>
     );
@@ -310,18 +320,39 @@ function swapFaces(
   ];
 }
 
-/** @internal The label and result faces of a Button with a result beat. */
-function ResultFaces({
+function ButtonLoader() {
+  return <Loader decorative size="sm" tone="current" variant="wander" />;
+}
+
+/**
+ * Words a button may show later, sized but never painted: CSS writes them from
+ * the attribute, so they are not text in the page and nothing reads them out.
+ */
+function ReservedFace({ words, mark }: { words: string; mark: string }) {
+  return (
+    <span
+      className="caps-button-face caps-button-reserve"
+      aria-hidden="true"
+      data-mark={mark}
+      data-words={words}
+    />
+  );
+}
+
+/** @internal The label, loading and result faces of a Button share one cell. */
+function ButtonFaces({
   children,
   label,
   loading,
+  loadingLabel,
   onResultEnd,
   result,
   settled,
 }: {
   children: ReactNode;
-  label: ReactNode;
+  label: string | null | undefined;
   loading: boolean;
+  loadingLabel: string | undefined;
   onResultEnd: (() => void) | undefined;
   result: ButtonResult | undefined;
   settled: ButtonResult | undefined;
@@ -406,22 +437,31 @@ function ResultFaces({
     };
   }, [showing, reduced]);
 
+  const saying = loading && loadingLabel !== undefined && !showing;
   return (
     <span
       ref={faces}
       className="caps-button-faces"
-      data-showing={showing ? "result" : "label"}
+      data-showing={showing ? "result" : saying ? "loading" : "label"}
     >
       <span
         className="caps-button-face"
         data-face="label"
-        aria-hidden={showing ? true : undefined}
+        aria-hidden={showing || saying ? true : undefined}
       >
-        {loading || showing ? (
-          <Loader decorative size="sm" tone="current" variant="wander" />
-        ) : null}
         {children}
       </span>
+      {saying ? (
+        <span className="caps-button-face" data-face="loading">
+          <ButtonLoader />
+          {loadingLabel}
+        </span>
+      ) : loadingLabel === undefined ? null : (
+        <ReservedFace mark="loader" words={loadingLabel} />
+      )}
+      {!resultMounted && label !== undefined && label !== null ? (
+        <ReservedFace mark="check" words={label} />
+      ) : null}
       {resultMounted ? (
         <span
           className="caps-button-face"

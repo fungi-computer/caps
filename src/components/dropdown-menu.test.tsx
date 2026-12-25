@@ -197,6 +197,67 @@ it("composes native placement inside a caller-owned portal with explicit return 
   expect(document.activeElement).toBe(returnTarget.current);
 });
 
+/** A menu that fades until `fade.current.unmount()`, and one beside it. */
+async function closeBesideAnother() {
+  const fade = createRef<{ close(): void; unmount(): void }>();
+  const view = render(
+    <>
+      <DropdownMenu
+        actionsRef={fade}
+        modal={false}
+        onOpenChange={(open, details) => {
+          if (!open) details.preventUnmountOnClose();
+        }}
+      >
+        <DropdownMenuTrigger data-first>First</DropdownMenuTrigger>
+        <DropdownMenuContent finalFocus={(by) => by === "keyboard"}>
+          <DropdownMenuItem>First item</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger data-second>Second</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Second item</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>,
+  );
+  const first = requireValue(view.queryBySelector("[data-first]"), "first");
+  const second = requireValue(view.queryBySelector("[data-second]"), "second");
+  const menu = await openMenu(first);
+  await act(async () => {
+    fireKey(requireValue(menu.querySelector("[role]"), "first item"), {
+      key: "Escape",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  const faded = () =>
+    act(async () => {
+      requireValue(fade.current, "first menu").unmount();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+  return { first, second, faded };
+}
+
+it("leaves the focus with a menu opened while an older one still fades out", async () => {
+  const { second, faded } = await closeBesideAnother();
+  act(() => {
+    second.focus();
+    second.click();
+  });
+  await faded();
+  const open = [...document.querySelectorAll('[role="menu"]')];
+  expect(open.map(({ textContent }) => textContent)).toEqual(["Second item"]);
+  expect(open[0]?.contains(document.activeElement)).toBe(true);
+});
+
+it("gives the focus back after Escape when nothing else took it", async () => {
+  const { first, faded } = await closeBesideAnother();
+  await faded();
+  expect(document.querySelector('[role="menu"]')).toBeNull();
+  expect(document.activeElement).toBe(first);
+});
+
 it("exposes native close-animation lifetime without copying change details", async () => {
   const actions = createRef<{ close(): void; unmount(): void }>();
   const view = render(

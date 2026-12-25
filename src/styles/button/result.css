@@ -1,5 +1,5 @@
-/* A result beat: label and result faces share one cell, so the button
-     keeps the wider of the two and never shifts. */
+/* The label, loading and result faces share one cell, so the button keeps the
+     widest of them and never shifts. */
 .caps-button-faces {
   display: inline-grid;
   place-items: center;
@@ -12,9 +12,45 @@
   gap: inherit;
   white-space: nowrap;
 }
-.caps-button-faces[data-showing="result"] > [data-face="label"],
+.caps-button-faces:not([data-showing="label"]) > [data-face="label"],
 .caps-button-faces[data-showing="label"] > [data-face="result"] {
   opacity: 0;
+}
+.caps-button-reserve {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.caps-button-reserve::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+}
+.caps-button-reserve[data-mark="loader"]::before {
+  width: 1.25rem;
+  margin-inline-end: calc(var(--spacing-xs) * -0.5);
+}
+.caps-button-reserve::after {
+  content: attr(data-words);
+}
+/* Loading without words of its own: the loader covers the label, which stays
+     in the layout and stays the button's name. */
+:where(.caps-button[data-loading-cover]) {
+  position: relative;
+}
+.caps-button[data-loading-cover] {
+  /* An outline sets its own position; without this its loader leaves it. */
+  --caps-button-outline-position: relative;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.caps-button[data-loading-cover] > :not(.caps-loader) {
+  opacity: 0;
+}
+.caps-button[data-loading-cover] > .caps-loader {
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 .caps-button-check {
   width: 1.1em;

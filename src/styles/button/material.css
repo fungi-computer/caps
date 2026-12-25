@@ -22,7 +22,8 @@
   cursor: progress;
 }
 /* Three orbiting beads at one text height: dots that read as motion. */
-.caps-button > .caps-loader {
+.caps-button > .caps-loader,
+.caps-button-face > .caps-loader {
   width: 1.25rem;
   height: 1.25rem;
   margin-inline-end: calc(var(--spacing-xs) * -0.5);

@@ -19,6 +19,9 @@ import {
 /** How long a wait runs before LoadingState admits it is slow. */
 export const LOADING_SLOW_AFTER_MS = SLOW_AFTER_MS;
 
+const stillWorking = "Still working…";
+const retry = "Retry";
+
 /** Props accepted by LoadingState. */
 export type LoadingStateProps = HTMLAttributes<HTMLDivElement> & {
   message: ReactNode;
@@ -40,7 +43,8 @@ export type LoadingStateProps = HTMLAttributes<HTMLDivElement> & {
   variant?: LoaderVariant;
   /**
    * Milliseconds before the wait is called slow: "Still working…" is added
-   * and `onRetry`, if given, offers a Retry. Infinity never says so.
+   * and `onRetry`, if given, offers a Retry. The space for both is held from
+   * the start, so nothing moves when they appear. Infinity never says so.
    */
   slowAfterMs?: number;
   /** Called when Retry is chosen; Retry only appears once the wait is slow. */
@@ -83,6 +87,7 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(
       };
     }, [slowAfterMs, message]);
     if (!shown) return null;
+    const maySlow = Number.isFinite(slowAfterMs);
     return (
       <div
         {...props}
@@ -112,9 +117,26 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(
             <span className="caps-loading-state-detail">{detail}</span>
           ) : null}
           {slow ? (
-            <span className="caps-loading-state-detail">Still working…</span>
+            <span className="caps-loading-state-detail">{stillWorking}</span>
+          ) : maySlow ? (
+            <span
+              aria-hidden="true"
+              className="caps-loading-state-detail caps-loading-state-reserve"
+              data-words={stillWorking}
+            />
           ) : null}
         </span>
+        {!slow && maySlow && onRetry ? (
+          <Button
+            asChild
+            aria-hidden="true"
+            className="caps-loading-state-retry caps-loading-state-reserve"
+            size="sm"
+            variant="outline"
+          >
+            <span data-words={retry} />
+          </Button>
+        ) : null}
         {slow && onRetry ? (
           <Button
             className="caps-loading-state-retry"
@@ -122,7 +144,7 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(
             variant="outline"
             onClick={onRetry}
           >
-            Retry
+            {retry}
           </Button>
         ) : null}
       </div>

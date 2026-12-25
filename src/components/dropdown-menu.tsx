@@ -150,6 +150,31 @@ export const DropdownMenuPositioner = forwardRef<
   );
 });
 
+type FinalFocus = NonNullable<BaseMenu.Popup.Props["finalFocus"]>;
+
+/**
+ * Base UI obeys a caller's own `finalFocus` even after focus has moved on, and
+ * asks only once the menu has faded out. A menu opened meanwhile would lose the
+ * focus and close, so the caller decides only while nothing else holds it.
+ */
+const unlessFocusMoved = (
+  finalFocus: FinalFocus,
+  popup: React.RefObject<HTMLElement | null>,
+): FinalFocus => {
+  if (finalFocus === true || finalFocus === false) return finalFocus;
+  return (closedBy) => {
+    const active = document.activeElement;
+    const moved =
+      active !== null &&
+      active !== document.body &&
+      popup.current?.contains(active) !== true;
+    if (moved) return false;
+    return finalFocus instanceof Function
+      ? finalFocus(closedBy)
+      : finalFocus.current;
+  };
+};
+
 /** The styled popup for caller-composed menu placement and portal ownership. */
 export const DropdownMenuPopup = forwardRef<
   HTMLDivElement,
@@ -180,7 +205,10 @@ export const DropdownMenuPopup = forwardRef<
           resolveClassName(className, state),
         )
       }
-      finalFocus={interactionOwner === "host" ? false : (finalFocus ?? true)}
+      finalFocus={
+        interactionOwner !== "host" &&
+        unlessFocusMoved(finalFocus ?? true, popup)
+      }
       ref={attach}
     />
   );

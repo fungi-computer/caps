@@ -1,5 +1,12 @@
 import { X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react";
 import { toast } from "sonner";
 
 import { Button } from "../components/button.js";
@@ -38,6 +45,14 @@ const shellPhoneOffset = {
   right: 16,
   bottom: 16,
 } as const;
+
+/** What a toaster that places itself is given. */
+export type NoticeToasterFrame = {
+  id: string;
+  className: string;
+  visibleToasts: number;
+  expand: boolean;
+};
 
 /** The toast shows at most this many at once; the rest wait behind them. */
 const visibleToasts = 3;
@@ -179,15 +194,20 @@ export function NoticeToaster({
   onAction,
   onDismiss,
   placement = "shell",
+  toaster: Placed,
   className,
 }: {
   live: readonly NoticeLive[];
   onAction: (id: string, actionId: string) => void;
   onDismiss: (id: string) => void;
   placement?: NoticePlacement;
+  /** Draws the toasts in place of `placement`: `StandingToaster`, for notices that stay. */
+  toaster?: ComponentType<NoticeToasterFrame>;
   className?: string;
 }) {
   const toasterId = useId();
+  // A notice can pass from one toaster to another, each with its own toast.
+  const toastId = useCallback((id: string) => `${toasterId}${id}`, [toasterId]);
   const shown = useRef(new Map<string, NoticeLive>());
   const handlers = useRef({ onAction, onDismiss });
   useEffect(() => {
@@ -203,25 +223,25 @@ export function NoticeToaster({
     for (const id of current.keys()) {
       if (wanted.has(id)) continue;
       current.delete(id);
-      toast.dismiss(id);
+      toast.dismiss(toastId(id));
     }
     for (const notice of live) {
       if (current.get(notice.id) === notice) continue;
       current.set(notice.id, notice);
       toast.custom(
-        (toastId) => (
+        (shownId) => (
           <NoticeToast
             notice={notice}
             onAction={(actionId) => {
               handlers.current.onAction(notice.id, actionId);
             }}
             onDismiss={() => {
-              toast.dismiss(toastId);
+              toast.dismiss(shownId);
             }}
           />
         ),
         {
-          id: notice.id,
+          id: toastId(notice.id),
           toasterId,
           duration: notice.durationMs ?? Infinity,
           onDismiss: () => {
@@ -233,24 +253,25 @@ export function NoticeToaster({
         },
       );
     }
-  }, [live, toasterId]);
+  }, [live, toasterId, toastId]);
   useEffect(() => {
     const current = shown.current;
     return () => {
-      for (const id of current.keys()) toast.dismiss(id);
+      for (const id of current.keys()) toast.dismiss(toastId(id));
       current.clear();
     };
-  }, []);
+  }, [toastId]);
   const phone =
     placement === "shell" ? { mobileOffset: shellPhoneOffset } : undefined;
-  return (
-    <Toaster
-      id={toasterId}
-      className={cn("caps-notice-toaster", className)}
-      corner={placement === "shell"}
-      visibleToasts={visibleToasts}
-      expand
-      {...phone}
-    />
+  const frame: NoticeToasterFrame = {
+    id: toasterId,
+    className: cn("caps-notice-toaster", className),
+    visibleToasts,
+    expand: true,
+  };
+  return Placed === undefined ? (
+    <Toaster {...frame} corner={placement === "shell"} {...phone} />
+  ) : (
+    <Placed {...frame} />
   );
 }
