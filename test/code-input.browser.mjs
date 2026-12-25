@@ -137,6 +137,31 @@ try {
       await context.close();
     }
   }
+  // A coarse pointer's touch size belongs to the one input, never to a slot:
+  // a wider slot is covered by the next one, which cuts the active ring.
+  const phone = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await phone.newPage();
+  await page.goto(`${origin}/?story=forms--code-input&mode=preview`);
+  const input = page.getByRole("textbox", { name: "Sign-in code" });
+  await input.focus();
+  const covered = await input.evaluate((field) => {
+    // Narrower than six touch targets.
+    const row = field.parentElement;
+    row.style.width = "240px";
+    const slots = [...row.querySelectorAll(".caps-code-slot")].map((slot) =>
+      slot.getBoundingClientRect(),
+    );
+    return slots.filter(
+      (slot, index) => index > 0 && slot.left < slots[index - 1].right,
+    ).length;
+  });
+  assert.equal(covered, 0, "no slot covers its neighbour's edge");
+  process.stdout.write("PASS: every code slot shows its whole edge on touch\n");
+  await phone.close();
 } finally {
   await browser.close();
 }
