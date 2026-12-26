@@ -548,7 +548,7 @@
     "effect": "4.0.2"
   },
   "devDependencies": {
-    "@fungi.computer/maosaico": "0.3.7",
+    "@fungi.computer/maosaico": "0.3.8",
     "@fungi.computer/sprite": "0.2.7",
     "@fungi.computer/sprite-zdog": "0.3.8",
     "@ladle/react": "5.1.1",
