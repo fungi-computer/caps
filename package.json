@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.28.0",
+  "version": "0.28.1",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -590,7 +590,7 @@
     "sonner": "2.0.8",
     "tailwindcss": "4.2.1",
     "zod": "4.4.3",
-    "@fungi.computer/whistle": "0.7.1"
+    "@fungi.computer/whistle": "0.8.0"
   },
   "botanical": {
     "role": "package",

@@ -1,5 +1,12 @@
 # @fungi.computer/caps
 
+## 0.28.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/whistle@0.8.0
+
 ## 0.28.0
 
 ### Minor Changes
