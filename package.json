@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.28.1",
+  "version": "0.28.2",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -401,6 +401,10 @@
     "./blocks/listing-detail": {
       "types": "./dist/blocks/listing-detail.d.ts",
       "import": "./dist/blocks/listing-detail.js"
+    },
+    "./lib/hardware-keyboard": {
+      "types": "./dist/lib/hardware-keyboard.d.ts",
+      "import": "./dist/lib/hardware-keyboard.js"
     },
     "./lib/ime": {
       "types": "./dist/lib/ime.d.ts",

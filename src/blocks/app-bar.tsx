@@ -12,6 +12,7 @@ import {
 } from "../lib/motion-spring.js";
 import { PanelsTopLeft, Search, X } from "lucide-react";
 import { SearchInput } from "../components/input.js";
+import { expectsHardwareKeyboard } from "../lib/hardware-keyboard.js";
 import { isImeComposing } from "../lib/ime.js";
 import {
   useEffect,
@@ -22,8 +23,6 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-
-const globalWindow: Partial<Pick<Window, "matchMedia">> = globalThis;
 
 type AppBarStyle = CSSProperties & {
   "--caps-app-bar-notch-left": string;
@@ -219,7 +218,7 @@ export function AppBar({
     }
     // On a touch screen focus raises the keyboard over the very Apps the
     // person opened the panel to tap.
-    if (globalWindow.matchMedia?.("(pointer: coarse)").matches) return;
+    if (!expectsHardwareKeyboard()) return;
     // The panel is not displayed on the first frame, and a dialog that was
     // open a moment ago (Ctrl K then O) keeps everything else inert while it
     // closes, so keep trying until the search takes focus.

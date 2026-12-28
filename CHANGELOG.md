@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.28.2
+
+### Patch Changes
+
+- Changes since 0.28.1:
+
+  - fix(parakeet): keep the new line on tablets asking for desktop sites
+  - fix(parakeet): keep the new line on phones that claim a mouse
+  - fix(parakeet): send on enter on a touchscreen pc
+
 ## 0.28.1
 
 ### Patch Changes

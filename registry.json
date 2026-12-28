@@ -2491,6 +2491,11 @@
           "target": "@ui/gooey.tsx"
         },
         {
+          "path": "../src/lib/hardware-keyboard.ts",
+          "type": "registry:lib",
+          "target": "@lib/hardware-keyboard.ts"
+        },
+        {
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"

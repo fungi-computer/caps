@@ -140,6 +140,7 @@
 | [lib/container-width](lib/container-width.md)                                       | -           |
 | [lib/format-money](lib/format-money.md)                                             | -           |
 | [lib/glide](lib/glide.md)                                                           | -           |
+| [lib/hardware-keyboard](lib/hardware-keyboard.md)                                   | -           |
 | [lib/ime](lib/ime.md)                                                               | -           |
 | [lib/layout-effect](lib/layout-effect.md)                                           | -           |
 | [lib/motion-spring](lib/motion-spring.md)                                           | -           |

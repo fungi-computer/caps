@@ -322,6 +322,10 @@ const adaptSourceImports = (content) =>
     )
     .replaceAll('from "../lib/cn.js"', 'from "@/lib/cn"')
     .replaceAll("from '../lib/cn.js'", "from '@/lib/cn'")
+    .replaceAll(
+      'from "../lib/hardware-keyboard.js"',
+      'from "@/lib/hardware-keyboard"',
+    )
     .replaceAll('from "../lib/ime.js"', 'from "@/lib/ime"')
     .replaceAll('from "../lib/layout-effect.js"', 'from "@/lib/layout-effect"')
     .replaceAll('from "../lib/motion.js"', 'from "@/lib/motion"')

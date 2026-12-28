@@ -549,7 +549,19 @@ describe("AppBar", () => {
       document.getElementById(firstId ?? "")?.getAttribute("aria-label"),
     ).toBe("Speed dial");
   });
-  it("leaves the search alone on a touch screen, so no keyboard covers the Apps", async () => {
+  it.each([
+    [
+      "leaves the search alone on a phone, so no keyboard covers the Apps",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+      false,
+    ],
+    [
+      "focuses the search on a touchscreen PC",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+      true,
+    ],
+  ])("%s", async (_name, userAgent, focused) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent);
     vi.stubGlobal("matchMedia", (media: string) => ({
       media,
       matches: media === "(pointer: coarse)",
@@ -572,9 +584,10 @@ describe("AppBar", () => {
       });
       const search = document.querySelector('input[aria-label="Search Apps"]');
       expect(search).not.toBeNull();
-      expect(document.activeElement).not.toBe(search);
+      expect(document.activeElement === search).toBe(focused);
     } finally {
       vi.unstubAllGlobals();
+      vi.restoreAllMocks();
     }
   });
   it("filters the App list by typing, opens the top match on Enter, and clears on close", async () => {
