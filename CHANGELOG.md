@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.29.0
+
+### Minor Changes
+
+- Changes since 0.28.2:
+
+  - fix(tourtois): part the phone credit bar from the Agent face
+  - feat(caps): add a liquid progress bar
+
 ## 0.28.2
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.28.2",
+  "version": "0.29.0",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -289,6 +289,10 @@
     "./components/progress": {
       "types": "./dist/components/progress.d.ts",
       "import": "./dist/components/progress.js"
+    },
+    "./components/liquid-progress": {
+      "types": "./dist/components/liquid-progress.d.ts",
+      "import": "./dist/components/liquid-progress.js"
     },
     "./components/stat": {
       "types": "./dist/components/stat.d.ts",

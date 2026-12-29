@@ -154,6 +154,7 @@
 }
 
 @import "./styles/progress/material.css";
+@import "./styles/progress/liquid.css";
 @import "./styles/motion.css";
 @import "./styles/wizard.css";
 

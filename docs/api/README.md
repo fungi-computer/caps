@@ -78,6 +78,8 @@
 | [components/item-grid](components/item-grid.md)                                     | -           |
 | [components/keycap](components/keycap.md)                                           | -           |
 | [components/label](components/label.md)                                             | -           |
+| [components/liquid-progress-motion](components/liquid-progress-motion.md)           | -           |
+| [components/liquid-progress](components/liquid-progress.md)                         | -           |
 | [components/listbox](components/listbox.md)                                         | -           |
 | [components/loader-blobs](components/loader-blobs.md)                               | -           |
 | [components/loader](components/loader.md)                                           | -           |
