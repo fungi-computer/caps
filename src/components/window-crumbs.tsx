@@ -1,4 +1,4 @@
-import { ChevronDown, Ellipsis, FolderTree, Play } from "lucide-react";
+import { ChevronDown, Ellipsis, FolderTree, Play, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "./button.js";
 import { Status, type StatusTone } from "./status.js";
@@ -19,14 +19,21 @@ export type WindowCrumb = {
   siblings?: readonly { id: string; label: string }[];
 };
 
-/** A command the content offers in the header; the content owns its effect. */
+/** A command that makes something new, which a title bar leads with "+". */
+const MAKES_NEW = /^(?:new|add)\b/iu;
+
+/**
+ * A command the content offers in the header; the content owns its effect.
+ * The title bar draws every command without a face: a view that needs a filled
+ * button puts it in its own body.
+ */
 export type WindowCommand = {
   id: string;
   label: string;
   /** Render a supported glyph alone; label remains the accessible name. */
   icon?: "play" | "folder";
-  /** Which Caps button a primary command wears; default `outline`. */
-  variant?: "primary" | "outline" | "ghost";
+  /** The view's one main command: heavier, inside a hairline. */
+  variant?: "primary";
   /** State of the resource controlled by this command. */
   statusTone?: Extract<
     StatusTone,
@@ -238,7 +245,46 @@ export function WindowMenuItems({
   ));
 }
 
-/** Primary commands as buttons, the rest behind a ⋯ menu. */
+function CommandButton({
+  command,
+  onAction,
+}: {
+  command: WindowCommand;
+  onAction?: ((id: string) => void) | undefined;
+}) {
+  const makesNew = MAKES_NEW.test(command.label);
+  return (
+    <Button
+      size="xs"
+      variant="ghost"
+      className="caps-window-command"
+      title={command.hint ?? (makesNew ? command.label : undefined)}
+      aria-expanded={command.expanded}
+      data-lifecycle={command.statusTone !== undefined || undefined}
+      data-makes-new={makesNew || undefined}
+      data-primary={command.variant === "primary" || undefined}
+      style={command.hint ? { pointerEvents: "auto" } : undefined}
+      disabled={command.disabled}
+      onClick={() => {
+        onAction?.(command.id);
+      }}
+    >
+      {makesNew ? (
+        <Plus className="caps-window-command-mark" aria-hidden="true" />
+      ) : null}
+      {command.statusTone ? (
+        <Status size="compact" tone={command.statusTone} />
+      ) : null}
+      <span className="caps-window-command-label">{command.label}</span>
+    </Button>
+  );
+}
+
+/**
+ * Primary commands as quiet buttons, the rest behind a ⋯ menu. A command
+ * named "New …" or "Add …" leads with "+" and keeps only that mark in a
+ * narrow window, where its label stays its accessible name and tooltip.
+ */
 export function WindowCommands({
   primary,
   menu,
@@ -257,36 +303,25 @@ export function WindowCommands({
         command.icon !== undefined ? (
           <IconButton
             key={command.id}
+            className="caps-window-command"
+            data-primary={command.variant === "primary" || undefined}
             icon={command.icon === "play" ? <Play /> : <FolderTree />}
             aria-label={command.label}
             aria-expanded={command.expanded}
             title={command.hint ?? command.label}
             style={command.hint ? { pointerEvents: "auto" } : undefined}
-            variant={command.variant ?? "ghost"}
+            variant="ghost"
             disabled={command.disabled}
             onClick={() => {
               onAction?.(command.id);
             }}
           />
         ) : (
-          <Button
+          <CommandButton
             key={command.id}
-            size="xs"
-            variant={command.variant ?? "outline"}
-            title={command.hint}
-            aria-expanded={command.expanded}
-            data-lifecycle={command.statusTone !== undefined || undefined}
-            style={command.hint ? { pointerEvents: "auto" } : undefined}
-            disabled={command.disabled}
-            onClick={() => {
-              onAction?.(command.id);
-            }}
-          >
-            {command.statusTone ? (
-              <Status size="compact" tone={command.statusTone} />
-            ) : null}
-            {command.label}
-          </Button>
+            command={command}
+            onAction={onAction}
+          />
         ),
       )}
       {menu?.length ? (

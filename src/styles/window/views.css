@@ -66,6 +66,58 @@
       display: none;
     }
   }
+  /* Space, not a rule, separates tabs, commands and the window's own keys. */
+  .caps-window-commands {
+    padding-inline-start: var(--spacing-sm);
+  }
+  .caps-window-controls {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--spacing-2xs);
+    padding-inline-start: var(--spacing-xs);
+  }
+  /* One quiet set: a command reads at the bar's own size, with no face. */
+  .caps-window-command,
+  .caps-window-view-menu {
+    font-weight: 500;
+    line-height: 1;
+  }
+  /* The view's one main command: heavier, inside a hairline, never filled. */
+  .caps-window-command[data-primary] {
+    font-weight: 600;
+    border: 1px solid var(--stipe-hairline);
+  }
+  .caps-window-command:has(> .caps-window-command-label) {
+    gap: var(--spacing-xs);
+    padding-inline: calc(var(--spacing-xs) + var(--spacing-2xs));
+  }
+  .caps-window-command-mark {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .caps-window-command[aria-expanded="true"] {
+    background: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+  }
+  /* A narrow window keeps the "+" of a command that makes something new. */
+  .caps-window-header:has(> .caps-window-commands) {
+    container: caps-window-chrome / inline-size;
+  }
+  @container caps-window-chrome (max-width: 40rem) {
+    .caps-window-command[data-makes-new] {
+      min-width: 24px;
+      padding-inline: var(--spacing-2xs);
+    }
+    .caps-window-command[data-makes-new] .caps-window-command-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
   .caps-window-secondary {
     display: flex;
     align-items: center;
@@ -78,6 +130,8 @@
   }
   .caps-window-views {
     position: relative;
+    display: flex;
+    align-items: center;
     min-width: 0;
     flex: 0 1 auto;
   }
@@ -109,19 +163,23 @@
     align-items: center;
     gap: var(--spacing-xs);
     height: 24px;
-    padding: 0 var(--spacing-xs);
+    padding: 0 calc(var(--spacing-xs) + var(--spacing-2xs));
     border: 0;
     border-radius: var(--radius-selector);
     font-family: var(--caps-label-font, inherit);
     font-size: var(--caps-window-title-size, var(--caps-window-path-size));
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     white-space: nowrap;
-    color: var(--color-base-content);
+    color: var(--stipe-fg-muted);
     background: transparent;
   }
+  .caps-window-views [role="tab"]:hover {
+    color: var(--color-base-content);
+    background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+  }
   .caps-window-view-count {
-    color: color-mix(in oklab, currentColor 60%, transparent);
+    color: inherit;
     font-variant-numeric: tabular-nums;
   }
   .caps-window-view-label {
@@ -130,8 +188,22 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .caps-window-views > .caps-button {
-    max-width: 100%;
+  /* The chosen view's name is read whole: the drag handle and the path give
+     up their reserve first. */
+  .caps-window-views[data-presentation="menu"] {
+    flex-shrink: 0;
+  }
+  .caps-window-header[data-caps-bar]:has(
+      > .caps-window-views[data-presentation="menu"]
+    )
+    > .caps-window-title {
+    min-width: 24px;
+  }
+  .caps-window-header[data-caps-bar]:has(
+      > .caps-window-views[data-presentation="menu"]
+    )
+    > .caps-window-crumbs {
+    min-width: 2rem;
   }
   .caps-window-views svg {
     width: 14px;
@@ -139,17 +211,8 @@
     flex: none;
   }
   .caps-window-views [role="tab"][aria-selected="true"] {
-    background: color-mix(in oklab, currentColor 10%, var(--color-base-100));
-    box-shadow: var(
-      --stipe-shadow-raised,
-      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),
-      0 calc(var(--depth) * 1px) 0
-        color-mix(
-          in oklab,
-          var(--color-base-content) calc(var(--depth) * 16%),
-          transparent
-        )
-    );
+    color: var(--color-base-content);
+    background: color-mix(in oklab, var(--color-base-content) 9%, transparent);
   }
   .caps-window-views [role="tab"]:focus-visible {
     outline: 2px solid var(--caps-focus-ring);

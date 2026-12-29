@@ -832,10 +832,7 @@
             "display": "flex",
             "alignItems": "center",
             "gap": "var(--spacing-2xs)",
-            "flexShrink": 0
-          },
-          ".caps-window-commands:has([data-lifecycle])": {
-            "borderInlineStart": "1px solid var(--stipe-hairline)",
+            "flexShrink": 0,
             "paddingInlineStart": "var(--spacing-sm)"
           },
           "@media (max-width: 640px)": {
@@ -935,7 +932,49 @@
             },
             ".caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb-separator": {
               "display": "none"
+            },
+            ".caps-window-command[data-makes-new]": {
+              "minWidth": "24px",
+              "paddingInline": "var(--spacing-2xs)"
+            },
+            ".caps-window-command[data-makes-new] .caps-window-command-label": {
+              "position": "absolute",
+              "width": "1px",
+              "height": "1px",
+              "overflow": "hidden",
+              "clipPath": "inset(50%)",
+              "whiteSpace": "nowrap"
             }
+          },
+          ".caps-window-controls": {
+            "display": "flex",
+            "alignItems": "center",
+            "flexShrink": 0,
+            "gap": "var(--spacing-2xs)",
+            "paddingInlineStart": "var(--spacing-xs)"
+          },
+          ".caps-window-command,.caps-window-view-menu": {
+            "fontWeight": 500,
+            "lineHeight": 1
+          },
+          ".caps-window-command[data-primary]": {
+            "fontWeight": 600,
+            "border": "1px solid var(--stipe-hairline)"
+          },
+          ".caps-window-command:has(> .caps-window-command-label)": {
+            "gap": "var(--spacing-xs)",
+            "paddingInline": "calc(var(--spacing-xs) + var(--spacing-2xs))"
+          },
+          ".caps-window-command-mark": {
+            "width": "14px",
+            "height": "14px",
+            "flex": "none"
+          },
+          ".caps-window-command[aria-expanded=\"true\"]": {
+            "background": "color-mix(in oklab, var(--color-base-content) 9%, transparent)"
+          },
+          ".caps-window-header:has(> .caps-window-commands)": {
+            "container": "caps-window-chrome / inline-size"
           },
           ".caps-window-secondary": {
             "display": "flex",
@@ -947,6 +986,8 @@
           ".caps-window-secondary:empty": { "display": "none" },
           ".caps-window-views": {
             "position": "relative",
+            "display": "flex",
+            "alignItems": "center",
             "minWidth": "0",
             "flex": "0 1 auto"
           },
@@ -977,19 +1018,23 @@
             "alignItems": "center",
             "gap": "var(--spacing-xs)",
             "height": "24px",
-            "padding": "0 var(--spacing-xs)",
+            "padding": "0 calc(var(--spacing-xs) + var(--spacing-2xs))",
             "border": "0",
             "borderRadius": "var(--radius-selector)",
             "fontFamily": "var(--caps-label-font, inherit)",
             "fontSize": "var(--caps-window-title-size, var(--caps-window-path-size))",
-            "fontWeight": 600,
+            "fontWeight": 500,
             "lineHeight": 1,
             "whiteSpace": "nowrap",
-            "color": "var(--color-base-content)",
+            "color": "var(--stipe-fg-muted)",
             "background": "transparent"
           },
+          ".caps-window-views [role=\"tab\"]:hover": {
+            "color": "var(--color-base-content)",
+            "background": "color-mix(in oklab, var(--color-base-content) 5%, transparent)"
+          },
           ".caps-window-view-count": {
-            "color": "color-mix(in oklab, currentColor 60%, transparent)",
+            "color": "inherit",
             "fontVariantNumeric": "tabular-nums"
           },
           ".caps-window-view-label": {
@@ -998,15 +1043,21 @@
             "textOverflow": "ellipsis",
             "whiteSpace": "nowrap"
           },
-          ".caps-window-views > .caps-button": { "maxWidth": "100%" },
+          ".caps-window-views[data-presentation=\"menu\"]": { "flexShrink": 0 },
+          ".caps-window-header[data-caps-bar]:has(\n      > .caps-window-views[data-presentation=\"menu\"]\n    )\n    > .caps-window-title": {
+            "minWidth": "24px"
+          },
+          ".caps-window-header[data-caps-bar]:has(\n      > .caps-window-views[data-presentation=\"menu\"]\n    )\n    > .caps-window-crumbs": {
+            "minWidth": "2rem"
+          },
           ".caps-window-views svg": {
             "width": "14px",
             "height": "14px",
             "flex": "none"
           },
           ".caps-window-views [role=\"tab\"][aria-selected=\"true\"]": {
-            "background": "color-mix(in oklab, currentColor 10%, var(--color-base-100))",
-            "boxShadow": "var(\n      --stipe-shadow-raised,\n      inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.22)),\n      0 calc(var(--depth) * 1px) 0\n        color-mix(\n          in oklab,\n          var(--color-base-content) calc(var(--depth) * 16%),\n          transparent\n        )\n    )"
+            "color": "var(--color-base-content)",
+            "background": "color-mix(in oklab, var(--color-base-content) 9%, transparent)"
           },
           ".caps-window-views [role=\"tab\"]:focus-visible": {
             "outline": "2px solid var(--caps-focus-ring)",
@@ -1384,7 +1435,6 @@
             "height": "24px",
             "maxHeight": "24px"
           },
-          ".caps-window-views > .caps-button": { "maxWidth": "100%" },
           "@media (pointer: coarse)": {
             ".caps-window-header[data-caps-bar] :is(.caps-button, [role=\"tab\"])": {
               "--size": "44px",

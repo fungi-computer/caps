@@ -1,5 +1,15 @@
 # @fungi.computer/caps
 
+## 0.30.1
+
+### Patch Changes
+
+- Changes since 0.30.0:
+
+  - fix(caps): keep title bar text and targets full size, and mark the main
+    command
+  - fix(caps): draw window title bar tabs and commands quiet
+
 ## 0.30.0
 
 ### Minor Changes

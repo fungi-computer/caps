@@ -327,7 +327,6 @@
         "height": "24px",
         "maxHeight": "24px"
       },
-      ".caps-window-views > .caps-button": { "maxWidth": "100%" },
       "@media (pointer: coarse)": {
         ".caps-window-header[data-caps-bar] :is(.caps-button, [role=\"tab\"])": {
           "--size": "44px",

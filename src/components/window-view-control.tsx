@@ -54,6 +54,7 @@ export function renderWindowViews(
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger
             render={<Button size="xs" variant="ghost" />}
+            className="caps-window-view-menu"
             aria-label={`View: ${label}`}
           >
             <span className="caps-window-view-label">{label}</span>

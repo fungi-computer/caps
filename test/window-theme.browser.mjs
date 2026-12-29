@@ -52,10 +52,10 @@ async function statusPointerProof(page, view, published = false) {
       primary:
         view === "editor"
           ? published
-            ? [{ id: "run", label: "Run", variant: "primary" }]
+            ? [{ id: "run", label: "Run" }]
             : [
                 { id: "run", label: "Run", icon: "play" },
-                { id: "publish", label: "Publish", variant: "primary" },
+                { id: "publish", label: "Publish" },
               ]
           : [],
       menu: [{ id: "fork", label: "Fork" }],
@@ -95,7 +95,11 @@ async function statusPointerProof(page, view, published = false) {
   const actionBox = await page.locator(".caps-window-actions").boundingBox();
   assert.ok(commandBox && actionBox);
   assert.ok(
-    Math.abs(commandBox.y - actionBox.y) < 1,
+    Math.abs(
+      commandBox.y +
+        commandBox.height / 2 -
+        (actionBox.y + actionBox.height / 2),
+    ) < 1,
     "phone commands and window controls share a row",
   );
   const ids = view === "editor" ? ["tool", "version"] : ["scope", "tool"];
@@ -186,6 +190,138 @@ async function statusPointerProof(page, view, published = false) {
   );
 }
 
+// The title bars the Apps publish. Each is exactly its bar tall, nothing in it
+// reaches past an edge, and no command wears a filled face. The view's one main
+// command is heavier and ringed; tabs and commands read at 14px on 24px.
+const appTitleBars = {
+  "Bonsai home": {
+    views: ["Changes", "Repositories"],
+    primary: ["New repository"],
+    main: "New repository",
+  },
+  "Bonsai change": {
+    views: ["Files", "Commits", "Checks"],
+    primary: ["Approve", "Merge into main"],
+    main: "Merge into main",
+  },
+  Games: {
+    views: ["Play", "Servers"],
+    primary: ["New server"],
+    main: "New server",
+  },
+  Pages: { primary: ["Versions", "Open chat", "Share"] },
+  Prints: { views: ["Collections", "All", "Favorites"], primary: ["Select"] },
+  Trellis: {
+    views: ["Workflows", "Runs"],
+    primary: ["New workflow"],
+    main: "New workflow",
+  },
+};
+
+async function appTitleBarProof(page) {
+  const styles = await readFile(
+    new URL("../dist/styles.css", import.meta.url),
+    "utf8",
+  );
+  const idle = () => undefined;
+  await page.setViewportSize({ width: 1280, height: 600 });
+  for (const [app, bar] of Object.entries(appTitleBars)) {
+    for (const [width, density, height] of [
+      [1100, "regular", 32],
+      [600, "compact", 28],
+      [400, "regular", 32],
+    ]) {
+      const named = (label) => {
+        const command = { id: label, label };
+        if (label === bar.main) command.variant = "primary";
+        return command;
+      };
+      const header = renderToStaticMarkup(
+        createElement(WindowHeader, {
+          title: app,
+          density,
+          handleProps: {},
+          views: bar.views?.map(named),
+          view: bar.views?.[0],
+          onView: idle,
+          primary: bar.primary.map(named),
+          actions: createElement(WindowActions, { title: app, onClose: idle }),
+        }),
+      );
+      await page.setContent(
+        `<section class="caps-window" style="width:${width}px">${header}</section>`,
+      );
+      await page.addStyleTag({ content: styles });
+      const measured = await page
+        .locator(".caps-window-header")
+        .evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          return {
+            height: box.height,
+            spilling: [...element.querySelectorAll("*")]
+              .filter((child) => !child.closest("[aria-hidden='true']"))
+              .filter((child) => {
+                const rect = child.getBoundingClientRect();
+                return (
+                  rect.height > 0 &&
+                  (rect.top < box.top || rect.bottom > box.bottom)
+                );
+              })
+              .map((child) => child.outerHTML),
+            filled: element.querySelectorAll(".caps-button-filled").length,
+            controls: [
+              ...element.querySelectorAll("[role='tab'], .caps-window-command"),
+            ].map((control) => {
+              const style = globalThis.getComputedStyle(control);
+              return {
+                height: control.getBoundingClientRect().height,
+                size: style.fontSize,
+                weight: style.fontWeight,
+                ringWidth: style.borderTopWidth,
+                ringColor: style.borderTopColor,
+                main: control.hasAttribute("data-primary"),
+              };
+            }),
+            labels: [
+              ...element.querySelectorAll(
+                "[data-makes-new] .caps-window-command-label",
+              ),
+            ].map((label) => label.getBoundingClientRect().width),
+          };
+        });
+      const at = `${app} at ${width}px`;
+      assert.equal(measured.height, height, `${at}: bar height`);
+      assert.deepEqual(measured.spilling, [], `${at}: stays inside the bar`);
+      assert.equal(measured.filled, 0, `${at}: no filled command`);
+      for (const control of measured.controls) {
+        if (density === "regular") {
+          assert.equal(control.height, 24, `${at}: control height`);
+          assert.equal(control.size, "14px", `${at}: control text`);
+        }
+        if (!control.main) continue;
+        assert.equal(control.weight, "600", `${at}: main command weight`);
+        assert.equal(control.ringWidth, "1px", `${at}: main command hairline`);
+        assert.doesNotMatch(
+          control.ringColor,
+          /transparent|, 0\)$|\/ 0\)$/u,
+          `${at}: main command hairline is visible`,
+        );
+      }
+      assert.equal(
+        measured.controls.filter((control) => control.main).length,
+        bar.main ? 1 : 0,
+        `${at}: one main command`,
+      );
+      for (const label of measured.labels)
+        assert.equal(
+          label > 1,
+          width > 640,
+          `${at}: a narrow window keeps only the "+"`,
+        );
+    }
+  }
+}
+
 const frame = (id) => `<section id="${id}" class="caps-window">
   <header class="caps-window-header"><span class="caps-window-name">Backpack</span></header>
   <div class="caps-window-body"><button class="btn btn-primary caps-button caps-button-filled">Take</button></div>
@@ -250,6 +386,7 @@ try {
         path: join(headerShots, `${placement}-${width}.png`),
       });
   }
+  await appTitleBarProof(page);
   // The existing theme-inheritance proof owns its original desktop viewport.
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.setContent(`<div data-theme="field-guide">

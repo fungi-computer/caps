@@ -375,7 +375,7 @@ export function WindowHeader({
           />
         </>
       )}
-      {actions}
+      {actions ? <div className="caps-window-controls">{actions}</div> : null}
     </header>
   );
 }

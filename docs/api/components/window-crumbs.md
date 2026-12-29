@@ -48,7 +48,9 @@ Other places at this level, offered by a ▾ switcher on the crumb.
 type WindowCommand = object;
 ```
 
-A command the content offers in the header; the content owns its effect.
+A command the content offers in the header; the content owns its effect. The
+title bar draws every command without a face: a view that needs a filled button
+puts it in its own body.
 
 #### Properties
 
@@ -75,10 +77,10 @@ Render a supported glyph alone; label remains the accessible name.
 ##### variant?
 
 ```ts
-optional variant?: "primary" | "outline" | "ghost";
+optional variant?: "primary";
 ```
 
-Which Caps button a primary command wears; default `outline`.
+The view's one main command: heavier, inside a hairline.
 
 ##### statusTone?
 
@@ -210,7 +212,9 @@ Shared rows for window commands and radio-style sibling views.
 function WindowCommands(__namedParameters): Element | null;
 ```
 
-Primary commands as buttons, the rest behind a ⋯ menu.
+Primary commands as quiet buttons, the rest behind a ⋯ menu. A command named
+"New …" or "Add …" leads with "+" and keeps only that mark in a narrow window,
+where its label stays its accessible name and tooltip.
 
 #### Parameters
 

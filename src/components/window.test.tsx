@@ -107,7 +107,6 @@ describe("Window", () => {
         id: "run",
         label: "Run workflow",
         icon: "play" as const,
-        variant: "ghost" as const,
       },
       {
         id: "blocked",
@@ -428,6 +427,26 @@ describe("Window", () => {
     expect(buttons[1]?.disabled).toBe(true);
     act(() => buttons[0]?.click());
     expect(action).toHaveBeenCalledWith("run");
+  });
+
+  it("leads a command that makes something new with a plus, and fills none", () => {
+    const view = render(
+      <WindowHeader
+        title="Bonsai"
+        primary={[
+          { id: "new", label: "New repository", variant: "primary" },
+          { id: "clone", label: "Clone" },
+        ]}
+      />,
+    );
+    const [creating, other] = view.container.querySelectorAll("button");
+    expect(creating?.querySelector("svg")).not.toBeNull();
+    expect(creating?.getAttribute("title")).toBe("New repository");
+    expect(creating?.textContent).toBe("New repository");
+    expect(other?.querySelector("svg")).toBeNull();
+    expect(creating?.getAttribute("data-primary")).toBe("true");
+    expect(other?.getAttribute("data-primary")).toBeNull();
+    expect(view.container.querySelector(".caps-button-filled")).toBeNull();
   });
 
   it("shows header state with the Caps status bead", () => {
