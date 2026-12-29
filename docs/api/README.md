@@ -43,6 +43,8 @@
 | [components/activity-line](components/activity-line.md)                             | -           |
 | [components/alert](components/alert.md)                                             | -           |
 | [components/app-header](components/app-header.md)                                   | -           |
+| [components/audio-player](components/audio-player.md)                               | -           |
+| [components/audio-waveform](components/audio-waveform.md)                           | -           |
 | [components/badge](components/badge.md)                                             | -           |
 | [components/button](components/button.md)                                           | -           |
 | [components/card](components/card.md)                                               | -           |
@@ -138,6 +140,9 @@
 | [enhance/sketch](enhance/sketch.md)                                                 | -           |
 | [form-command](form-command.md)                                                     | -           |
 | [form](form.md)                                                                     | -           |
+| [lib/audio-playback](lib/audio-playback.md)                                         | -           |
+| [lib/audio-player](lib/audio-player.md)                                             | -           |
+| [lib/audio-waveform](lib/audio-waveform.md)                                         | -           |
 | [lib/cn](lib/cn.md)                                                                 | -           |
 | [lib/container-width](lib/container-width.md)                                       | -           |
 | [lib/format-money](lib/format-money.md)                                             | -           |

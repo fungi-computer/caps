@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.30.0
+
+### Minor Changes
+
+- Changes since 0.29.1:
+
+  - fix(prints): keep a long Music list quick and its player inside the bar
+  - feat(prints): add a Music view with a player that keeps playing
+
 ## 0.29.1
 
 ### Patch Changes

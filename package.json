@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.29.1",
+  "version": "0.30.0",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -78,6 +78,26 @@
     },
     "./tailwind.css": "./src/styles.css",
     "./styles.css": "./dist/styles.css",
+    "./lib/audio-playback": {
+      "types": "./dist/lib/audio-playback.d.ts",
+      "import": "./dist/lib/audio-playback.js"
+    },
+    "./lib/audio-player": {
+      "types": "./dist/lib/audio-player.d.ts",
+      "import": "./dist/lib/audio-player.js"
+    },
+    "./lib/audio-waveform": {
+      "types": "./dist/lib/audio-waveform.d.ts",
+      "import": "./dist/lib/audio-waveform.js"
+    },
+    "./components/audio-player": {
+      "types": "./dist/components/audio-player.d.ts",
+      "import": "./dist/components/audio-player.js"
+    },
+    "./components/audio-waveform": {
+      "types": "./dist/components/audio-waveform.d.ts",
+      "import": "./dist/components/audio-waveform.js"
+    },
     "./lib/container-width": {
       "types": "./dist/lib/container-width.d.ts",
       "import": "./dist/lib/container-width.js"
@@ -394,6 +414,7 @@
       "types": "./dist/blocks/card-grid.d.ts",
       "import": "./dist/blocks/card-grid.js"
     },
+    "./audio-player.css": "./src/styles/audio-player.css",
     "./fonts.css": "./src/fonts.css",
     "./fonts-sans.css": "./src/fonts-sans.css",
     "./fonts-display.css": "./src/fonts-display.css",
