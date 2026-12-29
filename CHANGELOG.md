@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.29.1
+
+### Patch Changes
+
+- Changes since 0.29.0:
+
+  - fix(repo): pack an injected package after its files are synchronized
+  - fix(tourtois): keep every top bar control inside the 32px bar
+
 ## 0.29.0
 
 ### Minor Changes

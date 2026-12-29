@@ -122,8 +122,9 @@
   transition-duration: var(--stipe-motion-squish);
 }
 
+/* A menu bar is 32px with its two hairlines, so its button is shorter. */
 .caps-button.caps-button-menubar {
-  height: var(--spacing-2xl);
+  height: var(--spacing-xl);
   padding: 0 var(--spacing-sm);
   font-size: 12px;
   font-weight: 500;
@@ -131,6 +132,12 @@
   border-radius: var(--radius-field);
   background: transparent;
   box-shadow: none;
+}
+/* A finger has the taller 48px bar. */
+@media (pointer: coarse) {
+  .caps-button.caps-button-menubar {
+    height: var(--spacing-2xl);
+  }
 }
 .caps-button.caps-button-menubar:hover,
 .caps-button.caps-button-menubar[data-popup-open] {

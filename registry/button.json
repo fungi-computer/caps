@@ -270,7 +270,7 @@
         "transitionDuration": "var(--stipe-motion-squish)"
       },
       ".caps-button.caps-button-menubar": {
-        "height": "var(--spacing-2xl)",
+        "height": "var(--spacing-xl)",
         "padding": "0 var(--spacing-sm)",
         "fontSize": "12px",
         "fontWeight": 500,
@@ -278,6 +278,9 @@
         "borderRadius": "var(--radius-field)",
         "background": "transparent",
         "boxShadow": "none"
+      },
+      "@media (pointer: coarse)": {
+        ".caps-button.caps-button-menubar": { "height": "var(--spacing-2xl)" }
       },
       ".caps-button.caps-button-menubar:hover,.caps-button.caps-button-menubar[data-popup-open]": {
         "background": "var(--color-base-300)"

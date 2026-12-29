@@ -13,6 +13,11 @@
       "cache": false,
       "outputs": [],
     },
+    // pnpm's sync links every file in this folder. Pack deletes and rewrites
+    // .botanical here, so it waits until the sync has finished.
+    "pack": {
+      "dependsOn": ["$TURBO_EXTENDS$", "sync:injected"],
+    },
     // A reverted source tree may have a lower ceiling in its Git ancestry.
     // Always run the history check, including when lint/test can use a cache.
     "check:style-size": {
