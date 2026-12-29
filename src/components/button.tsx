@@ -20,6 +20,7 @@ import {
   type Motion,
 } from "../lib/motion.js";
 import { useIsomorphicLayoutEffect } from "../lib/layout-effect.js";
+import { stableText } from "../lib/stable-text.js";
 import { Loader } from "./loader.js";
 
 /** Supported Button visual variants. */
@@ -140,6 +141,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         </Slot>
       );
     }
+    const content = stableText(children);
     return (
       <button
         {...props}
@@ -152,11 +154,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={node}
         type={props.type ?? "button"}
       >
-        {loading && loadingLabel === undefined ? <ButtonLoader /> : null}
         {result === undefined &&
         resultLabel === undefined &&
         loadingLabel === undefined ? (
-          children
+          content
         ) : (
           <ButtonFaces
             label={resultLabel}
@@ -166,9 +167,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             result={result}
             settled={mountedResult}
           >
-            {children}
+            {content}
           </ButtonFaces>
         )}
+        {/* Last, so it is never inserted before the label. */}
+        {loading && loadingLabel === undefined ? <ButtonLoader /> : null}
       </button>
     );
   },

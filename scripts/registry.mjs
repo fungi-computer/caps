@@ -308,6 +308,7 @@ const adaptSourceImports = (content) =>
     )
     .replaceAll('from "./prose.js"', 'from "@/components/ui/prose"')
     .replaceAll("from './prose.js'", "from '@/components/ui/prose'")
+    .replaceAll('from "../lib/clean-copy.js"', 'from "@/lib/clean-copy"')
     .replaceAll(
       'from "../lib/tanstack-highlight.js"',
       'from "@/lib/tanstack-highlight"',
@@ -331,6 +332,7 @@ const adaptSourceImports = (content) =>
     .replaceAll('from "../lib/motion.js"', 'from "@/lib/motion"')
     .replaceAll('from "../lib/motion-spring.js"', 'from "@/lib/motion-spring"')
     .replaceAll('from "../lib/seed-hash.js"', 'from "@/lib/seed-hash"')
+    .replaceAll('from "../lib/stable-text.js"', 'from "@/lib/stable-text"')
     .replaceAll('from "../lib/glide.js"', 'from "@/lib/glide"')
     .replaceAll(
       'from "../components/selectable.js"',

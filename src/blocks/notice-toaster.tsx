@@ -14,6 +14,7 @@ import { IconButton } from "../components/icon-button.js";
 import { Status } from "../components/status.js";
 import { Toaster } from "../components/toaster.js";
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import {
   noticeDot,
   type NoticeAction,
@@ -157,7 +158,7 @@ function NoticeToast({
                 {notice.source.icon}
               </span>
             ) : null}
-            {notice.source.label}
+            {stableText(notice.source.label)}
           </span>
         )}
         <IconButton
@@ -168,10 +169,12 @@ function NoticeToast({
       </div>
       {notice.cause !== undefined || notice.reference !== undefined ? (
         <p className="caps-notice-cause">
-          {notice.cause}
-          {notice.cause !== undefined && notice.reference !== undefined
-            ? " · "
-            : null}
+          {stableText([
+            notice.cause,
+            notice.cause !== undefined && notice.reference !== undefined
+              ? " · "
+              : null,
+          ])}
           {notice.reference === undefined ? null : (
             <Reference value={notice.reference} />
           )}

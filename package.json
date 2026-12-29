@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/caps",
-  "version": "0.30.1",
+  "version": "0.30.2",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Product-neutral React primitives and blocks for Fungi interfaces",
   "type": "module",
@@ -101,6 +101,10 @@
     "./lib/container-width": {
       "types": "./dist/lib/container-width.d.ts",
       "import": "./dist/lib/container-width.js"
+    },
+    "./lib/clean-copy": {
+      "types": "./dist/lib/clean-copy.d.ts",
+      "import": "./dist/lib/clean-copy.js"
     },
     "./lib/cn": {
       "types": "./dist/lib/cn.d.ts",

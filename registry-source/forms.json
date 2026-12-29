@@ -410,6 +410,11 @@
           "target": "@ui/markdown.tsx"
         },
         {
+          "path": "../src/lib/clean-copy.ts",
+          "type": "registry:lib",
+          "target": "@lib/clean-copy.ts"
+        },
+        {
           "path": "../src/lib/tanstack-highlight.ts",
           "type": "registry:lib",
           "target": "@lib/tanstack-highlight.ts"
@@ -474,6 +479,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {
@@ -803,6 +813,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {

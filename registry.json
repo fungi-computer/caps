@@ -784,11 +784,13 @@
           ".caps-window-crumbs": {
             "display": "flex",
             "alignItems": "center",
-            "minWidth": "0",
-            "flexShrink": 1,
+            "minWidth": "6rem",
+            "flexShrink": 100,
             "fontFamily": "var(--caps-label-font, inherit)",
             "fontSize": "var(--caps-window-path-size, 11px)",
-            "fontWeight": 500
+            "fontWeight": 500,
+            "overflow": "clip",
+            "overflowClipMargin": "2px"
           },
           ".caps-window-crumb-item[data-caps-crumb-position=\"current\"]": {
             "fontWeight": 600
@@ -806,12 +808,14 @@
             "minWidth": "0",
             "fontSize": "inherit",
             "fontWeight": "inherit",
-            "gap": "var(--spacing-2xs)"
+            "gap": "var(--spacing-2xs)",
+            "overflow": "hidden"
           },
           ".caps-window-crumb-label": {
             "overflow": "hidden",
             "textOverflow": "ellipsis",
-            "whiteSpace": "nowrap"
+            "whiteSpace": "nowrap",
+            "minWidth": "0"
           },
           ".caps-window-crumb-item[data-caps-crumb-position=\"current\"]\n    .caps-window-crumb": {
             "paddingInline": "var(--spacing-xs)"
@@ -823,10 +827,12 @@
             "display": "flex",
             "alignItems": "center",
             "gap": "var(--spacing-sm)",
-            "flexShrink": 0,
+            "flexShrink": 10,
             "paddingInlineEnd": "var(--spacing-sm)",
             "fontSize": "11px",
-            "color": "color-mix(in srgb, currentColor 65%, transparent)"
+            "color": "color-mix(in srgb, currentColor 65%, transparent)",
+            "minWidth": "0",
+            "overflow": "hidden"
           },
           ".caps-window-commands": {
             "display": "flex",
@@ -920,6 +926,14 @@
           ".caps-window-header:has(> .caps-window-views) .caps-window-name": {
             "flexShrink": 1
           },
+          ".caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb": {
+            "flexShrink": 1,
+            "overflow": "hidden"
+          },
+          ".caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb-label": {
+            "display": "block",
+            "minWidth": "0"
+          },
           ".caps-window-header:has(> .caps-window-views)": {
             "container": "caps-window-chrome / inline-size"
           },
@@ -945,6 +959,17 @@
               "clipPath": "inset(50%)",
               "whiteSpace": "nowrap"
             }
+          },
+          ".caps-window-status": {
+            "minWidth": "0.75rem",
+            "overflow": "hidden"
+          },
+          ".caps-window-status > svg": { "flex": "none" },
+          ".caps-window-status > span": {
+            "minWidth": "0",
+            "overflow": "hidden",
+            "textOverflow": "ellipsis",
+            "whiteSpace": "nowrap"
           },
           ".caps-window-controls": {
             "display": "flex",
@@ -1068,6 +1093,15 @@
             "padding": "0 var(--spacing-xs)"
           }
         },
+        ".caps-window-statuses > .caps-window-status": { "flexShrink": 20 },
+        ".caps-window-statuses > .caps-window-status:first-child": {
+          "flexShrink": 1
+        },
+        "@media (min-width: 641px)": {
+          ".caps-window-statuses > .caps-window-status[data-urgent]:first-child": {
+            "minWidth": "7rem"
+          }
+        },
         "@property --caps-game-host-ink": {
           "syntax": "\"<color>\"",
           "inherits": "true",
@@ -1128,6 +1162,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         },
         {
           "path": "../src/lib/motion.ts",
@@ -1511,6 +1550,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         },
         {
           "path": "../src/lib/motion.ts",
@@ -2083,6 +2127,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {
@@ -4342,6 +4391,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {
@@ -6900,6 +6954,11 @@
           "target": "@ui/markdown.tsx"
         },
         {
+          "path": "../src/lib/clean-copy.ts",
+          "type": "registry:lib",
+          "target": "@lib/clean-copy.ts"
+        },
+        {
           "path": "../src/lib/tanstack-highlight.ts",
           "type": "registry:lib",
           "target": "@lib/tanstack-highlight.ts"
@@ -6996,6 +7055,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {
@@ -7613,6 +7677,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": { "@import \"@fungi.computer/stipe/styles.css\"": {} }
@@ -9047,6 +9116,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": { "@import \"@fungi.computer/stipe/styles.css\"": {} }

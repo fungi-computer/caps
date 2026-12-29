@@ -15,6 +15,7 @@ import { Popover, PopoverAnchor } from "../components/popover.js";
 import { ScrollArea } from "../components/scroll-area.js";
 import { Status, type StatusTone } from "../components/status.js";
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import { type NoticeEntry } from "./notice.js";
 import { NoticeDot } from "./notice-toaster.js";
 import {
@@ -139,10 +140,12 @@ function NoticeRow({
             {showSource && entry.source ? (
               <span className="caps-notice-source">{entry.source.label}</span>
             ) : null}
-            {showSource && entry.source && entry.cause !== undefined
-              ? " · "
-              : null}
-            {entry.cause}
+            {stableText([
+              showSource && entry.source && entry.cause !== undefined
+                ? " · "
+                : null,
+              entry.cause,
+            ])}
           </p>
           {entry.reference === undefined ? null : (
             <p className="caps-notice-detail-ref">Ref {entry.reference}</p>

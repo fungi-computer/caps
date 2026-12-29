@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 
 /**
  * Molded key colors. `inverse` is the contrasting key; `destructive` stays neutral until
@@ -145,7 +146,7 @@ export const KeycapButton = forwardRef<HTMLButtonElement, KeycapButtonProps>(
         {label === null ? null : (
           <span className="caps-keycap-button-label">{label}</span>
         )}
-        {readout}
+        {stableText(readout)}
         {shortcut ? (
           <Keycap size="sm" tone="neutral" touch="hide" aria-hidden="true">
             {shortcut}

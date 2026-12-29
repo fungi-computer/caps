@@ -1,6 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 
 /** Supported AlertTone values. */
 export type AlertTone =
@@ -60,7 +61,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       <div className="min-w-0 flex-1">
         {title ? <h3 className="font-semibold">{title}</h3> : null}
         {description ? <p className="text-sm">{description}</p> : null}
-        {children}
+        {stableText(children)}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

@@ -179,6 +179,11 @@
           "target": "@lib/cn.ts"
         },
         {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
+        },
+        {
           "path": "../src/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
@@ -221,6 +226,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         },
         {
           "path": "../src/lib/motion.ts",
@@ -468,6 +478,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {
@@ -1071,6 +1086,11 @@
           "path": "../src/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        },
+        {
+          "path": "../src/lib/stable-text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/stable-text.tsx"
         }
       ],
       "css": {

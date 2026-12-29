@@ -30,6 +30,7 @@ import {
 import { Separator } from "../components/separator.js";
 import { Status } from "../components/status.js";
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import { useIsomorphicLayoutEffect } from "../lib/layout-effect.js";
 
 /** Props accepted by AppStatusBar. */
@@ -76,7 +77,7 @@ export function AppStatusBar({
           className="caps-app-status-bar-rule"
         />
       ) : null}
-      {children}
+      {stableText(children)}
       {end === undefined ? null : (
         <span className="caps-app-status-item caps-app-status-bar-end">
           {end}
@@ -334,7 +335,7 @@ export const StatusBarChip = forwardRef<HTMLButtonElement, StatusBarChipProps>(
           </span>
         )}
         <span className="caps-status-bar-chip-label">{label}</span>
-        {readout}
+        {stableText(readout)}
       </Button>
     );
   },

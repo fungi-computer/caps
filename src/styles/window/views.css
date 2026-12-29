@@ -49,6 +49,15 @@
   .caps-window-header:has(> .caps-window-views) .caps-window-name {
     flex-shrink: 1;
   }
+  /* A long name ends in an ellipsis rather than running under the views. */
+  .caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb {
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+  .caps-window-crumbs:has(~ .caps-window-views) .caps-window-crumb-label {
+    display: block;
+    min-width: 0;
+  }
   /* Path elision follows the actual window width, including desktop splits. */
   .caps-window-header:has(> .caps-window-views) {
     container: caps-window-chrome / inline-size;
@@ -69,6 +78,38 @@
   /* Space, not a rule, separates tabs, commands and the window's own keys. */
   .caps-window-commands {
     padding-inline-start: var(--spacing-sm);
+  }
+  /* A crowded bar truncates the path first, then state words. The commands,
+     the overflow menu and the window's own keys never leave it. */
+  .caps-window-crumbs {
+    flex-shrink: 100;
+    min-width: 6rem;
+    overflow: clip;
+    overflow-clip-margin: 2px;
+  }
+  .caps-window-crumb {
+    overflow: hidden;
+  }
+  .caps-window-crumb-label {
+    min-width: 0;
+  }
+  .caps-window-statuses {
+    flex-shrink: 10;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .caps-window-status {
+    min-width: 0.75rem;
+    overflow: hidden;
+  }
+  .caps-window-status > svg {
+    flex: none;
+  }
+  .caps-window-status > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .caps-window-controls {
     display: flex;
@@ -283,5 +324,20 @@
       min-height: 44px;
       max-height: 44px;
     }
+  }
+}
+
+/* Outside the layer, as the compact readout's own `flex` is: the header's state
+   words give way, the first (how the work is saved) last of all. */
+.caps-window-statuses > .caps-window-status {
+  flex-shrink: 20;
+}
+.caps-window-statuses > .caps-window-status:first-child {
+  flex-shrink: 1;
+}
+/* A failure keeps enough of its words to be read wherever words show at all. */
+@media (min-width: 641px) {
+  .caps-window-statuses > .caps-window-status[data-urgent]:first-child {
+    min-width: 7rem;
   }
 }

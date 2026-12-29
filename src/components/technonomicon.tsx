@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import { Badge } from "./badge.js";
 
 /** Props accepted by Plate. */
@@ -126,7 +127,7 @@ export function Callout({
       data-kind={kind}
     >
       {title ? <h2>{title}</h2> : null}
-      {children}
+      {stableText(children)}
     </aside>
   );
 }

@@ -18,6 +18,7 @@ import {
 import { Minus, Plus } from "lucide-react";
 
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import { Button } from "./button.js";
 import { Label } from "./label.js";
 import { InputGroup, InputGroupAddon } from "./input-group.js";
@@ -222,7 +223,7 @@ export const FieldSet = forwardRef<HTMLFieldSetElement, FieldSetProps>(
               {icon}
             </span>
           ) : null}
-          {legend}
+          {stableText(legend)}
         </legend>
         {description ? (
           <p className="caps-fieldset-description" id={`${id}-description`}>

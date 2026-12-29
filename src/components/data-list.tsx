@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 
 /** Props accepted by DataList. */
 export type DataListProps = HTMLAttributes<HTMLUListElement> & {
@@ -58,7 +59,7 @@ export const FactRow = forwardRef<HTMLLIElement, FactRowProps>(function FactRow(
             {icon}
           </span>
         ) : null}
-        {label}
+        {stableText(label)}
       </span>
       <span className="caps-fact-value">{children}</span>
     </li>

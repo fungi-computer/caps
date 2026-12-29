@@ -1,0 +1,55 @@
+- main:
+  - button "Add $4"
+  - button "Publish v3"
+  - button "Ada’s Team"
+  - button "Send 3 codes"
+  - button "Pay $4" [disabled]
+  - button "Paying $4…" [disabled]
+  - button "Pay $4"
+  - alert:
+    - heading "Heads up" [level=3]
+    - paragraph: Read this
+    - text: You have 3 days,
+    - link "see why":
+      - /url: "#more"
+    - text: .
+  - list:
+    - listitem: Plan 4 Pro
+  - group "Plan 4": Plan 4 Body
+  - complementary:
+    - heading "Next" [level=2]
+    - text: Ship v3 today
+  - button "Dig 4/9"
+  - text: Disk
+  - button "Jobs 4 left"
+  - text: Saved v3
+  - dialog "Notifications":
+    - text: Notifications
+    - button "Clear"
+    - list "Notifications":
+      - listitem:
+        - button "Build failed" [expanded]
+        - text: Shed · 1m ×2
+        - paragraph: Shed · Out of space
+        - paragraph: Ref R1
+  - group "Player":
+    - button "Previous track"
+    - button "Play Rain"
+    - button "Next track"
+    - text: Rain
+    - slider "Seek in Rain"
+    - text: 0:00 / 1:05
+    - button "Loop off"
+    - button "Queue" [expanded]
+    - menu "Queue":
+      - menuitemcheckbox "Rain · 1:05" [checked]
+    - button "Close player"
+  - textbox "Code": "12"
+- region "Notifications alt+T":
+  - list:
+    - listitem:
+      - text: Build failed ×2 Shed
+      - button "Dismiss Build failed"
+      - paragraph:
+        - text: Out of space ·
+        - button "Copy reference R1": Ref R1

@@ -1,5 +1,27 @@
 # @fungi.computer/caps
 
+## 0.30.2
+
+### Patch Changes
+
+- Changes since 0.30.1:
+
+  - fix(chat): keep a draft's line breaks when the whole page is copied
+  - fix(chat): keep code lines and the browser's plain text in a clean copy
+  - fix(chat): copy chat text without the dark theme's background
+  - fix(caps): treat portals as elements and pin accessible names under
+    translation
+  - fix: satisfy package checks for the fitted header
+  - fix(caps): keep names whole and code digits safe on a translated page
+  - fix: keep a failed save readable and the header menu clear of the window
+    keys
+  - fix: let a crowded window header shrink its state words
+  - fix(caps): keep buttons working on a translated page
+  - fix(prints): make a second tap safe and let Escape leave a shot
+  - fix: limit every App call by its route and fit the header to the host
+  - fix(caps): end a long title-bar name in an ellipsis
+  - fix(prints): say why a shot has no clip and keep focus on the board
+
 ## 0.30.1
 
 ### Patch Changes

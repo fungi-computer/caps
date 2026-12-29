@@ -4,8 +4,15 @@ import type {
 } from "@tanstack/markdown/react";
 import { Markdown as TanStackMarkdown } from "@tanstack/markdown/react";
 import { parseMarkdown } from "@tanstack/markdown/parser";
-import { createElement, useMemo, type ReactNode } from "react";
+import {
+  createElement,
+  useMemo,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from "react";
 
+import { cleanCopyWithin } from "../lib/clean-copy.js";
 import { cn } from "../lib/cn.js";
 import { highlightMarkdownCode } from "../lib/tanstack-highlight.js";
 import { Prose } from "./prose.js";
@@ -62,6 +69,7 @@ function isSafeImageSrc(src: string): boolean {
  * Shared Markdown renderer with safe links, images and highlighted code.
  * Documents use Caps Prose; containing surfaces can supply their own typography
  * and element treatments. Replacing the source renders streaming partial Markdown.
+ * Copied text pastes without the page's colours.
  */
 export function Markdown({
   children,
@@ -72,6 +80,11 @@ export function Markdown({
   policy = "default",
   typography = "prose",
 }: MarkdownProps): ReactNode {
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(
+    () => (container.current ? cleanCopyWithin(container.current) : undefined),
+    [typography],
+  );
   const document = useMemo(
     () => parseMarkdown(children, { allowHtml: false, frontmatter }),
     [children, frontmatter],
@@ -143,8 +156,12 @@ export function Markdown({
   );
   const containerClass = cn("min-w-0 break-words", className);
   return typography === "prose" ? (
-    <Prose className={containerClass}>{content}</Prose>
+    <Prose className={containerClass} ref={container}>
+      {content}
+    </Prose>
   ) : (
-    <div className={containerClass}>{content}</div>
+    <div className={containerClass} ref={container}>
+      {content}
+    </div>
   );
 }

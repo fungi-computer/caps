@@ -352,6 +352,7 @@ export function WindowStatuses({
         const readout = (
           <Status
             key={item.id}
+            data-urgent={item.tone === "error" || undefined}
             glyph="dot"
             size="compact"
             tone={item.tone ?? "neutral"}

@@ -143,6 +143,7 @@
 | [lib/audio-playback](lib/audio-playback.md)                                         | -           |
 | [lib/audio-player](lib/audio-player.md)                                             | -           |
 | [lib/audio-waveform](lib/audio-waveform.md)                                         | -           |
+| [lib/clean-copy](lib/clean-copy.md)                                                 | -           |
 | [lib/cn](lib/cn.md)                                                                 | -           |
 | [lib/container-width](lib/container-width.md)                                       | -           |
 | [lib/format-money](lib/format-money.md)                                             | -           |
@@ -155,4 +156,5 @@
 | [lib/reorder-motion](lib/reorder-motion.md)                                         | -           |
 | [lib/seed-hash](lib/seed-hash.md)                                                   | -           |
 | [lib/show-after](lib/show-after.md)                                                 | -           |
+| [lib/stable-text](lib/stable-text.md)                                               | -           |
 | [lib/tanstack-highlight](lib/tanstack-highlight.md)                                 | -           |

@@ -237,7 +237,9 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(
               data-active={focused && index === active ? "true" : undefined}
               data-filled={index < characters.length ? "true" : undefined}
             >
-              {characters[index] ?? ""}
+              {/* In an element of its own: a translated page moves the text,
+                  and emptying the slot would then take the page down. */}
+              <span className="contents">{characters[index] ?? ""}</span>
               {focused && index === active && characters.length < length ? (
                 <span className="caps-code-caret" />
               ) : null}

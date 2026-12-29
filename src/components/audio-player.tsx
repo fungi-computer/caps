@@ -19,6 +19,7 @@ import type {
 import { useAudioPlayerState } from "../lib/audio-player.js";
 import { formatDuration } from "../lib/audio-waveform.js";
 import { cn } from "../lib/cn.js";
+import { stableText } from "../lib/stable-text.js";
 import { AudioScrubber } from "./audio-waveform.js";
 import {
   DropdownMenu,
@@ -140,9 +141,11 @@ export function AudioPlayer<T extends AudioTrack = AudioTrack>({
                 }}
               >
                 <span className="caps-audio-queue-title">{entry.title}</span>
-                {entry.durationSeconds === undefined
-                  ? null
-                  : ` · ${formatDuration(entry.durationSeconds)}`}
+                {stableText(
+                  entry.durationSeconds === undefined
+                    ? null
+                    : ` · ${formatDuration(entry.durationSeconds)}`,
+                )}
               </DropdownMenuCheckboxItem>
             ))}
           </DropdownMenuContent>
