@@ -1,12 +1,15 @@
 import { Slot } from "@radix-ui/react-slot";
 import {
+  cloneElement,
   forwardRef,
+  isValidElement,
   useEffect,
   useImperativeHandle,
   useRef,
   useState,
   type ButtonHTMLAttributes,
   type ElementRef,
+  type MouseEventHandler,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -69,6 +72,11 @@ const buttonVariants = cva("btn caps-button disabled:pointer-events-none", {
 
 /** The outcome of a Button's last action. */
 export type ButtonResult = "done" | "failed";
+
+const refuseLoadingClick: MouseEventHandler<HTMLElement> = (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+};
 
 /** Props accepted by Button. */
 export type ButtonProps = {
@@ -134,10 +142,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           {...props}
           aria-busy={loading ? true : props["aria-busy"]}
           aria-disabled={disabled === true || loading ? true : undefined}
+          onClickCapture={loading ? refuseLoadingClick : props.onClickCapture}
           className={classes}
           ref={node}
         >
-          {children}
+          {/* Slot calls the child's handler first. While loading, only our
+              capture guard may run; the caller's child is unchanged at idle. */}
+          {loading &&
+          isValidElement<{
+            onClickCapture?: MouseEventHandler<HTMLElement> | undefined;
+          }>(children)
+            ? cloneElement(children, { onClickCapture: undefined })
+            : children}
         </Slot>
       );
     }

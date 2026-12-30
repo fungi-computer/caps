@@ -196,3 +196,44 @@ it("still glides into the result beat", () => {
   );
   expect(glides.length).toBeGreaterThan(0);
 });
+
+it("refuses a loading link's activation without losing its focus", () => {
+  const view = mount();
+  const click = vi.fn();
+  const capture = vi.fn();
+  const childCapture = vi.fn();
+  view.show(
+    <Button asChild loading onClickCapture={capture}>
+      <a href="#saved" onClick={click} onClickCapture={childCapture}>
+        Save
+      </a>
+    </Button>,
+  );
+  const link = view.host.querySelector("a");
+  if (link === null) throw new Error("Missing Save link");
+  link.focus();
+  const event = new MouseEvent("click", { bubbles: true, cancelable: true });
+  act(() => {
+    link.dispatchEvent(event);
+  });
+  expect(event.defaultPrevented).toBe(true);
+  expect(click).not.toHaveBeenCalled();
+  expect(capture).not.toHaveBeenCalled();
+  expect(childCapture).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(link);
+  view.show(
+    <Button asChild onClickCapture={capture}>
+      <a href="#saved" onClick={click} onClickCapture={childCapture}>
+        Save
+      </a>
+    </Button>,
+  );
+  act(() => {
+    link.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+  });
+  expect(click).toHaveBeenCalledOnce();
+  expect(capture).toHaveBeenCalledOnce();
+  expect(childCapture).toHaveBeenCalledOnce();
+});

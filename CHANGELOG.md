@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.30.3
+
+### Patch Changes
+
+- Changes since 0.30.2:
+
+  - fix(caps): block child capture while link buttons load
+  - fix(caps): refuse activation of loading link buttons
+
 ## 0.30.2
 
 ### Patch Changes
