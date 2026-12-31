@@ -84,6 +84,8 @@ export class Liquid {
   private readonly drawn = { shown: 0, tint: 0, flash: 0, loose: 0, root: 0 };
   private left: number;
   private cut: number;
+  /** What would be left after a spend still being decided. */
+  private planned: number | null = null;
   private surface: Surface | undefined;
   private readonly bulge: Spring = { x: 0, v: 0, hz: 4.4, damp: damping };
   private readonly tilt: Spring = { x: 0, v: 0, hz: 2.9, damp: damping * 1.15 };
@@ -294,6 +296,13 @@ export class Liquid {
       );
     }
     this.timeline = line;
+  }
+
+  /** Tint what would be spent down to `left`, or nothing. Nothing moves yet. */
+  tintTo(left: number | null) {
+    if (left === this.planned) return;
+    this.planned = left;
+    this.refresh();
   }
 
   /** Run a new colour through the liquid from its closed end. */
@@ -526,7 +535,8 @@ export class Liquid {
   }
 
   private paint({ context: c, canvas, unit, scale }: Surface) {
-    const { shown, tint, flash } = this.drawn;
+    const { shown, flash } = this.drawn;
+    const tint = this.planned === null ? this.drawn.tint : 1;
     const tip = shown * percent * scale;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalAlpha = 1;
@@ -557,7 +567,14 @@ export class Liquid {
     c.fill(this.body(upper.filter(front), lower.filter(front), tip - 16));
     c.shadowColor = "transparent";
     c.globalCompositeOperation = "source-atop";
-    const cut = this.cut * percent * scale;
+    const actualCut =
+      Math.min(this.planned ?? this.cut, shown) * percent * scale;
+    // A nonzero preview must remain visible on a short phone tube. Widen only
+    // its paint, never the progress value or the actual-spend animation.
+    const cut =
+      this.planned !== null && actualCut < tip
+        ? Math.max(0, Math.min(actualCut, tip - (8 * devicePixelRatio) / unit))
+        : actualCut;
     if (tint > 0 && tip > cut) {
       const near = smooth((tip - cut) / 8);
       const lost = this.region(

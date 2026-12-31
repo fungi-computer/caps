@@ -1,5 +1,14 @@
 # @fungi.computer/caps
 
+## 0.31.0
+
+### Minor Changes
+
+- Changes since 0.30.3:
+
+  - fix(credits): bind previews to approval authority and clarify costs
+  - feat(credits): preview open approval ceilings in the credit bar
+
 ## 0.30.3
 
 ### Patch Changes

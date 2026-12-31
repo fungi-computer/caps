@@ -88,6 +88,24 @@ The true amount changed. The picture starts from what is on screen.
 
 `void`
 
+##### tintTo()
+
+```ts
+tintTo(left): void;
+```
+
+Tint what would be spent down to `left`, or nothing. Nothing moves yet.
+
+###### Parameters
+
+| Parameter | Type               |
+| --------- | ------------------ |
+| `left`    | `number` \| `null` |
+
+###### Returns
+
+`void`
+
 ##### color()
 
 ```ts

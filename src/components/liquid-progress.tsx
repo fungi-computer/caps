@@ -12,7 +12,11 @@ import { Liquid, type LiquidColors } from "./liquid-progress-motion.js";
 
 /** Props accepted by LiquidProgress. */
 export type LiquidProgressProps = ProgressHTMLAttributes<HTMLProgressElement> &
-  Readonly<{ tone?: ProgressTone }>;
+  Readonly<{
+    tone?: ProgressTone;
+    /** What `value` would be after a spend still being decided; tinted. */
+    preview?: number | undefined;
+  }>;
 
 /** The amount as a share of the tube, 0 to 100. */
 const share = (value: LiquidProgressProps["value"], max: number) =>
@@ -26,6 +30,7 @@ const colorsOf = (tube: Element, tint: Element): LiquidColors => ({
 
 function useLiquid(
   percent: number,
+  planned: number | null,
   tone: string,
   tube: RefObject<HTMLSpanElement | null>,
   canvas: RefObject<HTMLCanvasElement | null>,
@@ -33,6 +38,7 @@ function useLiquid(
 ) {
   const drive = useRef<Readonly<{
     fill: (percent: number) => void;
+    tintTo: (percent: number | null) => void;
     recolor: () => void;
   }> | null>(null);
   const first = useRef(percent);
@@ -50,6 +56,9 @@ function useLiquid(
     drive.current = {
       fill: (next) => {
         made.amount(next);
+      },
+      tintTo: (next) => {
+        made.tintTo(next);
       },
       recolor,
     };
@@ -77,6 +86,9 @@ function useLiquid(
     drive.current?.fill(percent);
   }, [percent]);
   useIsomorphicLayoutEffect(() => {
+    drive.current?.tintTo(planned);
+  }, [planned]);
+  useIsomorphicLayoutEffect(() => {
     drive.current?.recolor();
   }, [tone]);
 }
@@ -89,13 +101,14 @@ export const LiquidProgress = forwardRef<
   HTMLProgressElement,
   LiquidProgressProps
 >(function LiquidProgress(
-  { className, tone = "primary", value, max = 1, ...props },
+  { className, tone = "primary", value, max = 1, preview, ...props },
   ref,
 ) {
   const tube = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tint = useRef<HTMLElement>(null);
-  useLiquid(share(value, Number(max)), tone, tube, canvas, tint);
+  const planned = preview === undefined ? null : share(preview, Number(max));
+  useLiquid(share(value, Number(max)), planned, tone, tube, canvas, tint);
   return (
     <span ref={tube} className={cn("caps-liquid", className)} data-tone={tone}>
       <progress

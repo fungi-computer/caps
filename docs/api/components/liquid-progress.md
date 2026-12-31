@@ -16,6 +16,7 @@
 type LiquidProgressProps = ProgressHTMLAttributes<HTMLProgressElement> &
   Readonly<{
     tone?: ProgressTone;
+    preview?: number;
   }>;
 ```
 
@@ -30,6 +31,7 @@ const LiquidProgress: ForwardRefExoticComponent<
   ProgressHTMLAttributes<HTMLProgressElement> &
     Readonly<{
       tone?: ProgressTone;
+      preview?: number;
     }> &
     RefAttributes<HTMLProgressElement>
 >;
