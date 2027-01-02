@@ -49,8 +49,9 @@ type WindowCommand = object;
 ```
 
 A command the content offers in the header; the content owns its effect. The
-title bar draws every command without a face: a view that needs a filled button
-puts it in its own body.
+title bar draws every command without a face, save one: the main command that
+spends money, which says its price, is filled. Any other filled button goes in
+the view's own body.
 
 #### Properties
 

@@ -124,10 +124,24 @@
     font-weight: 500;
     line-height: 1;
   }
-  /* The view's one main command: heavier, inside a hairline, never filled. */
+  /* The view's one main command: heavier, inside a hairline, not filled. */
   .caps-window-command[data-primary] {
     font-weight: 600;
     border: 1px solid var(--stipe-hairline);
+  }
+  /* The one filled key of a title bar: the main command that spends money. */
+  .caps-window-command[data-spends]:not(:disabled) {
+    border-color: transparent;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    font-variant-numeric: tabular-nums;
+  }
+  .caps-window-command[data-spends]:not(:disabled):hover {
+    background: color-mix(
+      in oklab,
+      var(--color-primary) 88%,
+      var(--color-base-content)
+    );
   }
   .caps-window-command:has(> .caps-window-command-label) {
     gap: var(--spacing-xs);

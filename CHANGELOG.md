@@ -1,5 +1,16 @@
 # @fungi.computer/caps
 
+## 0.32.0
+
+### Minor Changes
+
+- Changes since 0.31.0:
+
+  - fix(prints): keep the 3D shots closed to everyone but a chat row and an
+    Agent
+  - feat(prints): open 3D shots in Prints, with the side menu and the price in
+    the title bar
+
 ## 0.31.0
 
 ### Minor Changes

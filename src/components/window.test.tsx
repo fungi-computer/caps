@@ -449,6 +449,21 @@ describe("Window", () => {
     expect(view.container.querySelector(".caps-button-filled")).toBeNull();
   });
 
+  it("fills only the main command that states its price", () => {
+    const view = render(
+      <WindowHeader
+        title="Prints"
+        primary={[
+          { id: "final", label: "Render final $1.34", variant: "primary" },
+          { id: "again", label: "One more $0.63" },
+        ]}
+      />,
+    );
+    const [final, again] = view.container.querySelectorAll("button");
+    expect(final?.getAttribute("data-spends")).toBe("true");
+    expect(again?.getAttribute("data-spends")).toBeNull();
+  });
+
   it("shows header state with the Caps status bead", () => {
     const view = render(
       <WindowHeader

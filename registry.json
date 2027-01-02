@@ -986,6 +986,15 @@
             "fontWeight": 600,
             "border": "1px solid var(--stipe-hairline)"
           },
+          ".caps-window-command[data-spends]:not(:disabled)": {
+            "borderColor": "transparent",
+            "background": "var(--color-primary)",
+            "color": "var(--color-primary-content)",
+            "fontVariantNumeric": "tabular-nums"
+          },
+          ".caps-window-command[data-spends]:not(:disabled):hover": {
+            "background": "color-mix(\n      in oklab,\n      var(--color-primary) 88%,\n      var(--color-base-content)\n    )"
+          },
           ".caps-window-command:has(> .caps-window-command-label)": {
             "gap": "var(--spacing-xs)",
             "paddingInline": "calc(var(--spacing-xs) + var(--spacing-2xs))"

@@ -21,11 +21,14 @@ export type WindowCrumb = {
 
 /** A command that makes something new, which a title bar leads with "+". */
 const MAKES_NEW = /^(?:new|add)\b/iu;
+/** A main command that states its price, such as "Render final $1.34". */
+const SPENDS = /\$\d/u;
 
 /**
  * A command the content offers in the header; the content owns its effect.
- * The title bar draws every command without a face: a view that needs a filled
- * button puts it in its own body.
+ * The title bar draws every command without a face, save one: the main command
+ * that spends money, which says its price, is filled. Any other filled button
+ * goes in the view's own body.
  */
 export type WindowCommand = {
   id: string;
@@ -263,6 +266,10 @@ function CommandButton({
       data-lifecycle={command.statusTone !== undefined || undefined}
       data-makes-new={makesNew || undefined}
       data-primary={command.variant === "primary" || undefined}
+      data-spends={
+        (command.variant === "primary" && SPENDS.test(command.label)) ||
+        undefined
+      }
       style={command.hint ? { pointerEvents: "auto" } : undefined}
       disabled={command.disabled}
       onClick={() => {
