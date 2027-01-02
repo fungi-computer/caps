@@ -582,8 +582,8 @@
   },
   "devDependencies": {
     "@fungi.computer/maosaico": "0.3.8",
-    "@fungi.computer/sprite": "0.2.7",
-    "@fungi.computer/sprite-zdog": "0.4.0",
+    "@fungi.computer/sprite": "0.2.8",
+    "@fungi.computer/sprite-zdog": "0.4.1",
     "@ladle/react": "5.1.1",
     "@tailwindcss/cli": "4.2.1",
     "@types/react": "18.3.3",
